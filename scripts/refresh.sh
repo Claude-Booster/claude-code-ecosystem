@@ -15,6 +15,8 @@ MODEL="${REFRESH_MODEL:-opus}"
 TARGETS=()
 MODE="stale"
 
+sed_escape() { printf '%s' "$1" | sed -e 's/[\\|&]/\\&/g'; }
+
 usage() {
   cat <<'EOF'
 refresh.sh - re-verify reference files against live sources.
@@ -75,6 +77,10 @@ echo "targets (${#TARGETS[@]}): ${TARGETS[*]}"
 mkdir -p "$OUTDIR"
 
 for name in "${TARGETS[@]}"; do
+  # Only plain reference file names are accepted (no path separators or sed metacharacters).
+  if [[ ! "$name" =~ ^[A-Za-z0-9._-]+\.md$ ]]; then
+    echo "skip, invalid file name: $name" >&2; continue
+  fi
   target="$REFS/$name"
   [[ -f "$target" ]] || { echo "skip, no such file: $name" >&2; continue; }
 
@@ -84,18 +90,21 @@ for name in "${TARGETS[@]}"; do
   echo "--> $name (last verified ${last_verified:-unknown})"
 
   task="$(sed \
-    -e "s|{{TARGET_PATH}}|$target|g" \
-    -e "s|{{TARGET_NAME}}|$name|g" \
-    -e "s|{{LAST_VERIFIED}}|${last_verified:-unknown}|g" \
-    -e "s|{{TODAY}}|$TODAY|g" \
+    -e "s|{{TARGET_PATH}}|$(sed_escape "$target")|g" \
+    -e "s|{{TARGET_NAME}}|$(sed_escape "$name")|g" \
+    -e "s|{{LAST_VERIFIED}}|$(sed_escape "${last_verified:-unknown}")|g" \
+    -e "s|{{TODAY}}|$(sed_escape "$TODAY")|g" \
     "$PROMPT")"
 
   # Claude prints the patch to stdout; stderr goes to the log.
-  # Write tool excluded — no file-write permission needed.
+  # Read-only run: dontAsk denies every tool that is not pre-approved, and the
+  # write/shell tools are also listed as disallowed, so fetched web content
+  # cannot make this run write files or execute commands.
   if claude -p "$task" \
       --model "$MODEL" \
       --allowedTools "WebSearch,WebFetch,Read" \
-      --permission-mode bypassPermissions \
+      --disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash" \
+      --permission-mode dontAsk \
       > "$out" 2>"$OUTDIR/${name%.md}.log"; then
     if [[ -s "$out" ]]; then
       verdict="$(sed -n 's/^verdict: *//p' "$out" | head -1)"
