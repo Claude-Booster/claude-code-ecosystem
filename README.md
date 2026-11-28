@@ -33,6 +33,7 @@ To invoke it explicitly in a session:
 Use it when a question names or implies a Claude Code companion tool or practice: "which MCP servers should I add", "Cursor vs Claude Code vs Codex CLI", "how should I structure CLAUDE.md / AGENTS.md / hooks / skills", "why is my token spend so high", "is this MCP server or plugin trustworthy", "set up a new Claude Code environment".
 
 Do not use it for general coding questions unrelated to Claude Code tooling, for writing or debugging application code, or for questions about a tool's live status that this snapshot cannot answer; check the tool's own repo or docs for those.
+
 ## What's inside
 
 Eight reference files, each with `last_verified` and `verify_horizon_days` front matter. When a file is past its horizon, treat `[VOLATILE]` claims as unverified until the next refresh run.
@@ -77,7 +78,7 @@ python3 scripts/check_refs.py
 ./scripts/refresh.sh
 ```
 
-`refresh.sh` never edits `references/` — it only emits review patches. Apply what you accept and **bump `last_verified`** in the file's front matter (forgetting that bump silently stops the loop), or run `python3 scripts/apply_patches.py` to apply them automatically.
+`refresh.sh` never edits `references/` — it only emits review patches. Apply what you accept and **bump `last_verified`** in the file's front matter (forgetting that bump silently stops the loop), or run `python3 scripts/apply_patches.py` (maintainer/CI script, not part of the skill) to apply them automatically.
 
 **On CI (automatic):** the [`reference-auto-refresh`](.github/workflows/reference-staleness.yml) workflow runs weekly, fired by an **external scheduler** at 13:00 Asia/Manila (see *Weekly trigger* below — GitHub's own `schedule:` cron is deliberately not used because it fires hours late). It detects stale files, runs `refresh.sh`, applies the patches, and lands the result as an **auto-merge PR** that merges once the `verify` check passes.
 
@@ -113,7 +114,8 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 
 ## Security note
 
-This repo does **not** ship a project-level `.claude/settings.json` allow rule. `scripts/refresh.sh` starts a separate headless Claude Code run (`claude -p`) with `--allowedTools "WebSearch,WebFetch,Read"`, `--disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash"` and `--permission-mode dontAsk` (anything not pre-approved is denied), so it can search and fetch the web and read files but is given no write or shell tool. Run it deliberately, in your own shell, when you want a refresh. The weekly CI workflow runs it unattended and opens an auto-merge PR; that pipeline is a repo-maintenance feature, not something the skill itself triggers in a session. If you want your own sessions to run it without a prompt, add the rule to your personal `.claude/settings.local.json` instead of committing it: a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
+This repo does **not** ship a project-level `.claude/settings.json` allow rule. `scripts/refresh.sh` starts a separate headless Claude Code run (`claude -p`) with `--allowedTools "WebSearch,WebFetch,Read"`, `--disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash"` and `--permission-mode dontAsk` (anything not pre-approved is denied), so it can search and fetch the web and read files but is given no write or shell tool. It can still read files and fetch web pages: only writing and shell access are blocked, and fetched content is treated as untrusted data by the prompt. Run it deliberately, in your own shell, when you want a refresh. The weekly CI workflow runs it unattended and opens an auto-merge PR; that pipeline is a repo-maintenance feature, not something the skill itself triggers in a session. If you want your own sessions to run it without a prompt, add the rule to your personal `.claude/settings.local.json` instead of committing it: a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
+
 ## License
 
 MIT

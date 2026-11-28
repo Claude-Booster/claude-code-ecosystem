@@ -71,7 +71,7 @@ frontmatter. **Read the target file's `last_verified` before answering from it.*
 If it is past its horizon, say so in the answer and treat `[VOLATILE]` claims as
 unverified rather than current.
 
-Maintenance loop, if the user asks how this stays current (these are commands for a maintainer to run in their own shell; only `check_refs.py` is within this skill's `allowed-tools`, and `refresh.sh` launches a separate headless Claude Code run that this skill does not invoke):
+Maintenance loop, if the user asks how this stays current (these are commands for a maintainer to run in their own shell; only `check_refs.py` is within this skill's `allowed-tools`, and that permission is written as the relative command `python3 scripts/check_refs.py`, so it matches only when run from the skill folder (from elsewhere, pass `--root <skill folder>` to the script by its full path and approve it normally), and `refresh.sh` launches a separate headless Claude Code run that this skill does not invoke):
 
 ```bash
 python3 scripts/check_refs.py   # deterministic, offline, no API cost

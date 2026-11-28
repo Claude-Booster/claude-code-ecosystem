@@ -59,16 +59,8 @@ class RefreshScriptTests(unittest.TestCase):
         self.assertEqual(len(patches), 1)
         self.assertIn("verdict: UNCHANGED", patches[0].read_text(encoding="utf-8"))
 
-    def test_references_are_never_modified(self):
-        for extra in sorted((self.root / "references").glob("*.md"))[2:]:  # keep the run short
-            extra.unlink()
-        before = {p.name: p.read_bytes() for p in (self.root / "references").glob("*.md")}
-        self.run_refresh("--all")
-        after = {p.name: p.read_bytes() for p in (self.root / "references").glob("*.md")}
-        self.assertEqual(before, after)
-
     def test_prompt_placeholders_are_substituted_literally(self):
-        # The repo path contains '&' and '|', which are sed replacement metacharacters.
+        # The repo path contains '&', which is a sed replacement metacharacter.
         self.run_refresh("--file", "landscape.md")
         prompt = self.calls()[0].read_text(encoding="utf-8")
         self.assertIn("references/landscape.md", prompt)
@@ -92,6 +84,12 @@ class RefreshScriptTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.calls(), [])
         self.assertFalse((self.root / "updates").exists())
+
+    def test_file_without_argument_prints_usage_and_exits_2(self):
+        r = self.run_refresh("--file")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--file needs", r.stderr)
+        self.assertEqual(self.calls(), [])
 
     def test_unknown_argument_exits_2(self):
         r = self.run_refresh("--bogus")

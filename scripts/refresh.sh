@@ -44,7 +44,8 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --all)     MODE="all"; shift ;;
-    --file)    MODE="one"; TARGETS+=("$2"); shift 2 ;;
+    --file)    [[ $# -ge 2 ]] || { echo "error: --file needs a reference file name, e.g. --file landscape.md" >&2; usage; exit 2; }
+               MODE="one"; TARGETS+=("$2"); shift 2 ;;
     --dry-run) MODE="dry"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown arg: $1" >&2; usage; exit 2 ;;
