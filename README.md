@@ -28,6 +28,11 @@ To invoke it explicitly in a session:
 /claude-code-ecosystem what MCP servers should I add?
 ```
 
+## When to use it (and when not)
+
+Use it when a question names or implies a Claude Code companion tool or practice: "which MCP servers should I add", "Cursor vs Claude Code vs Codex CLI", "how should I structure CLAUDE.md / AGENTS.md / hooks / skills", "why is my token spend so high", "is this MCP server or plugin trustworthy", "set up a new Claude Code environment".
+
+Do not use it for general coding questions unrelated to Claude Code tooling, for writing or debugging application code, or for questions about a tool's live status that this snapshot cannot answer; check the tool's own repo or docs for those.
 ## What's inside
 
 Eight reference files, each with `last_verified` and `verify_horizon_days` front matter. When a file is past its horizon, treat `[VOLATILE]` claims as unverified until the next refresh run.
@@ -108,8 +113,7 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 
 ## Security note
 
-This repo ships [`.claude/settings.json`](.claude/settings.json) with a `Bash(./scripts/refresh.sh*)` allow rule so the refresh script runs without a prompt. Review it before trusting project-level Claude Code settings in any session — a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
-
+This repo does **not** ship a project-level `.claude/settings.json` allow rule. `scripts/refresh.sh` starts a separate headless Claude Code run (`claude -p`) with `--allowedTools "WebSearch,WebFetch,Read"` and `--permission-mode bypassPermissions`, so it can search and fetch the web and read files but has no write or shell tool. Run it deliberately, in your own shell, when you want a refresh. The weekly CI workflow runs it unattended and opens an auto-merge PR; that pipeline is a repo-maintenance feature, not something the skill itself triggers in a session. If you want your own sessions to run it without a prompt, add the rule to your personal `.claude/settings.local.json` instead of committing it: a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
 ## License
 
 MIT
