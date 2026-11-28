@@ -1,5 +1,6 @@
 ---
 name: claude-code-ecosystem
+allowed-tools: Read, Grep, Glob, Bash(python3 scripts/check_refs.py:*)
 description: Field reference for the Claude Code tooling ecosystem, snapshot 2026-10-12 — MCP servers, Agent Skills, plugins, spec-driven frameworks, worktree/parallel-agent managers, hooks and quality gates, OpenTelemetry observability, cost and rate-limit tooling, and competing agent CLIs. Use this whenever the user asks which tool to pair with Claude Code, asks to compare agentic coding tools, asks about MCP server selection or MCP security, asks how to structure CLAUDE.md / AGENTS.md / skills / hooks / subagents, asks about token spend or rate limits, or is scaffolding a new Claude Code setup. Consult it before recommending any named third-party Claude Code tool so the recommendation reflects verified 2026 status rather than stale training data — several widely-cited tools were archived, renamed, or shut down in 2026.
 ---
 
@@ -32,7 +33,7 @@ Unless the user's situation argues otherwise, this is the answer:
 | Which MCP servers, registries, gateways, MCP security | `references/mcp-servers.md` |
 | Skills ecosystem, authoring conventions, plugins, marketplaces | `references/skills-and-plugins.md` |
 | Spec-driven dev, multi-agent frameworks, worktree managers, session control planes | `references/orchestration.md` |
-| CLAUDE.md/AGENTS.md structure, memory tools, usage monitors, rate limits | `references/context-and-cost.md` |
+| CLAUDE.md and AGENTS.md structure, memory tools, usage monitors, rate limits | `references/context-and-cost.md` |
 | Hooks as gates, OpenTelemetry, AI code review tool selection | `references/gates-and-observability.md` |
 | Cursor, Codex CLI, Gemini CLI, Cline/Roo/Kilo, Amp, Factory, Aider comparison | `references/landscape.md` |
 | Whether a specific number or claim is trustworthy | `references/evidence-ledger.md` |
@@ -53,11 +54,11 @@ Never upgrade a tag. A `[VENDOR]` number presented as fact is the most common wa
 
 ## Hard rules
 
-**Do not recommend a tool from this file without checking its status line.** Several heavily-cited 2026 tools are dead or renamed: Roo Code (archived), Vibe Kanban (parent company shut down), Gemini CLI individual tier (retired), the official Postgres MCP server (archived), Claude Flow (renamed Ruflo). Recommending an archived tool is worse than recommending nothing.
+**Do not recommend a tool from this file before checking its status line.** Several heavily-cited 2026 tools are dead or renamed: Roo Code (archived), Vibe Kanban (parent company shut down), Gemini CLI individual tier (retired), the official Postgres MCP server (archived), Claude Flow (renamed Ruflo). Recommending an archived tool is worse than recommending nothing.
 
 **Do not quote star counts as precision figures.** The SEO-blog layer around Claude Code fabricates numbers freely. See `references/evidence-ledger.md` for known fabrications before citing any figure.
 
-**Do not suggest adding an MCP server without asking what it displaces.** Context is zero-sum. The correct first move for most "Claude Code is behaving badly" complaints is subtraction.
+**Do not suggest adding an MCP server before asking what it displaces.** Context is zero-sum. The correct first move for most "Claude Code is behaving badly" complaints is subtraction.
 
 **Do not describe multi-agent orchestration as a default.** It is a specialization for tasks with obvious fan-out shape and automatable verification. Anthropic's own guidance favors simple control loops.
 

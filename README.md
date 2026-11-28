@@ -95,21 +95,14 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 
 **Weekly trigger (external scheduler):** GitHub's own `schedule:` cron fires hours late, so it is **not** used. The workflow triggers on `repository_dispatch` (type `refresh-weekly`) POSTed by an external scheduler at the exact time — set up a free job at [cron-job.org](https://console.cron-job.org):
 
-- **URL:** `https://api.github.com/repos/<owner>/<repo>/dispatches`
-- **Method:** `POST`
+- **Endpoint:** the GitHub REST API "create a repository dispatch event" call, `POST /repos/<owner>/<repo>/dispatches` (see the [GitHub docs](https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event) for the base URL)
 - **Headers:** `Authorization: Bearer <PAT>` · `Accept: application/vnd.github+json`
 - **Body:** `{"event_type":"refresh-weekly"}` — add `,"client_payload":{"force":true}` to refresh **all** files regardless of the staleness horizon
 - **Schedule:** every **Monday 13:00**, timezone **Asia/Manila** (no DST — stable year-round)
 
 **Force a full refresh on demand:** from the **Actions → reference-auto-refresh → Run workflow** button, set **force = true** (the `workflow_dispatch` input) to re-verify every file now, ignoring the 7-day horizon — useful for testing the pipeline or after a major ecosystem shift.
 
-`<PAT>` is a GitHub token the `/dispatches` endpoint requires. It lives only in the scheduler's Authorization header, **not** as a repo secret — i.e. it's stored by a third party (cron-job.org), so prefer a **fine-grained token scoped to this one repo with an expiry** (permission **Contents: Read & write** is enough) over a classic **`repo`** token, which grants broad write across *all* your repos. Rotate it periodically. Test it with:
-
-```bash
-curl -X POST https://api.github.com/repos/<owner>/<repo>/dispatches \
-  -H "Authorization: Bearer $PAT" -H "Accept: application/vnd.github+json" \
-  -d '{"event_type":"refresh-weekly"}'
-```
+`<PAT>` is a GitHub token the `/dispatches` endpoint requires. It lives only in the scheduler's Authorization header, **not** as a repo secret — i.e. it's stored by a third party (cron-job.org), so prefer a **fine-grained token scoped to this one repo with an expiry** (permission **Contents: Read & write** is enough) over a classic **`repo`** token, which grants broad write across *all* your repos. Rotate it periodically. Test it by sending the same request once from any HTTP client (`POST` to the dispatch endpoint above, header `Authorization: Bearer <PAT>`, header `Accept: application/vnd.github+json`, body `{"event_type":"refresh-weekly"}`) and checking that a run appears under Actions.
 
 **Gotcha — registration:** `workflow_dispatch` / `repository_dispatch` only work once GitHub Actions has *registered* the workflow. A workflow that arrives via a bulk history push may not register; if `gh workflow list` doesn't show `reference-auto-refresh`, push a trivial edit to the workflow file on the default branch to force it.
 
