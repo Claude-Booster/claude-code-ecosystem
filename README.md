@@ -16,7 +16,7 @@ A **weekly-verified** reference [skill](https://platform.claude.com/docs/en/agen
 ## Install
 
 ```bash
-git clone https://github.com/Claude-Booster/claude-code-ecosystem \
+git clone https://github.com/ACME/claude-code-ecosystem \
   ~/.claude/skills/claude-code-ecosystem
 ```
 
