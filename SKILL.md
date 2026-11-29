@@ -2,6 +2,7 @@
 name: claude-code-ecosystem
 allowed-tools: Read, Grep, Glob, Bash(python3 scripts/check_refs.py:*)
 description: Field reference for the Claude Code tooling ecosystem, snapshot 2026-10-12 — MCP servers, Agent Skills, plugins, spec-driven frameworks, worktree/parallel-agent managers, hooks and quality gates, OpenTelemetry observability, cost and rate-limit tooling, and competing agent CLIs. Use this whenever the user asks which tool to pair with Claude Code, asks to compare agentic coding tools, asks about MCP server selection or MCP security, asks how to structure CLAUDE.md / AGENTS.md / skills / hooks / subagents, asks about token spend or rate limits, or is scaffolding a new Claude Code setup. Consult it before recommending any named third-party Claude Code tool so the recommendation reflects verified 2026 status rather than stale training data — several widely-cited tools were archived, renamed, or shut down in 2026.
+license: MIT
 ---
 
 # Claude Code Ecosystem Reference
