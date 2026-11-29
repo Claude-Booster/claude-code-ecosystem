@@ -5,15 +5,15 @@ version: 2
 scanner_version: 2.13.7
 rules: []
 fingerprints:
-- hash: sha256:57f0e90a9ca1c1415189a5a1e46caecbd2eb43dd338e74e2afffdedbd43c3ad7
+- hash: sha256:2480ac2a5b6ba38fe7930fdc2971fbd432035fa4b83a80e237b2b8ec6873ed26
   rule_id: SC9
   file: .githooks/commit-msg
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:4e7ba98d03becc82c27741d708490b98953b6d23e603e5ddf7d951627f8d93ee
+- hash: sha256:5530d524f2d56065b0db14fb63a59cf6d6e7235427a743853fcbddfb50945e0d
   rule_id: PE3
   file: .githooks/pre-commit
   reason: 'Comment text in the commit-guard hook explaining which secret-file names the scanner blocks; no credential file is read'
-- hash: sha256:00063744857d64e38072206c33eeee8df768abecae259330fbe3f456833d86d5
+- hash: sha256:0bcd6f40eaaee437c3a626003ac2d4aa95601923c6b3a672e2cf3a364bf36571
   rule_id: SC9
   file: .githooks/pre-commit
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
@@ -29,19 +29,19 @@ fingerprints:
   rule_id: SC9
   file: .githooks/setup-hooks.sh
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:282aa67f2a0863eed67c27530e69b8a436950fe29450d8336837e846495b19cb
+- hash: sha256:8701191a01b1edb34f151362152b05228bb6d2b186df56520767e17993ded5a9
   rule_id: SC9
   file: .githooks/tag
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:10cc9567a276c47a76cb10be8f0ba8c765cc4a17670ff89050814e43b46ee652
+- hash: sha256:cb15ab24466f3ad6c84b1044e2c1479ff23d6cb4fb959b8bf1662fa64e567a49
   rule_id: SC9
   file: .githooks/test-hooks.sh
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:3c9981a27048a2bb77a4456f5d703f7260cb2ca10939690dbb5b6841d843ef28
+- hash: sha256:6be03fd0b2e3125d78cd05e4aeeafd012bf8be5ce189a3df2ae0670a3edcb301
   rule_id: TM2
   file: .githooks/test-hooks.sh
   reason: 'Test harness for the commit-guard hooks: removes its own temp directory; not part of the submission'
-- hash: sha256:3cb1809d89e139a76b56e3d6042a03f3436a73cd388320f95a0c9fd79a9c85da
+- hash: sha256:69454b837a46fe9407ebea23f69006d3f32779361781d4e67c1b11e713939439
   rule_id: TM1
   file: .github/workflows/verify.yml
   reason: 'CI workflow text that explains the guard refuses commits made with hook verification skipped; it does not run such a commit'
@@ -49,6 +49,18 @@ fingerprints:
   rule_id: LP1
   file: scripts/apply_patches.py
   reason: 'Maintainer-only CI script (applies reviewed refresh patches to references/); not used by the skill at run time and not part of the submission set. Writing files is its purpose.'
+- hash: sha256:cac73cf37f283e3d21e15e977f37be397700973a93936ad267f49554ad3c92aa
+  rule_id: AST4
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:1e698215e4b20c68ea2465914a7e4306fcc6137c089ef08d1631de50b6014f52
+  rule_id: E2
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:4a14f17a6fe13cc0b3efeed599ef5b9715988b8d136c36ff037ffce9dda9d1b6
+  rule_id: LP1
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
 - hash: sha256:f40cb1d86f8825303082465d3b7849795134686b4d81f381ce4ca551d357a3ab
   rule_id: AS1
   file: updates/2026-10-09/context-and-cost.patch.md
