@@ -38,7 +38,7 @@ Clean separation, each layer with one job:
 - **Initialize in subdirectories, not repo root**, for large monorepos — `/init` in the directory you're working in
 - Give each task the smallest useful context
 
-`[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 200 lines by including only essentials," and recommend moving workflow-specific instructions into skills that load on demand. `[REPORTED]` Moving detail into path-glob-scoped `.claude/rules/*.md` files is still community practice.
+`[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 200 lines by including only essentials," and recommend moving workflow-specific instructions into skills that load on demand. `[REPORTED]` Splitting instructions into rule files under `.claude/rules/`, each scoped to a path glob, is still community practice.
 
 `[VERIFIED]` Anthropic notes Claude tends to over-engineer. Adding an explicit "use the simplest possible approach" line to CLAUDE.md is standard mitigation.
 
@@ -56,7 +56,7 @@ AGENTS.md is governed by the Agentic AI Foundation (Linux Foundation, MIT). Reco
 
 | Tool | What it does | Note |
 |---|---|---|
-`[VERIFIED]` Still active and not archived (v13.x). The installer now asks for a browser sign-in and offers a 30-day trial of the hosted "CMEM Pro" observer. Cloud sync to cmem.ai is available. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the default setup may send session memory off-machine, and point to the local observer (`--provider host`). `[DISPUTED]` CMEM Pro price: $30/mo in the v13.14.0 release note, $20/mo or $199/yr on a third-party listing.
+`[VERIFIED]` Still active and not archived (v13.x). The installer now asks for a browser sign-in and offers a 30-day trial of the hosted "CMEM Pro" observer. Cloud sync to cmem.ai is available. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the default setup may sync session memory to a cloud service, and point to the local observer (`--provider host`). `[DISPUTED]` CMEM Pro price: $30/mo in the v13.14.0 release note, $20/mo or $199/yr on a third-party listing.
 | **Serena** | symbol-level code memory plus persistent project memory across sessions | Also the top MCP pick — see `mcp-servers.md` |
 | Smart Connections | semantic layer over an Obsidian vault | For users who keep notes there |
 

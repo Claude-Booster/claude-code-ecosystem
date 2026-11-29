@@ -115,7 +115,7 @@
   <!-- Footer: repo path -->
   <text x="450" y="200"
     font-family="'Courier New',monospace" font-size="9"
-    fill="#6E7681" text-anchor="middle">Claude-Booster / claude-code-ecosystem</text>
+    fill="#6E7681" text-anchor="middle">ACME / claude-code-ecosystem</text>
 
   <!-- Footer: license -->
   <text x="870" y="200"

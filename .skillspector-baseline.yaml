@@ -1,0 +1,147 @@
+# SkillSpector baseline for claude-code-ecosystem: accepted findings in files OUTSIDE the submission set
+# (hooks/CI scaffolding, archived refresh patches, a maintainer-only CI script). Evidence-bound:
+# regenerate and re-review after editing any covered file. The submission set scans clean without this file.
+version: 2
+scanner_version: 2.13.7
+rules: []
+fingerprints:
+- hash: sha256:2480ac2a5b6ba38fe7930fdc2971fbd432035fa4b83a80e237b2b8ec6873ed26
+  rule_id: SC9
+  file: .githooks/commit-msg
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:5530d524f2d56065b0db14fb63a59cf6d6e7235427a743853fcbddfb50945e0d
+  rule_id: PE3
+  file: .githooks/pre-commit
+  reason: 'Comment text in the commit-guard hook explaining which secret-file names the scanner blocks; no credential file is read'
+- hash: sha256:0bcd6f40eaaee437c3a626003ac2d4aa95601923c6b3a672e2cf3a364bf36571
+  rule_id: SC9
+  file: .githooks/pre-commit
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:8c953750f05dc412b5f7ecb62db4cc4956aba8358a7bb6728f4b30e2af86efc6
+  rule_id: SC9
+  file: .githooks/pre-push
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:2e146ce49977c601fc07d4b3b60ced4026a1d89f26f1dedb164815195ae8e410
+  rule_id: SC9
+  file: .githooks/setup-hooks.ps1
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:30ea3c21809775a737ba614534ee3a7511cdf5d4ee36b303505fe2bcae8e857c
+  rule_id: SC9
+  file: .githooks/setup-hooks.sh
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:8701191a01b1edb34f151362152b05228bb6d2b186df56520767e17993ded5a9
+  rule_id: SC9
+  file: .githooks/tag
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:cb15ab24466f3ad6c84b1044e2c1479ff23d6cb4fb959b8bf1662fa64e567a49
+  rule_id: SC9
+  file: .githooks/test-hooks.sh
+  reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
+- hash: sha256:6be03fd0b2e3125d78cd05e4aeeafd012bf8be5ce189a3df2ae0670a3edcb301
+  rule_id: TM2
+  file: .githooks/test-hooks.sh
+  reason: 'Test harness for the commit-guard hooks: removes its own temp directory; not part of the submission'
+- hash: sha256:69454b837a46fe9407ebea23f69006d3f32779361781d4e67c1b11e713939439
+  rule_id: TM1
+  file: .github/workflows/verify.yml
+  reason: 'CI workflow text that explains the guard refuses commits made with hook verification skipped; it does not run such a commit'
+- hash: sha256:3cb7f134be89ff35183445b880a8613cce367f88bf02a90986d3a136b587f3ab
+  rule_id: LP1
+  file: scripts/apply_patches.py
+  reason: 'Maintainer-only CI script (applies reviewed refresh patches to references/); not used by the skill at run time and not part of the submission set. Writing files is its purpose.'
+- hash: sha256:cac73cf37f283e3d21e15e977f37be397700973a93936ad267f49554ad3c92aa
+  rule_id: AST4
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:1e698215e4b20c68ea2465914a7e4306fcc6137c089ef08d1631de50b6014f52
+  rule_id: E2
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:4a14f17a6fe13cc0b3efeed599ef5b9715988b8d136c36ff037ffce9dda9d1b6
+  rule_id: LP1
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:f40cb1d86f8825303082465d3b7849795134686b4d81f381ce4ca551d357a3ab
+  rule_id: AS1
+  file: updates/2026-10-09/context-and-cost.patch.md
+  reason: 'Archived refresh patch (history, not submitted): quoted reference prose about moving CLAUDE.md content into glob-scoped rule files; no instruction to the model'
+- hash: sha256:12ca94a4230d6bedeb116f4be68e5e7683fea0c2b15cddc73e18011e3102802d
+  rule_id: E1
+  file: updates/2026-10-09/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:09aa543fe90a2b88c6da083bf825321c02b204fac9225b2accf62eaf90ab49c7
+  rule_id: AS1
+  file: updates/2026-10-12/context-and-cost.patch.md
+  reason: 'Archived refresh patch (history, not submitted): quoted reference prose about moving CLAUDE.md content into glob-scoped rule files; no instruction to the model'
+- hash: sha256:82ce79a1f503b9a63e51632430135359f11009e5b796d6b1c96217d1176cd847
+  rule_id: AS1
+  file: updates/2026-10-12/context-and-cost.patch.md
+  reason: 'Archived refresh patch (history, not submitted): quoted reference prose about moving CLAUDE.md content into glob-scoped rule files; no instruction to the model'
+- hash: sha256:5aeaba8f775d02f5cff08b0b30654e27c7c5fa1517ae28da2573e18c93d63249
+  rule_id: E4
+  file: updates/2026-10-12/context-and-cost.patch.md
+  reason: 'Archived refresh patch (history, not submitted): quoted reference prose about a memory tool that may sync data to a cloud service; documentation only'
+- hash: sha256:3b18c2909e2f3a2ce862ac4efe275b461147512e62455b565567b1d5ca1048fd
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:3f1c36051748fb849cf17be434e4d52919334f0d05372c43974a4bc9cd71534f
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:67bb00fb19b025831e825ac1b22b3b0dcea684f2909d4f5169911b8cdef1e211
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:6a7d912a2c0f2aad496a6fd674fe729153bd2ae48492654057cfba57ab88b758
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:817dab63b93ec3acf4518462220698d0d8836b342bdaf963198a022b9857bfd3
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:c9ea0c9d66a06ae3a55dcd6691727604856194228cc46214778b60cda95132b1
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:db7680208b1ab978f176fdb2132bd75e784bb054e34983413c0561b39aabcee2
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:dec1b5af27e96454410b83958dd076c72312307d5c52d1cac79006d9e668e95e
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:fc9292da8bbdc930322978671c277d0077e3375edd63673ceae1a0b74ebe419f
+  rule_id: E1
+  file: updates/2026-10-12/landscape.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:584eaaa0451ccf573918614c572193fc2c8c540eca8ec640cab79fe21fb38aa5
+  rule_id: E1
+  file: updates/2026-10-12/mcp-servers.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:8ee3e3c97e3e203b71eef370a9e271426a96a6707007a4f50a69e6388ef0c20b
+  rule_id: E1
+  file: updates/2026-10-12/mcp-servers.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:f7fdff5c52db7389906d6dec1b2694e7bb51f7dd888eb61cd9d8e01145674a8f
+  rule_id: E1
+  file: updates/2026-10-12/mcp-servers.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:45a2e2cd2602a64ea06f0afe8a016ac05c7d975cf9d2962a93a49190098e4454
+  rule_id: EA2
+  file: updates/2026-10-12/mcp-servers.patch.md
+  reason: 'Archived refresh patch (history, not submitted): quoted reference prose describing how other IDEs load project servers automatically; documentation only'
+- hash: sha256:beb46cfbee2c909bade6b226c716b40f3ed12e4cabe7cf923af1597673342b9d
+  rule_id: EA2
+  file: updates/2026-10-12/mcp-servers.patch.md
+  reason: 'Archived refresh patch (history, not submitted): quoted reference prose describing how other IDEs load project servers automatically; documentation only'
+- hash: sha256:517b8f26095537759a332f43574727af121c54495374bdf5223c3cb1866207b6
+  rule_id: E1
+  file: updates/2026-10-12/skills-and-plugins.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
+- hash: sha256:b51850c1b79404336bb6c4593cb4d7854855e4ad59c96de0d997d2d64886b3dd
+  rule_id: E1
+  file: updates/2026-10-12/skills-and-plugins.patch.md
+  reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'

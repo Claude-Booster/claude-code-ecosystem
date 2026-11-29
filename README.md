@@ -16,7 +16,7 @@ A **weekly-verified** reference [skill](https://platform.claude.com/docs/en/agen
 ## Install
 
 ```bash
-git clone https://github.com/Claude-Booster/claude-code-ecosystem \
+git clone https://github.com/ACME/claude-code-ecosystem \
   ~/.claude/skills/claude-code-ecosystem
 ```
 
@@ -27,6 +27,12 @@ To invoke it explicitly in a session:
 ```
 /claude-code-ecosystem what MCP servers should I add?
 ```
+
+## When to use it (and when not)
+
+Use it when a question names or implies a Claude Code companion tool or practice: "which MCP servers should I add", "Cursor vs Claude Code vs Codex CLI", "how should I structure CLAUDE.md / AGENTS.md / hooks / skills", "why is my token spend so high", "is this MCP server or plugin trustworthy", "set up a new Claude Code environment".
+
+Do not use it for general coding questions unrelated to Claude Code tooling, for writing or debugging application code, or for questions about a tool's live status that this snapshot cannot answer; check the tool's own repo or docs for those.
 
 ## What's inside
 
@@ -72,7 +78,7 @@ python3 scripts/check_refs.py
 ./scripts/refresh.sh
 ```
 
-`refresh.sh` never edits `references/` — it only emits review patches. Apply what you accept and **bump `last_verified`** in the file's front matter (forgetting that bump silently stops the loop), or run `python3 scripts/apply_patches.py` to apply them automatically.
+`refresh.sh` never edits `references/` — it only emits review patches. Apply what you accept and **bump `last_verified`** in the file's front matter (forgetting that bump silently stops the loop), or run `python3 scripts/apply_patches.py` (maintainer/CI script, not part of the skill) to apply them automatically.
 
 **On CI (automatic):** the [`reference-auto-refresh`](.github/workflows/reference-staleness.yml) workflow runs weekly, fired by an **external scheduler** at 13:00 Asia/Manila (see *Weekly trigger* below — GitHub's own `schedule:` cron is deliberately not used because it fires hours late). It detects stale files, runs `refresh.sh`, applies the patches, and lands the result as an **auto-merge PR** that merges once the `verify` check passes.
 
@@ -95,27 +101,20 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 
 **Weekly trigger (external scheduler):** GitHub's own `schedule:` cron fires hours late, so it is **not** used. The workflow triggers on `repository_dispatch` (type `refresh-weekly`) POSTed by an external scheduler at the exact time — set up a free job at [cron-job.org](https://console.cron-job.org):
 
-- **URL:** `https://api.github.com/repos/<owner>/<repo>/dispatches`
-- **Method:** `POST`
+- **Endpoint:** the GitHub REST API "create a repository dispatch event" call, `POST /repos/<owner>/<repo>/dispatches` (see the [GitHub docs](https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event) for the base URL)
 - **Headers:** `Authorization: Bearer <PAT>` · `Accept: application/vnd.github+json`
 - **Body:** `{"event_type":"refresh-weekly"}` — add `,"client_payload":{"force":true}` to refresh **all** files regardless of the staleness horizon
 - **Schedule:** every **Monday 13:00**, timezone **Asia/Manila** (no DST — stable year-round)
 
 **Force a full refresh on demand:** from the **Actions → reference-auto-refresh → Run workflow** button, set **force = true** (the `workflow_dispatch` input) to re-verify every file now, ignoring the 7-day horizon — useful for testing the pipeline or after a major ecosystem shift.
 
-`<PAT>` is a GitHub token the `/dispatches` endpoint requires. It lives only in the scheduler's Authorization header, **not** as a repo secret — i.e. it's stored by a third party (cron-job.org), so prefer a **fine-grained token scoped to this one repo with an expiry** (permission **Contents: Read & write** is enough) over a classic **`repo`** token, which grants broad write across *all* your repos. Rotate it periodically. Test it with:
-
-```bash
-curl -X POST https://api.github.com/repos/<owner>/<repo>/dispatches \
-  -H "Authorization: Bearer $PAT" -H "Accept: application/vnd.github+json" \
-  -d '{"event_type":"refresh-weekly"}'
-```
+`<PAT>` is a GitHub token the `/dispatches` endpoint requires. It lives only in the scheduler's Authorization header, **not** as a repo secret — i.e. it's stored by a third party (cron-job.org), so prefer a **fine-grained token scoped to this one repo with an expiry** (permission **Contents: Read & write** is enough) over a classic **`repo`** token, which grants broad write across *all* your repos. Rotate it periodically. Test it by sending the same request once from any HTTP client (`POST` to the dispatch endpoint above, header `Authorization: Bearer <PAT>`, header `Accept: application/vnd.github+json`, body `{"event_type":"refresh-weekly"}`) and checking that a run appears under Actions.
 
 **Gotcha — registration:** `workflow_dispatch` / `repository_dispatch` only work once GitHub Actions has *registered* the workflow. A workflow that arrives via a bulk history push may not register; if `gh workflow list` doesn't show `reference-auto-refresh`, push a trivial edit to the workflow file on the default branch to force it.
 
 ## Security note
 
-This repo ships [`.claude/settings.json`](.claude/settings.json) with a `Bash(./scripts/refresh.sh*)` allow rule so the refresh script runs without a prompt. Review it before trusting project-level Claude Code settings in any session — a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
+This repo does **not** ship a project-level `.claude/settings.json` allow rule. `scripts/refresh.sh` starts a separate headless Claude Code run (`claude -p`) with `--allowedTools "WebSearch,WebFetch,Read"`, `--disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash"` and `--permission-mode dontAsk` (anything not pre-approved is denied), so it can still search and fetch the web and read files; only writing and shell access are blocked. The prompt tells the model to treat fetched content as untrusted. Run it deliberately, in your own shell, when you want a refresh. The weekly CI workflow runs it unattended and opens an auto-merge PR; that pipeline is a repo-maintenance feature, not something the skill itself triggers in a session. If you want your own sessions to run it without a prompt, add the rule to your personal `.claude/settings.local.json` instead of committing it: a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
 
 ## License
 
