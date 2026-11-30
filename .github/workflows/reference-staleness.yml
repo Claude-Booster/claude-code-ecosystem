@@ -65,7 +65,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Run staleness gate
         run: python3 scripts/check_refs.py
@@ -96,7 +96,7 @@ jobs:
           fi
 
       - name: Checkout (full history)
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -154,7 +154,15 @@ jobs:
 
       - name: Apply patches
         if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
-        run: python3 scripts/apply_patches.py
+        run: |
+          # The output quotes patch text (untrusted web content): print it with workflow
+          # commands off. It is also saved to updates/<date>/apply.log for the PR.
+          STOP="$(openssl rand -hex 16)"
+          echo "::stop-commands::$STOP"
+          status=0
+          python3 scripts/apply_patches.py || status=$?
+          echo "::$STOP::"
+          exit "$status"
 
       - name: Sync displayed dates
         if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
@@ -178,7 +186,13 @@ jobs:
           # committed logs must neither fail nor satisfy the checks.
           shopt -s nullglob
           RUN_DIR="updates/$(date +%F)"
-          LOGS=("$RUN_DIR"/*.log)
+          # apply.log is apply_patches.py's report, not Claude's stderr: keep it out of
+          # the warning scan and the "no log" check, and print it separately.
+          LOGS=()
+          for f in "$RUN_DIR"/*.log; do
+            [[ "$f" == */apply.log ]] && continue
+            LOGS+=("$f")
+          done
           PATCHES=("$RUN_DIR"/*.patch.md)
           # Log and patch text comes from untrusted web content: stop the runner from
           # reading workflow commands while it is printed, then resume before any check.
@@ -192,6 +206,10 @@ jobs:
             echo "--- patch: $f (first 40 lines) ---"
             head -n 40 "$f" || true
           done
+          if [ -f "$RUN_DIR/apply.log" ]; then
+            echo "--- apply report: $RUN_DIR/apply.log ---"
+            cat "$RUN_DIR/apply.log" || true
+          fi
           echo "::$STOP::"
           if [ ${#LOGS[@]} -eq 0 ]; then
             echo "::error::dry run found no $RUN_DIR/*.log: the refresh step produced no log"

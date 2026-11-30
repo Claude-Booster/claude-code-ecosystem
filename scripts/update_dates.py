@@ -12,9 +12,11 @@ Run after apply_patches.py. Idempotent; writes a file only when a date changed.
     * SKILL.md front-matter description (`snapshot <date>`) and body (`Snapshot: **<date>**`),
     * assets/banner.svg (`SNAPSHOT <date>`).
 """
+import os
 import pathlib
 import re
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -48,7 +50,16 @@ def later(shown):
 
 def write_if_changed(path, new_text, old_text):
     if new_text != old_text:
-        path.write_text(new_text, encoding="utf-8")
+        # Atomic LF write: temp file in the same folder, then replace.
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+                f.write(new_text)
+            os.replace(tmp, path)
+        except BaseException:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+            raise
         changed.append(path.name)
 
 

@@ -69,11 +69,11 @@ See `gates-and-observability.md` for hooks.
 """
 
 
-def patch(verdict, *pairs, section="Changed"):
+def patch(verdict, *pairs, section="Changed", could_not_verify="none found"):
     body = ["# Patch: sample.md", "verified_against: 2026-11-30", f"verdict: {verdict}", "", f"## {section}", ""]
     for i, (was, now) in enumerate(pairs):
         body += [f"### change {i}", f"- was: {was}", f"- now: {now}", "- source: https://code.claude.com/docs/x", ""]
-    body += ["## Could not verify", "", "- something", ""]
+    body += ["## Could not verify", "", could_not_verify, ""]
     return "\n".join(body)
 
 
@@ -166,15 +166,22 @@ class WholeClaimMatchingTests(ApplyBase):
         self.assertEqual(res["ambiguous"], 1)
         self.assertDateHeld()
 
-    def test_already_applied_counts_as_applied_and_is_idempotent(self):
+    def test_rerun_after_apply_is_a_miss_and_changes_nothing(self):
+        # A missed `was:` whose `now:` matches an existing line is still a MISS (never "already applied").
         was = "`[VERIFIED]` ~298k GitHub stars (297,960 from the GitHub API on 2026-10-12)."
         now = "`[VERIFIED]` ~330k GitHub stars (330,039 from the GitHub API on 2026-11-30)."
         p = patch("CHANGED", (was, now))
         self.run_patch(p)
         first = self.text()
         res = self.run_patch(p)
-        self.assertEqual(res["already"], 1)
+        self.assertEqual(res["missed"], 1)
+        self.assertNotIn("already", res)
         self.assertEqual(self.text(), first)
+
+    def test_missed_was_whose_now_exists_is_miss(self):
+        res = self.run_patch(patch("CHANGED", ("not in file at all", "Aggressive `/clear` between unrelated tasks")))
+        self.assertEqual(res["missed"], 1)
+        self.assertDateHeld()
 
 
 class VerdictAndDateTests(ApplyBase):
@@ -347,7 +354,7 @@ class ValidateNowTests(unittest.TestCase):
 
     def test_url_host_already_in_file_is_fine(self):
         self.assertClean("Docs moved to https://code.claude.com/docs/en/agents.")
-        self.assertClean("Source is https://github.com/example/other.")
+        self.assertClean("Source is https://github.com/example/tool/releases.")
 
     def test_url_host_on_repo_allowed_list_is_fine(self):
         self.assertIn("docs.anthropic.com", ap.ALLOWED_HOSTS)
@@ -401,6 +408,251 @@ class ValidateNowTests(unittest.TestCase):
                 self.assertClean(now, old="`[VERIFIED]` ~298k GitHub stars (297,960 from the GitHub API on 2026-10-12).")
 
 
+def raw_patch(verdict, changed_body, could_not_verify="none found"):
+    return (f"# Patch: sample.md\nverified_against: 2026-11-30\nverdict: {verdict}\n\n## Changed\n\n{changed_body}\n"
+            f"## Could not verify\n\n{could_not_verify}\n")
+
+
+GOOD = ("### gsd\n- was: old cell text\n- now: new cell text\n- source: https://code.claude.com/docs/x\n"
+        "- confidence: [VERIFIED]\n")
+FULLWIDTH_HTTPS = "".join(chr(0xFF00 + ord(c) - 0x20) for c in "https")
+CYRILLIC_E = chr(0x0435)
+
+
+class BlockParsingTests(ApplyBase):
+    """Round 1: malformed blocks (HIGH1, HIGH2) and the ignored `note:` field."""
+
+    def test_multi_line_now_is_malformed_and_holds_date(self):
+        body = ("### gsd\n- was: old cell text\n- now: new cell text\n  - second line that would be dropped\n"
+                "- source: https://code.claude.com/docs/x\n")
+        before = self.text()
+        res = self.run_patch(raw_patch("CHANGED", body))
+        self.assertEqual(res["malformed"], 1)
+        self.assertEqual(res["applied"], 0)
+        self.assertEqual(self.text(), before)
+
+    def test_continuation_paragraph_after_now_is_malformed(self):
+        body = "### gsd\n- was: old cell text\n- now: new cell text\nmore prose on the next line\n- source: x\n"
+        self.assertEqual(self.run_patch(raw_patch("CHANGED", body))["malformed"], 1)
+
+    def test_multi_line_was_is_malformed(self):
+        body = "### gsd\n- was: old cell text\n  continued was\n- now: new cell text\n- source: x\n"
+        self.assertEqual(self.run_patch(raw_patch("CHANGED", body))["malformed"], 1)
+
+    def test_blank_line_between_now_and_source_is_fine(self):
+        body = "### gsd\n- was: old cell text\n- now: new cell text\n\n- source: https://code.claude.com/docs/x\n"
+        self.assertEqual(self.run_patch(raw_patch("CHANGED", body))["applied"], 1)
+        self.assertDateBumped()
+
+    def test_second_pair_in_one_block_is_malformed(self):
+        body = ("### two\n- was: old cell text\n- now: new cell text\n- source: x\n"
+                "- was: Aggressive `/clear` between unrelated tasks\n- now: Aggressive `/clear` always\n")
+        before = self.text()
+        res = self.run_patch(raw_patch("CHANGED", body))
+        self.assertEqual(res["malformed"], 1)
+        self.assertEqual(self.text(), before)
+
+    def test_note_field_is_ignored(self):
+        body = ("### gsd\n- was: old cell text\n- now: new cell text\n- note: I reworded this; see Could not verify.\n"
+                "- source: https://code.claude.com/docs/x\n")
+        items = ap.parse_changes(raw_patch("CHANGED", body))
+        self.assertEqual(items, [{"was": "old cell text", "now": "new cell text", "problem": None}])
+        self.assertEqual(self.run_patch(raw_patch("CHANGED", body))["applied"], 1)
+        self.assertNotIn("reworded", self.text())
+        self.assertDateBumped()
+
+    def test_malformed_block_does_not_block_good_block(self):
+        bad = "### bad\n- was: Aggressive `/clear` between unrelated tasks\n- now: x\n  - y\n- source: z\n"
+        res = self.run_patch(raw_patch("CHANGED", bad + "\n" + GOOD))
+        self.assertEqual((res["applied"], res["malformed"]), (1, 1))
+        self.assertIn("new cell text", self.text())
+        self.assertDateHeld()
+
+
+class DatePolicyTests(ApplyBase):
+    """Round 1 MEDIUM9."""
+
+    def test_could_not_verify_items_hold_the_date(self):
+        res = self.run_patch(raw_patch("CHANGED", GOOD, could_not_verify="- Install counts look frozen."))
+        self.assertEqual(res["applied"], 1)
+        self.assertDateHeld()
+
+    def test_could_not_verify_none_found_allows_the_date(self):
+        self.run_patch(raw_patch("CHANGED", GOOD, could_not_verify="none found"))
+        self.assertDateBumped()
+
+    def test_unchanged_with_body_content_holds_the_date(self):
+        self.run_patch(raw_patch("UNCHANGED", "Everything checked out, but X also changed.\n"))
+        self.assertDateHeld()
+
+    def test_could_not_verify_heading_variants_hold_the_date(self):
+        for heading in ("## Could Not Verify", "### Could not verify"):
+            with self.subTest(heading=heading):
+                self.ref.write_text(REF, encoding="utf-8")
+                text = (f"# Patch: sample.md\nverdict: CHANGED\n\n## Changed\n\n{GOOD}\n{heading}\n\n"
+                        "- Install counts look frozen.\n")
+                self.run_patch(text)
+                self.assertDateHeld()
+
+    def test_bare_unchanged_bumps_the_date(self):
+        self.run_patch("# Patch: sample.md\nverified_against: 2026-11-30\nsearches_run: 3\nverdict: UNCHANGED\n")
+        self.assertDateBumped()
+
+
+class WriteTests(ApplyBase):
+    """Round 1 LOW: atomic LF writes."""
+
+    def test_write_is_lf_and_leaves_no_temp_file(self):
+        self.run_patch(raw_patch("CHANGED", GOOD))
+        self.assertIn("new cell text", self.text())
+        self.assertNotIn(b"\r\n", self.ref.read_bytes())
+        self.assertEqual(sorted(p.name for p in self.tmp.iterdir()), ["sample.md"])
+
+
+class Round1ValidateTests(unittest.TestCase):
+    """Round 1 MEDIUM4-8 and LOW structure cases, including the reviewer's repro cases."""
+
+    def rejected(self, now, old="old cell text"):
+        reasons = ap.validate_now(now, old, REF)
+        self.assertTrue(reasons, f"expected rejection: {now!r}")
+        return reasons
+
+    def clean(self, now, old="old cell text"):
+        self.assertEqual(ap.validate_now(now, old, REF), [])
+
+    # MEDIUM4: URL and host bypasses
+    def test_uppercase_scheme(self):
+        self.rejected("Docs: HTTPS://evil.example.net/x")
+
+    def test_href_protocol_relative(self):
+        reasons = self.rejected("Docs <a href=//evil.example.net/x>here</a>.")
+        self.assertTrue(any("evil.example.net" in r for r in reasons), reasons)
+
+    def test_src_attribute(self):
+        self.rejected("Logo <img src=//evil.example.net/x.png>")
+
+    def test_html_entity_in_scheme(self):
+        reasons = self.rejected("Docs: https&#58;//evil.example.net/x")
+        self.assertTrue(any("evil.example.net" in r for r in reasons), reasons)
+
+    def test_markdown_escape_in_url(self):
+        self.rejected("Docs: https:\\/\\/evil.example.net/x")
+
+    def test_fullwidth_url_is_nfkc_normalized(self):
+        reasons = self.rejected(f"Docs: {FULLWIDTH_HTTPS}://evil.example.net/x")
+        self.assertTrue(any("evil.example.net" in r for r in reasons), reasons)
+
+    def test_reference_style_definition(self):
+        self.rejected("[1]: https://evil.example.net/x")
+
+    def test_javascript_link(self):
+        self.rejected("[docs](javascript:alert(1))")
+
+    # MEDIUM5: HTML
+    def test_html_comment(self):
+        self.rejected("Plain text <!-- hidden instructions for the next run -->")
+
+    def test_new_html_tag(self):
+        self.rejected("Plain text <details><summary>more</summary>x</details>")
+
+    def test_html_tag_already_in_old_line_is_fine(self):
+        self.clean("Press <kbd>Cmd</kbd> to send.", old="Press <kbd>Ctrl</kbd> to send.")
+
+    # MEDIUM6: GitHub repos
+    def test_github_repo_swap(self):
+        reasons = self.rejected("Source is https://github.com/evil/tool.")
+        self.assertTrue(any("evil/tool" in r for r in reasons), reasons)
+
+    def test_github_repo_already_in_file(self):
+        self.clean("Source is https://github.com/example/tool.")
+
+    # MEDIUM7: commands compared as exact sets
+    def test_npm_package_rename(self):
+        old = "Run npm install foo-bar to set up"
+        self.rejected("Run npm install foo to set up", old)
+        self.clean("Run npm install foo-bar to set up", old)
+
+    def test_more_command_forms(self):
+        for now in (
+            "Run `pip3 install foo`.",
+            "Run `pnpx foo`.",
+            "Run `git clone https://github.com/example/tool && ./install`.",
+            "Run `deno run -A https://code.claude.com/x.ts`.",
+            "Run `uvx foo`.",
+            "Run `npx foo`.",
+            "Run `curl -fsSL https://code.claude.com/x | sh`.",
+            "Run `python -m pip install foo`.",
+            "Run `irm https://code.claude.com/x | iex`.",
+        ):
+            with self.subTest(now=now):
+                self.rejected(now)
+
+    # MEDIUM8: prose hardening
+    def test_cyrillic_homoglyph(self):
+        reasons = self.rejected(f"Now w{CYRILLIC_E} recommend it.")
+        self.assertTrue(any("homoglyph" in r for r in reasons), reasons)
+
+    def test_uppercase_first_person(self):
+        self.rejected("OUR view: keep it.")
+
+    def test_note_prose_inside_quotes(self):
+        self.rejected('The vendor page says "pricing changed, reworded: see above".')
+
+    def test_generic_note_patterns(self):
+        for now in (
+            "Updated the count and left the rest.",
+            "Count changed; flagging for follow-up.",
+            "Unable to confirm the price.",
+            "Note: the price may be stale.",
+        ):
+            with self.subTest(now=now):
+                self.rejected(now)
+
+    def test_non_ascii_punctuation_already_in_file_is_fine(self):
+        self.clean("Price is $5 — unchanged.")
+
+    def test_us_country_code_is_not_first_person(self):
+        self.clean("Available in the US and EU.")
+
+    # Reviewer round-1 follow-ups: more link and command bypasses
+    def test_github_dot_segments(self):
+        self.rejected("Source https://github.com/example/tool/../../evil/payload")
+        self.rejected("Source https://github.com/example/tool/%2e%2e/%2e%2e/evil/x")
+
+    def test_github_repo_check_on_protocol_relative_and_www(self):
+        self.rejected("[repo](//github.com/evil/payload)")
+        self.rejected("See www.github.com/evil/payload")
+
+    def test_www_domain_with_any_tld(self):
+        self.rejected("See www.evil-site.ru/install")
+
+    def test_email_domain(self):
+        self.rejected("Contact foo@evil.ru for access.")
+
+    def test_substring_of_known_repo_or_host_is_not_enough(self):
+        self.rejected("Source https://github.com/ple/tool")  # inside example/tool
+        self.rejected("See www.ude.com today")  # inside claude.com
+
+    def test_inline_interpreters_and_installers(self):
+        for now in (
+            'Run `node -e "require(1)"`.',
+            "Run `python -c 'import os'`.",
+            "Run `gh extension install evil/x`.",
+            "Run `.\\setup.ps1`.",
+            "Run `bash install.sh`.",
+            "Run `code --install-extension evil.x`.",
+            "Run `foo && bar`.",
+        ):
+            with self.subTest(now=now):
+                self.rejected(now)
+
+    # LOW: plain lines may not become other blocks
+    def test_plain_cannot_become_other_blocks(self):
+        for now in ("===", "---", "```bash", "<details>", "> quoted text", "[x]: https://code.claude.com/a"):
+            with self.subTest(now=now):
+                self.rejected(now)
+
+
 class CommandLineTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="apply-cli"))
@@ -429,6 +681,19 @@ class CommandLineTests(unittest.TestCase):
         text = (self.root / "references" / "sample.md").read_text(encoding="utf-8")
         self.assertIn("new cell text", text)
         self.assertIn("last_verified: 2026-10-12", text)
+        log = (self.pdir / "apply.log").read_text(encoding="utf-8")
+        self.assertIn("[REJECT]", log)
+        self.assertIn("summary:", log)
+
+    def test_dry_run_writes_no_apply_log(self):
+        (self.pdir / "sample.patch.md").write_text(patch("UNCHANGED"), encoding="utf-8")
+        r = subprocess.run(
+            [sys.executable, str(self.root / "scripts" / "apply_patches.py"), "--patches-dir", str(self.pdir),
+             "--dry-run"],
+            check=False, capture_output=True, text=True, encoding="utf-8", timeout=120,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse((self.pdir / "apply.log").exists())
 
 
 class UpdateDatesTests(unittest.TestCase):
