@@ -156,13 +156,35 @@ jobs:
         if: github.event.inputs.dry_run == 'true' && steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true'
         run: |
           # Intent-to-add makes brand-new files under updates/ show up in the stat.
-          [ -d updates ] && git add -N updates/
+          if [ -d updates ]; then git add -N updates/; fi
           git diff --stat
           echo "--- files under updates/ (bytes) ---"
           if [ -d updates ]; then
             find updates -type f -exec wc -c {} +
           else
             echo "(no updates/ folder)"
+          fi
+          # refresh.sh sends Claude's stderr to updates/<date>/<name>.log; warnings about
+          # settings or flags that did not take effect would show up there.
+          shopt -s nullglob
+          LOGS=(updates/*/*.log)
+          PATCHES=(updates/*/*.patch.md)
+          for f in "${LOGS[@]}"; do
+            echo "--- log: $f (first 60 lines) ---"
+            head -n 60 "$f"
+          done
+          for f in "${PATCHES[@]}"; do
+            echo "--- patch: $f (first 40 lines) ---"
+            head -n 40 "$f"
+          done
+          if [ ${#LOGS[@]} -eq 0 ]; then
+            echo "::error::dry run found no updates/*/*.log: the refresh step produced no log"
+            exit 1
+          fi
+          # A 'matches no tool' warning is only shown above, not fatal.
+          if grep -n -i -E 'did not load|were skipped|not been trusted|unknown option|unknown flag|unrecognized' "${LOGS[@]}"; then
+            echo "::error::a refresh log reports settings or flags that did not take effect"
+            exit 1
           fi
 
       # The write-capable App token is created only here, after the Claude step.
