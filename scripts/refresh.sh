@@ -77,6 +77,10 @@ echo "targets (${#TARGETS[@]}): ${TARGETS[*]}"
 
 mkdir -p "$OUTDIR"
 
+# Run claude from the repo root so "inside the working folder" means this repo,
+# whatever folder the script was started from.
+cd "$ROOT"
+
 for name in "${TARGETS[@]}"; do
   # Only plain reference file names are accepted (no path separators or sed metacharacters).
   if [[ ! "$name" =~ ^[A-Za-z0-9._-]+\.md$ ]]; then
@@ -98,14 +102,27 @@ for name in "${TARGETS[@]}"; do
     "$PROMPT")"
 
   # Claude prints the patch to stdout; stderr goes to the log.
-  # Read-only run: dontAsk denies every tool that is not pre-approved, and the
-  # write/shell tools are also listed as disallowed, so fetched web content
-  # cannot make this run write files or execute commands.
+  # Restricted run, so fetched web content cannot make it write files or run commands:
+  #   --tools                 only Read, WebFetch and WebSearch exist in this session.
+  #   --allowedTools          pre-approves only WebSearch and WebFetch. Read is not listed:
+  #                           in dontAsk mode a read inside the working folder (this repo,
+  #                           see the cd above) is allowed by default, and a read outside it is denied.
+  #   --disallowedTools       also denies the write, shell and MCP tools, and any Read of ./.git/.
+  #   --permission-mode       dontAsk denies every tool that is not pre-approved.
+  #   --settings              blocks reads outside the working folder and turns hooks off.
+  #   --setting-sources user  loads only user-level settings, never settings files from the repo.
+  #   --no-session-persistence  nothing from the session is saved to disk.
+  # The run can still send fetched or searched text to the web via WebFetch and
+  # WebSearch; it has no write tool, no shell, and no file access outside this repo.
   if claude -p "$task" \
       --model "$MODEL" \
-      --allowedTools "WebSearch,WebFetch,Read" \
-      --disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash" \
+      --tools "Read,WebFetch,WebSearch" \
+      --allowedTools "WebSearch,WebFetch" \
+      --disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash,mcp__*,Read(./.git/**)" \
       --permission-mode dontAsk \
+      --settings '{"permissions":{"blockReadsOutsideWorkingDirectories":true},"disableAllHooks":true}' \
+      --setting-sources user \
+      --no-session-persistence \
       > "$out" 2>"$OUTDIR/${name%.md}.log"; then
     if [[ -s "$out" ]]; then
       verdict="$(sed -n 's/^verdict: *//p' "$out" | head -1)"
