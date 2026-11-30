@@ -164,25 +164,33 @@ jobs:
           else
             echo "(no updates/ folder)"
           fi
-          # refresh.sh sends Claude's stderr to updates/<date>/<name>.log; warnings about
-          # settings or flags that did not take effect would show up there.
+          # refresh.sh sends Claude's stderr to updates/<date>/<name>.log (same date
+          # expression as refresh.sh); warnings about settings or flags that did not
+          # take effect would show up there. Only this run's folder is checked: older
+          # committed logs must neither fail nor satisfy the checks.
           shopt -s nullglob
-          LOGS=(updates/*/*.log)
-          PATCHES=(updates/*/*.patch.md)
+          RUN_DIR="updates/$(date +%F)"
+          LOGS=("$RUN_DIR"/*.log)
+          PATCHES=("$RUN_DIR"/*.patch.md)
+          # Log and patch text comes from untrusted web content: stop the runner from
+          # reading workflow commands while it is printed, then resume before any check.
+          STOP="$(openssl rand -hex 16)"
+          echo "::stop-commands::$STOP"
           for f in "${LOGS[@]}"; do
             echo "--- log: $f (first 60 lines) ---"
-            head -n 60 "$f"
+            head -n 60 "$f" || true
           done
           for f in "${PATCHES[@]}"; do
             echo "--- patch: $f (first 40 lines) ---"
-            head -n 40 "$f"
+            head -n 40 "$f" || true
           done
+          echo "::$STOP::"
           if [ ${#LOGS[@]} -eq 0 ]; then
-            echo "::error::dry run found no updates/*/*.log: the refresh step produced no log"
+            echo "::error::dry run found no $RUN_DIR/*.log: the refresh step produced no log"
             exit 1
           fi
           # A 'matches no tool' warning is only shown above, not fatal.
-          if grep -n -i -E 'did not load|were skipped|not been trusted|unknown option|unknown flag|unrecognized' "${LOGS[@]}"; then
+          if grep -H -n -i -E 'did not load|were skipped|not been trusted|unknown option|unknown flag|unrecognized' "${LOGS[@]}"; then
             echo "::error::a refresh log reports settings or flags that did not take effect"
             exit 1
           fi
