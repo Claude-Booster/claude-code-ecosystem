@@ -167,6 +167,10 @@ class WorkflowLogCheckTests(unittest.TestCase):
         self.assertRegex(step.split("\n", 1)[0], r"^[0-9a-f]{40} ")
         self.assertRegex(step, r"version: 3\.100\.1@sha256:[0-9a-f]{64}")
 
+    def test_verify_job_runs_apply_patch_unit_tests(self):
+        wf = (REPO / ".github" / "workflows" / "verify.yml").read_text(encoding="utf-8")
+        self.assertIn('python3 -m unittest discover -s tests -p "test_apply_patches.py"', wf)
+
     def test_prompt_asks_for_whole_single_lines_and_note_field(self):
         prompt = (REPO / "prompts" / "refresh.md").read_text(encoding="utf-8")
         self.assertIn("- was: <one whole line of the file, copied exactly", prompt)

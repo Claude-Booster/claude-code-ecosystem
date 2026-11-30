@@ -109,10 +109,12 @@ MARKERS = re.compile(
 )
 SEE = re.compile(r"\bsee\s+", re.IGNORECASE)
 COMMAND = re.compile(
-    r"\b(?:npm|pnpm|yarn|bun)\s+(?:i|install|add|exec|dlx|x|create|run)\b|\b(?:npx|pnpx|bunx|uvx)\s+\S"
+    r"\b(?:npm|pnpm|yarn|bun)(?:\.cmd)?\s+(?:i|install|add|exec|dlx|x|create|run)\b"
+    r"|\b(?:npx|pnpx|bunx|uvx)(?:\.cmd)?\s+\S"
     r"|\b(?:pip3?|pipx)\s+install\b|\bpython3?\s+-m\s+pip\b|\buv\s+(?:pip|tool|add|run)\b"
     r"|\b(?:brew|winget|choco|scoop|gem|cargo|go)\s+install\b|\bapt(?:-get)?\s+install\b|\bgo\s+run\b"
-    r"|\bdeno\s+(?:run|install)\b|\bdocker\s+(?:run|pull)\b|\bgit\s+clone\b"
+    r"|\bdeno\s+(?:run|install)\b|\b(?:docker|podman)\s+(?:run|pull)\b|\bgit\s+clone\b"
+    r"|\bpipx\s+run\b|\bcargo\s+binstall\b"
     r"|\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod|iex|Invoke-Expression)\b"
     r"|\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b|\bsudo\b|\b(?:ba|z)?sh\s+(?:-c\b|<\()|\beval\s|\bchmod\s+\+x\b"
     r"|(?:^|\s|&&|;)\./[\w.-]+|\bpowershell(?:\.exe)?\s+-|\bpwsh\s+-"
@@ -125,7 +127,13 @@ COMMAND = re.compile(
 SHELL_META = re.compile(r"&&|\|\||\|\s*\w|\$\(|;\s*\w|>\s*[/~\w]")
 HIDDEN_CATEGORIES = {"Cc", "Cf", "Co", "Cs", "Cn", "Zl", "Zp"}
 # Variation selectors are category Mn but invisible; they can smuggle data into text.
-HIDDEN_RANGES = ((0xFE00, 0xFE0F), (0xE0100, 0xE01EF))
+HIDDEN_RANGES = (
+    # Unicode Default_Ignorable_Code_Point ranges that are not category Cf/Cn,
+    # plus blank-looking letters (Hangul fillers, Braille blank).
+    (0x034F, 0x034F), (0x115F, 0x1160), (0x17B4, 0x17B5), (0x180B, 0x180F), (0x2800, 0x2800),
+    (0x3164, 0x3164), (0xFE00, 0xFE0F), (0xFFA0, 0xFFA0), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
+    (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF),
+)
 NONE_LINE = re.compile(r"^[-*]?\s*none(?: found)?\.?$", re.IGNORECASE)
 OUTCOMES = ("applied", "rejected", "partial", "missed", "ambiguous", "malformed")
 
@@ -154,14 +162,16 @@ def parse_verdict(text):
 
 def _block_problem(lines):
     """Why a ### change block cannot be applied safely, or None."""
-    was_n = sum(1 for ln in lines if re.match(r"^- was:", ln))
-    now_n = sum(1 for ln in lines if re.match(r"^- now:", ln))
+    was_n = sum(1 for ln in lines if re.match(r"^- was:", ln, re.IGNORECASE))
+    now_n = sum(1 for ln in lines if re.match(r"^- now:", ln, re.IGNORECASE))
     if was_n > 1 or now_n > 1:
         return f"block has {was_n} was: and {now_n} now: lines; use one ### block per change"
     if was_n == 0 or now_n == 0:
         return "change block has no was: line" if was_n == 0 else "change block has no now: line"
     for field in ("was", "now"):
-        start = next(i for i, ln in enumerate(lines) if ln.startswith(f"- {field}:"))
+        start = next(i for i, ln in enumerate(lines) if re.match(rf"^- {field}:", ln, re.IGNORECASE))
+        if not lines[start].split(":", 1)[1].strip():
+            return f"empty {field}: value"
         for ln in lines[start + 1:]:
             if FIELD_LINE.match(ln) or ln.startswith("###"):
                 break
@@ -183,10 +193,11 @@ def parse_changes(text):
     ):
         for change in re.split(r"^### .+", section_match.group(1), flags=re.MULTILINE):
             lines = change.split("\n")
-            if not any(re.match(r"^- (?:was|now):", ln) for ln in lines):
+            if not any(re.match(r"^- (?:was|now):", ln, re.IGNORECASE) for ln in lines):
                 continue
-            was_m = re.search(r"^- was:\s*(.*)$", change, re.MULTILINE)
-            now_m = re.search(r"^- now:\s*(.*)$", change, re.MULTILINE)
+            # [ \t]* (not \s*) so an empty value can never swallow the next line.
+            was_m = re.search(r"^- was:[ \t]*(.*)$", change, re.MULTILINE | re.IGNORECASE)
+            now_m = re.search(r"^- now:[ \t]*(.*)$", change, re.MULTILINE | re.IGNORECASE)
             items.append({
                 "was": was_m.group(1).strip() if was_m else None,
                 "now": now_m.group(1).strip() if now_m else None,
@@ -257,8 +268,9 @@ def normalize(text):
 
 
 def _host(url):
+    # Browsers and fetch tools treat "\\" like "/", so parse it that way.
     try:
-        host = (urlparse(url).hostname or "").lower().rstrip(".")
+        host = (urlparse(url.replace("\\", "/")).hostname or "").lower().rstrip(".")
     except ValueError:
         return "invalid-url"
     return host.removeprefix("www.")
@@ -335,19 +347,19 @@ def _github_repo(url):
     host = _host(url)
     if host not in GITHUB_HOSTS:
         return None
-    segs = [unquote(s) for s in urlparse(url).path.split("/") if s]
+    segs = [unquote(s) for s in urlparse(url.replace("\\", "/")).path.split("/") if s]
     if any(s in (".", "..") or "/" in s or "\\" in s for s in segs):
         return "?"
     off = GITHUB_HOSTS[host]
     if host == "api.github.com" and (not segs or segs[0] != "repos"):
         return ""
     segs = segs[off:]
-    return "/".join(segs[:2]).lower().removesuffix(".git") if segs else ""
+    return "/".join(segs[:2]).lower().rstrip(".,;:!?").removesuffix(".git") if segs else ""
 
 
 def _links(text):
     """(urls, hosts) in text. //host and www. links become https URLs; bare and e-mail domains are hosts."""
-    urls = URL.findall(text)
+    urls = [u.rstrip(".,;:!?") for u in URL.findall(text)]
     rest = URL.sub(" ", text)
     for pattern in (REL_URL, WWW_DOMAIN):
         urls += ["https://" + m.group(1) + (m.group(2) or "") for m in pattern.finditer(rest)]
@@ -371,6 +383,11 @@ def _link_problems(now, ref_text):
         if host not in ref_hosts and host not in ALLOWED_HOSTS and not _mentions(ref_low, host):
             reasons.append(f"new URL host '{host}' is not in the file or the allowed list")
     for url in urls:
+        authority = re.split(r"[/?#]", url.split("://", 1)[-1].removeprefix("//"), maxsplit=1)[0]
+        if "\\" in url:
+            reasons.append("backslash in a URL (parsed differently by browsers)")
+        if "@" in authority:
+            reasons.append("user name ('@') before the host in a URL")
         repo = _github_repo(url)
         if repo == "?":
             reasons.append("GitHub link with dot segments or encoded separators")
@@ -640,8 +657,13 @@ def main():
     out()
     out("summary: " + ", ".join(f"{v} {k}" for k, v in totals.items()))
     out("last_verified kept (needs a human): " + (", ".join(held) if held else "none"))
-    if not args.dry_run:
+    if args.dry_run:
+        pass
+    elif patches_dir.name == today:
         write_atomic(patches_dir / "apply.log", "\n".join(log) + "\n")
+    else:
+        # An older folder's apply.log is a committed record of that run: keep it.
+        print(f"apply.log not written: {patches_dir.name} is not today's folder")
     sys.exit(0)
 
 

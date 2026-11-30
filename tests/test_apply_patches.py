@@ -3,6 +3,7 @@
 Real cases come from earlier refresh runs (updates/2026-10-09 and the 2026-11-30
 auto-refresh branch), where patch prose was written into references.
 """
+import datetime as dt
 import importlib.util
 import re
 import shutil
@@ -653,6 +654,139 @@ class Round1ValidateTests(unittest.TestCase):
                 self.rejected(now)
 
 
+FIELD_FOLLOWERS = ("- source: https://code.claude.com/x", "- confidence: [VERIFIED]", "- note: a note",
+                   "- why include: reason", "- argument: reason", "### next change", "", "- was: other")
+
+
+class Round2ParsingTests(ApplyBase):
+    """Round 2 MEDIUM1 and LOW6: empty values and field-name case."""
+
+    def test_empty_now_is_malformed_whatever_follows(self):
+        for follower in FIELD_FOLLOWERS:
+            with self.subTest(follower=follower):
+                self.ref.write_text(REF, encoding="utf-8")
+                body = f"### x\n- was: Aggressive `/clear` between unrelated tasks\n- now:\n{follower}\n- source: y\n"
+                res = self.run_patch(raw_patch("CHANGED", body))
+                self.assertEqual(res["applied"], 0)
+                self.assertEqual(res["malformed"], 1)
+                self.assertEqual(self.text(), REF)
+
+    def test_empty_was_is_malformed_whatever_follows(self):
+        for follower in FIELD_FOLLOWERS:
+            if follower.startswith("- was:"):
+                follower = "- now: other"
+            with self.subTest(follower=follower):
+                self.ref.write_text(REF, encoding="utf-8")
+                body = f"### x\n- was:\n{follower}\n- now: new cell text\n- source: y\n"
+                res = self.run_patch(raw_patch("CHANGED", body))
+                self.assertEqual(res["applied"], 0)
+                self.assertGreaterEqual(res["malformed"], 1)
+                self.assertEqual(self.text(), REF)
+
+    def test_reviewer_repro_empty_now_before_source(self):
+        ref = REF + "\n- item one\n"
+        self.ref.write_text(ref, encoding="utf-8")
+        body = "### x\n- was: - item one\n- now:\n- source: https://code.claude.com/x\n"
+        res = self.run_patch(raw_patch("CHANGED", body))
+        self.assertEqual(res["applied"], 0)
+        self.assertNotIn("- source: https://code.claude.com/x", self.text())
+        self.assertIn("last_verified: 2026-10-12", self.text())
+
+    def test_whitespace_only_now_is_malformed(self):
+        body = "### x\n- was: old cell text\n- now:   \t\n- source: y\n"
+        self.assertEqual(self.run_patch(raw_patch("CHANGED", body))["malformed"], 1)
+
+    def test_capitalised_field_names_are_the_same_field(self):
+        body = "### x\n- Was: old cell text\n- Now: new cell text\n- source: https://code.claude.com/docs/x\n"
+        self.assertEqual(self.run_patch(raw_patch("CHANGED", body))["applied"], 1)
+        self.assertIn("new cell text", self.text())
+
+    def test_duplicate_field_in_other_case_is_malformed(self):
+        body = "### x\n- was: old cell text\n- now: new cell text\n- Now: other text\n- source: y\n"
+        res = self.run_patch(raw_patch("CHANGED", body))
+        self.assertEqual(res["malformed"], 1)
+        self.assertEqual(self.text(), REF)
+
+
+class Round2ApplyTests(ApplyBase):
+    """Round 2 LOW8: the table-cell '|' guard."""
+
+    def test_pipe_in_table_cell_is_rejected(self):
+        res = self.run_patch(patch("CHANGED", ("old cell text", "new | cell")))
+        self.assertEqual(res["rejected"], 1)
+        self.assertIn("| old cell text |", self.text())
+
+    def test_escaped_pipe_in_table_cell_is_fine(self):
+        res = self.run_patch(patch("CHANGED", ("old cell text", "new \\| cell")))
+        self.assertEqual(res["applied"], 1)
+
+
+class Round2ValidateTests(unittest.TestCase):
+    """Round 2 MEDIUM2 and LOW1/2/5/8."""
+
+    def rejected(self, now, old="old cell text", ref=REF):
+        reasons = ap.validate_now(now, old, ref)
+        self.assertTrue(reasons, f"expected rejection: {now!r}")
+        return reasons
+
+    def clean(self, now, old="old cell text", ref=REF):
+        self.assertEqual(ap.validate_now(now, old, ref), [])
+
+    # MEDIUM2: backslash and userinfo in URLs
+    def test_backslash_userinfo_forms(self):
+        for now in (
+            "Docs: https://evil.example.net\\@code.claude.com/docs",
+            "[docs](https://evil.example.net\\@code.claude.com/docs)",
+            "<https://evil.example.net\\@code.claude.com/docs>",
+            "Docs: https://evil.example.net\\\\@code.claude.com/docs",
+            "Docs: https://evil.example.net&#92;@code.claude.com/docs",
+            "Docs: https://evil.example.net&commat;code.claude.com/docs",
+            "Docs: https://user@code.claude.com/docs",
+        ):
+            with self.subTest(now=now):
+                self.rejected(now)
+
+    def test_host_treats_backslash_as_slash(self):
+        self.assertEqual(ap._host("https://evil.example.net\\@code.claude.com/docs"), "evil.example.net")
+
+    def test_github_repo_treats_backslash_as_slash(self):
+        self.assertEqual(ap._github_repo("https://github.com\\evil\\payload"), "evil/payload")
+
+    # LOW1: default-ignorable characters
+    def test_default_ignorables(self):
+        for cp in (0x034F, 0x17B4, 0x17B5, 0x180B, 0x180F, 0x2800, 0x115F, 0x1160, 0x3164, 0xFFA0, 0xFE0F,
+                   0xE0001, 0xE0041, 0x061C, 0x2065):
+            with self.subTest(cp=hex(cp)):
+                self.rejected(f"Clean{chr(cp)} text.")
+
+    def test_grapheme_joiner_in_command(self):
+        self.rejected(f"Run npm{chr(0x34F)} install evil-tool")
+
+    def test_hidden_char_only_visible_after_normalizing(self):
+        reasons = self.rejected("Clean&#8203; text.")
+        self.assertTrue(any("hidden" in r for r in reasons), reasons)
+
+    # LOW8: html.unescape must loop (double-encoded entities)
+    def test_double_encoded_html_comment(self):
+        reasons = self.rejected("Text &amp;lt;!-- hidden --&amp;gt; here")
+        self.assertTrue(any("HTML comment" in r for r in reasons), reasons)
+
+    # LOW2: more command forms
+    def test_more_command_forms_round2(self):
+        for now in ("Run `pipx run foo`.", "Run `cargo binstall foo`.", "Run `podman run foo`.",
+                    "Run `npm.cmd install foo`.", "Run `npx.cmd foo`.", "Run `docker run foo`."):
+            with self.subTest(now=now):
+                self.rejected(now)
+
+    # LOW5: trailing punctuation after a GitHub repo
+    def test_github_repo_with_trailing_punctuation(self):
+        ref = REF + "\nUses `acme/widget` for builds.\n"
+        for now in ("See https://github.com/acme/widget.", "See https://github.com/acme/widget, then go.",
+                    "See (https://github.com/acme/widget)."):
+            with self.subTest(now=now):
+                self.clean(now, ref=ref)
+
+
 class CommandLineTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="apply-cli"))
@@ -662,8 +796,35 @@ class CommandLineTests(unittest.TestCase):
         shutil.copy2(REPO / "scripts" / "apply_patches.py", self.root / "scripts")
         (self.root / "references").mkdir()
         (self.root / "references" / "sample.md").write_text(REF, encoding="utf-8")
-        self.pdir = self.root / "updates" / TODAY
+        # apply.log is written only for today's folder, so use the real date here.
+        self.pdir = self.root / "updates" / dt.date.today().isoformat()
         self.pdir.mkdir(parents=True)
+
+    def run_cli(self, *args):
+        return subprocess.run(
+            [sys.executable, str(self.root / "scripts" / "apply_patches.py"), *args],
+            check=False, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=120,
+        )
+
+    def test_older_folder_keeps_its_committed_apply_log(self):
+        old = self.root / "updates" / "2020-01-01"
+        old.mkdir()
+        (old / "sample.patch.md").write_text(patch("UNCHANGED"), encoding="utf-8")
+        (old / "apply.log").write_text("committed log\n", encoding="utf-8")
+        r = self.run_cli("--patches-dir", str(old))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((old / "apply.log").read_text(encoding="utf-8"), "committed log\n")
+        self.assertIn("apply.log not written", r.stdout)
+
+    def test_fallback_to_latest_older_folder_keeps_its_apply_log(self):
+        shutil.rmtree(self.pdir)
+        old = self.root / "updates" / "2020-01-01"
+        old.mkdir()
+        (old / "sample.patch.md").write_text(patch("UNCHANGED"), encoding="utf-8")
+        (old / "apply.log").write_text("committed log\n", encoding="utf-8")
+        r = self.run_cli()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((old / "apply.log").read_text(encoding="utf-8"), "committed log\n")
 
     def test_rejected_change_is_reported_and_not_fatal(self):
         (self.pdir / "sample.patch.md").write_text(
@@ -672,7 +833,7 @@ class CommandLineTests(unittest.TestCase):
         )
         r = subprocess.run(
             [sys.executable, str(self.root / "scripts" / "apply_patches.py"), "--patches-dir", str(self.pdir)],
-            check=False, capture_output=True, text=True, encoding="utf-8", timeout=120,
+            check=False, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=120,
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("[REJECT]", r.stdout)
@@ -690,7 +851,7 @@ class CommandLineTests(unittest.TestCase):
         r = subprocess.run(
             [sys.executable, str(self.root / "scripts" / "apply_patches.py"), "--patches-dir", str(self.pdir),
              "--dry-run"],
-            check=False, capture_output=True, text=True, encoding="utf-8", timeout=120,
+            check=False, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=120,
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertFalse((self.pdir / "apply.log").exists())
@@ -714,7 +875,7 @@ class UpdateDatesTests(unittest.TestCase):
 
     def run_dates(self):
         r = subprocess.run([sys.executable, str(self.root / "scripts" / "update_dates.py")],
-                           check=False, capture_output=True, text=True, encoding="utf-8", timeout=120)
+                           check=False, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=120)
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def corpus_date(self):

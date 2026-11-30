@@ -32,6 +32,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Fast unit tests of the patch applier and date sync. They gate merges because
+      # this job is the required check. Uses the runner's python3 (no extra action).
+      # tests/test_refresh.py needs bash and a long run, so it stays a local test.
+      - name: Unit tests (apply_patches, update_dates)
+        run: python3 -m unittest discover -s tests -p "test_apply_patches.py" -v
+
       - name: Scan for restricted identifiers
         env:
           BLOCKED_PATTERNS: ${{ secrets.BLOCKED_PATTERNS }}
