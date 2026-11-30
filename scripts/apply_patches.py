@@ -67,7 +67,7 @@ GITHUB_HOSTS = {"github.com": 0, "api.github.com": 1, "raw.githubusercontent.com
 
 # Section names used inside patch files. They do not exist in references.
 PATCH_SECTIONS = ("Could not verify", "New entries", "No longer relevant", "Status changes")
-FIELD_LINE = re.compile(r"^- (?:was|now|source|confidence|note|why(?: include)?|argument):", re.IGNORECASE)
+FIELD_LINE = re.compile(r"^- (?:was|now|source|confidence|note|why(?: include)?|argument):", re.IGNORECASE | re.ASCII)
 
 LIST_MARKER = re.compile(r"^(\s*)([-*+]|\d+[.)])(\s+)(.*)$")
 URL = re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s<>()\[\]`'\"]+", re.IGNORECASE)
@@ -82,6 +82,14 @@ BARE_DOMAIN = re.compile(
 # GitHub Markdown auto-links any www. domain and any e-mail address, whatever the TLD.
 WWW_DOMAIN = re.compile(r"(?<![\w@/.-])(www\.[a-z0-9-]+(?:\.[a-z0-9-]+)+)(/[^\s<>()\[\]`'\"]*)?", re.IGNORECASE)
 EMAIL_DOMAIN = re.compile(r"[\w.+-]+@((?:[a-z0-9-]+\.)+[a-z]{2,})(?![\w.-])", re.IGNORECASE)
+# Sequences that can start or change a link authority. Structural rule: a `now:` may
+# contain one only if the old line already contains that exact sequence. This does
+# not depend on recognising every URL shape (//host@host, /\\host, https:\\host, ...).
+LINK_FORMING = re.compile(r"@|\\|//|:/|:\\|www\.|\b[a-z][a-z0-9+.-]*:(?=[/\\])", re.IGNORECASE)
+# A backslash that an HTML entity produced (e.g. "&#92;.") must not be read as a
+# Markdown escape, so it is looked for in the entity-decoded text before escapes go.
+ENTITY_BACKSLASH = re.compile(r"\\(?=[/\\@.:])")
+SCHEME_NO_SLASHES = re.compile(r"\bhttps?:(?!//)", re.IGNORECASE)
 HTML_TAG = re.compile(r"</?([a-z][\w-]*)(?=[\s/>])[^>]*>", re.IGNORECASE)
 CODE_SPAN = re.compile(r"`[^`]*`")
 QUOTED = re.compile(r"`[^`]*`|\"[^\"]*\"|“[^”]*”")
@@ -109,12 +117,12 @@ MARKERS = re.compile(
 )
 SEE = re.compile(r"\bsee\s+", re.IGNORECASE)
 COMMAND = re.compile(
-    r"\b(?:npm|pnpm|yarn|bun)(?:\.cmd)?\s+(?:i|install|add|exec|dlx|x|create|run)\b"
-    r"|\b(?:npx|pnpx|bunx|uvx)(?:\.cmd)?\s+\S"
+    r"\b(?:npm|pnpm|yarn|bun)(?:\.cmd|\.exe)?\s+(?:i|install|add|exec|dlx|x|create|run)\b"
+    r"|\b(?:npx|pnpx|bunx|uvx)(?:\.cmd|\.exe)?\s+\S"
     r"|\b(?:pip3?|pipx)\s+install\b|\bpython3?\s+-m\s+pip\b|\buv\s+(?:pip|tool|add|run)\b"
     r"|\b(?:brew|winget|choco|scoop|gem|cargo|go)\s+install\b|\bapt(?:-get)?\s+install\b|\bgo\s+run\b"
-    r"|\bdeno\s+(?:run|install)\b|\b(?:docker|podman)\s+(?:run|pull)\b|\bgit\s+clone\b"
-    r"|\bpipx\s+run\b|\bcargo\s+binstall\b"
+    r"|\bdeno\s+(?:run|install)\b|\b(?:docker|podman)(?:\.exe)?\s+(?:run|pull)\b|\bgit\s+clone\b"
+    r"|\bpipx\s+(?:run|runpip)\b|\bcargo\s+binstall\b|\bnix\s+(?:run|shell|profile\s+install)\b"
     r"|\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod|iex|Invoke-Expression)\b"
     r"|\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b|\bsudo\b|\b(?:ba|z)?sh\s+(?:-c\b|<\()|\beval\s|\bchmod\s+\+x\b"
     r"|(?:^|\s|&&|;)\./[\w.-]+|\bpowershell(?:\.exe)?\s+-|\bpwsh\s+-"
@@ -162,14 +170,14 @@ def parse_verdict(text):
 
 def _block_problem(lines):
     """Why a ### change block cannot be applied safely, or None."""
-    was_n = sum(1 for ln in lines if re.match(r"^- was:", ln, re.IGNORECASE))
-    now_n = sum(1 for ln in lines if re.match(r"^- now:", ln, re.IGNORECASE))
+    was_n = sum(1 for ln in lines if re.match(r"^- was:", ln, re.IGNORECASE | re.ASCII))
+    now_n = sum(1 for ln in lines if re.match(r"^- now:", ln, re.IGNORECASE | re.ASCII))
     if was_n > 1 or now_n > 1:
         return f"block has {was_n} was: and {now_n} now: lines; use one ### block per change"
     if was_n == 0 or now_n == 0:
         return "change block has no was: line" if was_n == 0 else "change block has no now: line"
     for field in ("was", "now"):
-        start = next(i for i, ln in enumerate(lines) if re.match(rf"^- {field}:", ln, re.IGNORECASE))
+        start = next(i for i, ln in enumerate(lines) if re.match(rf"^- {field}:", ln, re.IGNORECASE | re.ASCII))
         if not lines[start].split(":", 1)[1].strip():
             return f"empty {field}: value"
         for ln in lines[start + 1:]:
@@ -193,11 +201,11 @@ def parse_changes(text):
     ):
         for change in re.split(r"^### .+", section_match.group(1), flags=re.MULTILINE):
             lines = change.split("\n")
-            if not any(re.match(r"^- (?:was|now):", ln, re.IGNORECASE) for ln in lines):
+            if not any(re.match(r"^- (?:was|now):", ln, re.IGNORECASE | re.ASCII) for ln in lines):
                 continue
             # [ \t]* (not \s*) so an empty value can never swallow the next line.
-            was_m = re.search(r"^- was:[ \t]*(.*)$", change, re.MULTILINE | re.IGNORECASE)
-            now_m = re.search(r"^- now:[ \t]*(.*)$", change, re.MULTILINE | re.IGNORECASE)
+            was_m = re.search(r"^- was:[ \t]*(.*)$", change, re.MULTILINE | re.IGNORECASE | re.ASCII)
+            now_m = re.search(r"^- now:[ \t]*(.*)$", change, re.MULTILINE | re.IGNORECASE | re.ASCII)
             items.append({
                 "was": was_m.group(1).strip() if was_m else None,
                 "now": now_m.group(1).strip() if now_m else None,
@@ -374,6 +382,22 @@ def _mentions(ref_low, token):
     return re.search(rf"(?<![\w.-]){re.escape(token)}(?![\w-]|\.\w)", ref_low) is not None
 
 
+def _decode_entities(text):
+    prev = None
+    while prev != text:
+        prev, text = text, html.unescape(text)
+    return unicodedata.normalize("NFKC", text)
+
+
+def _link_forming(text, raw):
+    """Every link-forming sequence in normalized `text` (also percent-decoded), plus
+    backslashes before / \\ @ . : in the entity-decoded `raw` text."""
+    found = {m.group(0).lower() for s in (text, unquote(text)) for m in LINK_FORMING.finditer(s)}
+    decoded = _decode_entities(raw)
+    found |= {"\\" + m.string[m.end()] for m in ENTITY_BACKSLASH.finditer(decoded)}
+    return found
+
+
 def _link_problems(now, ref_text):
     reasons = []
     ref_low = ref_text.lower()
@@ -440,6 +464,11 @@ def validate_now(now, old, ref_text, old_line=None):
         reasons.append(f"plain text replaced by a {new_kind} (would change the block structure)")
 
     reasons += _link_problems(text, ref_n)
+    added = sorted(_link_forming(text, now) - _link_forming(old_n, old_line))
+    if added:
+        reasons.append(f"adds link-forming text not in the old line ({' '.join(added)})")
+    if any(SCHEME_NO_SLASHES.search(s) for s in (text, unquote(text))):
+        reasons.append("http(s): not followed by //")
 
     if "<!--" in text:
         reasons.append("HTML comment")
