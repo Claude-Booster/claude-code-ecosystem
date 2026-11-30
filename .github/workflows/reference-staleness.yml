@@ -12,7 +12,10 @@ name: reference-auto-refresh
 # On repository_dispatch (refresh-weekly) / workflow_dispatch:
 #   1. detect stale files
 #   2. run refresh.sh → Claude re-verifies each stale file → patch in updates/
-#   3. apply_patches.py merges all verdicts automatically
+#   3. apply_patches.py applies the changes that pass its checks (whole-claim match,
+#      no reviewer prose, no new hosts or commands) and reports the rest; a file's
+#      last_verified moves only if all its changes applied, and the bundle dates
+#      (update_dates.py) only once every file's date has moved
 #   4. open a PR (not a direct push): push a branch and open a PR. The PR waits
 #      for human review; nothing here merges it.
 #
@@ -136,6 +139,11 @@ jobs:
       # AND app creds set (needed to land the result; a dry run passes that gate).
       - name: Install Claude Code
         if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
+        # Exact version, never a dist-tag (`stable`/`latest` move under us). 2.1.332 is the
+        # version the 2026-11-30 refresh ran with and the refresh.sh flags were checked on
+        # (npm `stable` was 2.1.326 then). To bump: `npm view @anthropic-ai/claude-code
+        # dist-tags`, pick a version, run a workflow_dispatch dry run (its log scan fails on
+        # flag/settings warnings), then change the number here.
         run: npm install -g @anthropic-ai/claude-code@2.1.332
 
       - name: Refresh stale files
@@ -189,8 +197,10 @@ jobs:
             echo "::error::dry run found no $RUN_DIR/*.log: the refresh step produced no log"
             exit 1
           fi
-          # A 'matches no tool' warning is only shown above, not fatal.
-          if grep -H -n -i -E 'did not load|were skipped|not been trusted|unknown option|unknown flag|unrecognized' "${LOGS[@]}"; then
+          # "matches no known tool" is fatal too: it means a --disallowedTools rule names a
+          # tool that does not exist, so that deny rule protects nothing (refresh.sh no
+          # longer lists the nonexistent MultiEdit, the only past source of this warning).
+          if grep -H -n -i -E 'did not load|were skipped|not been trusted|unknown option|unknown flag|unrecognized|matches no' "${LOGS[@]}"; then
             echo "::error::a refresh log reports settings or flags that did not take effect"
             exit 1
           fi

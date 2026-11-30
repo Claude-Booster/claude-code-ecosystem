@@ -57,8 +57,10 @@ class RefreshScriptTests(unittest.TestCase):
         # No bare Read: reads outside the working folder must stay denied in dontAsk mode.
         self.assertEqual(argv[argv.index("--allowedTools") + 1], "WebSearch,WebFetch")
         denied = argv[argv.index("--disallowedTools") + 1].split(",")
-        for tool in ("Write", "Edit", "MultiEdit", "NotebookEdit", "Bash", "mcp__*"):
+        for tool in ("Write", "Edit", "NotebookEdit", "Bash", "mcp__*"):
             self.assertIn(tool, denied)
+        # Claude Code has no MultiEdit tool; denying it only logs "matches no known tool".
+        self.assertNotIn("MultiEdit", denied)
         # A Read of anything under .git is denied through the flags.
         self.assertIn("Read(./.git/**)", denied)
         settings = json.loads(argv[argv.index("--settings") + 1])
@@ -135,6 +137,16 @@ class RefreshScriptTests(unittest.TestCase):
             self.skipTest("claude present in system PATH")
         self.assertEqual(r.returncode, 2)
         self.assertIn("not on PATH", r.stderr)
+
+
+class WorkflowLogCheckTests(unittest.TestCase):
+    """Static checks on the dry-run log scan in the refresh workflow (no bash needed)."""
+
+    def test_unknown_tool_deny_rule_warning_is_fatal(self):
+        wf = (REPO / ".github" / "workflows" / "reference-staleness.yml").read_text(encoding="utf-8")
+        scan = next(line for line in wf.splitlines() if "grep -H -n -i -E" in line)
+        self.assertIn("matches no", scan)
+        self.assertNotIn("matches no tool' warning is only shown", wf)
 
 
 if __name__ == "__main__":
