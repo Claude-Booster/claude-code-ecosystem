@@ -49,16 +49,24 @@ fingerprints:
   rule_id: LP1
   file: scripts/apply_patches.py
   reason: 'Maintainer-only CI script (applies reviewed refresh patches to references/); not used by the skill at run time and not part of the submission set. Writing files is its purpose.'
-- hash: sha256:cac73cf37f283e3d21e15e977f37be397700973a93936ad267f49554ad3c92aa
+- hash: sha256:ee804adf6cf0f1057dca7303e868b17a925b884c062c2c1da16e330f27008513
   rule_id: AST4
   file: tests/test_refresh.py
   reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
-- hash: sha256:1e698215e4b20c68ea2465914a7e4306fcc6137c089ef08d1631de50b6014f52
+- hash: sha256:89a32afffab940a643e724a81fe69e94936a28d094ec20409ae33eb36f538d07
+  rule_id: AST4
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:19acfd42949772b5c88fdaec2a7c804f9590d768b49ee5bbfbb0eb8650ac1a93
+  rule_id: LP1
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:c34b8212e226ce7f6758dd799b1d54840977497e2df9429983964ec517b364e8
   rule_id: E2
   file: tests/test_refresh.py
   reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
-- hash: sha256:4a14f17a6fe13cc0b3efeed599ef5b9715988b8d136c36ff037ffce9dda9d1b6
-  rule_id: LP1
+- hash: sha256:325c2dda16184863739ef4a84e1aae17745967bf10a3e556ce7d631a6ca00bf2
+  rule_id: E2
   file: tests/test_refresh.py
   reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
 - hash: sha256:f40cb1d86f8825303082465d3b7849795134686b4d81f381ce4ca551d357a3ab

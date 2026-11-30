@@ -1,4 +1,5 @@
 """Tests for scripts/refresh.sh, run against a stub `claude` so nothing touches the network."""
+import json
 import os
 import shutil
 import stat
@@ -12,6 +13,7 @@ BASH = shutil.which("bash")
 
 STUB = """#!/usr/bin/env bash
 printf '%s\\n' "$@" > "$STUB_LOG.$$"
+pwd > "${STUB_LOG}_cwd.$$"
 printf 'verdict: UNCHANGED\\n'
 """
 
@@ -51,13 +53,39 @@ class RefreshScriptTests(unittest.TestCase):
         argv = calls[0].read_text(encoding="utf-8").splitlines()
         self.assertEqual(argv[argv.index("--permission-mode") + 1], "dontAsk")
         self.assertNotIn("bypassPermissions", argv)
-        self.assertEqual(argv[argv.index("--allowedTools") + 1], "WebSearch,WebFetch,Read")
+        self.assertEqual(argv[argv.index("--tools") + 1], "Read,WebFetch,WebSearch")
+        # No bare Read: reads outside the working folder must stay denied in dontAsk mode.
+        self.assertEqual(argv[argv.index("--allowedTools") + 1], "WebSearch,WebFetch")
         denied = argv[argv.index("--disallowedTools") + 1].split(",")
-        for tool in ("Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"):
+        for tool in ("Write", "Edit", "MultiEdit", "NotebookEdit", "Bash", "mcp__*"):
             self.assertIn(tool, denied)
+        # A Read of anything under .git is denied through the flags.
+        self.assertIn("Read(./.git/**)", denied)
+        settings = json.loads(argv[argv.index("--settings") + 1])
+        self.assertIs(settings["permissions"]["blockReadsOutsideWorkingDirectories"], True)
+        self.assertIs(settings["disableAllHooks"], True)
+        self.assertEqual(argv[argv.index("--setting-sources") + 1], "user")
+        self.assertIn("--no-session-persistence", argv)
+        self.assertNotIn("--bare", argv)
         patches = list((self.root / "updates").glob("*/landscape.patch.md"))
         self.assertEqual(len(patches), 1)
         self.assertIn("verdict: UNCHANGED", patches[0].read_text(encoding="utf-8"))
+
+    def test_claude_runs_from_repo_root_whatever_the_start_folder(self):
+        elsewhere = self.tmp / "elsewhere"
+        elsewhere.mkdir()
+        env = dict(os.environ)
+        env["STUB_LOG"] = str(self.log).replace("\\", "/")
+        env["PATH"] = f"{self.bin.as_posix()}{os.pathsep}{env['PATH']}"
+        script = (self.root / "scripts" / "refresh.sh").as_posix()
+        r = subprocess.run(
+            [BASH, script, "--file", "landscape.md"],
+            cwd=elsewhere, env=env, capture_output=True, text=True, timeout=1500, stdin=subprocess.DEVNULL,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        cwds = list(self.tmp.glob("calls_cwd.*"))
+        self.assertEqual(len(cwds), 1)
+        self.assertTrue(cwds[0].read_text(encoding="utf-8").strip().endswith("/repo"))
 
     def test_prompt_placeholders_are_substituted_literally(self):
         # The repo path contains '&', which is a sed replacement metacharacter.

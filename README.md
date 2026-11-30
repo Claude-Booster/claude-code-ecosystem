@@ -80,7 +80,7 @@ python3 scripts/check_refs.py
 
 `refresh.sh` never edits `references/` — it only emits review patches. Apply what you accept and **bump `last_verified`** in the file's front matter (forgetting that bump silently stops the loop), or run `python3 scripts/apply_patches.py` (maintainer/CI script, not part of the skill) to apply them automatically.
 
-**On CI (automatic):** the [`reference-auto-refresh`](.github/workflows/reference-staleness.yml) workflow runs weekly, fired by an **external scheduler** at 13:00 Asia/Manila (see *Weekly trigger* below — GitHub's own `schedule:` cron is deliberately not used because it fires hours late). It detects stale files, runs `refresh.sh`, applies the patches, and lands the result as an **auto-merge PR** that merges once the `verify` check passes.
+**On CI (automatic):** the [`reference-auto-refresh`](.github/workflows/reference-staleness.yml) workflow runs weekly, fired by an **external scheduler** at 13:00 Asia/Manila (see *Weekly trigger* below — GitHub's own `schedule:` cron is deliberately not used because it fires hours late). It detects stale files, runs `refresh.sh`, applies the patches, and opens a **pull request** with the result. The PR waits for human review; the workflow does not merge it.
 
 ### Self-hosting the refresh loop (forks)
 
@@ -91,13 +91,12 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 | Secret | Purpose |
 |---|---|
 | `CLAUDE_CODE_OAUTH_TOKEN` | Auth for the headless Claude that re-verifies the files |
-| `REFRESH_APP_ID` / `REFRESH_APP_PRIVATE_KEY` | A **GitHub App** (repo permissions **Contents: Read & write** + **Pull requests: Read & write**, *installed on the repo*). The job opens the PR with the App token on purpose — a `GITHUB_TOKEN`-authored PR does **not** trigger the `verify` check, so auto-merge would hang forever |
+| `REFRESH_APP_ID` / `REFRESH_APP_PRIVATE_KEY` | A **GitHub App** (repo permissions **Contents: Read & write** + **Pull requests: Read & write**, *installed on the repo*). The job opens the PR with the App token on purpose — a `GITHUB_TOKEN`-authored PR does **not** trigger the `verify` check. The token is created only after the Claude step has finished. A dry run (see below) does not need these two secrets |
 | `BLOCKED_PATTERNS` | Only if you also run the `verify` commit-guard workflow — the restricted-identifier regex it scans for |
 
 **Repo settings:**
 
-- **Allow auto-merge: ON** and **squash merging allowed** (Settings → General → Pull Requests) — the job uses `gh pr merge --squash --auto`.
-- **Branch protection** on the default branch **requiring the `verify` status check**, so auto-merge waits for it. The App-authored PR satisfies the check legitimately, so no bypass is needed even with `enforce_admins`.
+- **Branch protection** on the default branch **requiring the `verify` status check**. The App-authored PR triggers that check, so no bypass is needed even with `enforce_admins`. The job never merges the PR; a person reviews and merges it.
 
 **Weekly trigger (external scheduler):** GitHub's own `schedule:` cron fires hours late, so it is **not** used. The workflow triggers on `repository_dispatch` (type `refresh-weekly`) POSTed by an external scheduler at the exact time — set up a free job at [cron-job.org](https://console.cron-job.org):
 
@@ -106,7 +105,7 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 - **Body:** `{"event_type":"refresh-weekly"}` — add `,"client_payload":{"force":true}` to refresh **all** files regardless of the staleness horizon
 - **Schedule:** every **Monday 13:00**, timezone **Asia/Manila** (no DST — stable year-round)
 
-**Force a full refresh on demand:** from the **Actions → reference-auto-refresh → Run workflow** button, set **force = true** (the `workflow_dispatch` input) to re-verify every file now, ignoring the 7-day horizon — useful for testing the pipeline or after a major ecosystem shift.
+**Force a full refresh on demand:** from the **Actions → reference-auto-refresh → Run workflow** button, set **force = true** (the `workflow_dispatch` input) to re-verify every file now, ignoring the 7-day horizon — useful for testing the pipeline or after a major ecosystem shift. Set **dry_run = true** to run the refresh and print the diff stat and the sizes of the files under `updates/` in the job log without opening a PR; it needs only `CLAUDE_CODE_OAUTH_TOKEN`.
 
 `<PAT>` is a GitHub token the `/dispatches` endpoint requires. It lives only in the scheduler's Authorization header, **not** as a repo secret — i.e. it's stored by a third party (cron-job.org), so prefer a **fine-grained token scoped to this one repo with an expiry** (permission **Contents: Read & write** is enough) over a classic **`repo`** token, which grants broad write across *all* your repos. Rotate it periodically. Test it by sending the same request once from any HTTP client (`POST` to the dispatch endpoint above, header `Authorization: Bearer <PAT>`, header `Accept: application/vnd.github+json`, body `{"event_type":"refresh-weekly"}`) and checking that a run appears under Actions.
 
@@ -114,7 +113,7 @@ The CI loop needs secrets, repo settings, and an external trigger that cloning d
 
 ## Security note
 
-This repo does **not** ship a project-level `.claude/settings.json` allow rule. `scripts/refresh.sh` starts a separate headless Claude Code run (`claude -p`) with `--allowedTools "WebSearch,WebFetch,Read"`, `--disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash"` and `--permission-mode dontAsk` (anything not pre-approved is denied), so it can still search and fetch the web and read files; only writing and shell access are blocked. The prompt tells the model to treat fetched content as untrusted. Run it deliberately, in your own shell, when you want a refresh. The weekly CI workflow runs it unattended and opens an auto-merge PR; that pipeline is a repo-maintenance feature, not something the skill itself triggers in a session. If you want your own sessions to run it without a prompt, add the rule to your personal `.claude/settings.local.json` instead of committing it: a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
+This repo does **not** ship a project-level `.claude/settings.json` allow rule. `scripts/refresh.sh` starts a separate Claude Code run in non-interactive mode (`claude -p`). The script first changes into the repo folder. That run has only the Read, WebFetch and WebSearch tools (`--tools`), with `--permission-mode dontAsk` (anything not pre-approved is denied) and only the two web tools pre-approved. It can read files inside the repo folder (the `.git` folder is denied), and can search and fetch the web. It has no write or shell tools, and reads outside the repo folder are blocked. Hooks are turned off and the session is not saved. Settings files stored in the repo are not loaded. The prompt tells the model to treat fetched content as untrusted. Run it deliberately, in your own shell, when you want a refresh. The weekly CI workflow runs it unattended, with no write-capable token on the runner: the GitHub App token is created only after the Claude step, to open a PR that waits for human review. That pipeline is a repo-maintenance feature, not something the skill itself triggers in a session. If you want your own sessions to run it without a prompt, add the rule to your personal `.claude/settings.local.json` instead of committing it: a repo's `.claude/settings.json` is a [known attack surface](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-59536).
 
 ## License
 

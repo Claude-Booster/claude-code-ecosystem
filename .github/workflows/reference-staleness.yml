@@ -13,21 +13,25 @@ name: reference-auto-refresh
 #   1. detect stale files
 #   2. run refresh.sh → Claude re-verifies each stale file → patch in updates/
 #   3. apply_patches.py merges all verdicts automatically
-#   4. land the result as an AUTO-MERGE PR (not a direct push): push a branch,
-#      open a PR, enable auto-merge. The PR merges itself once `verify` is green.
+#   4. open a PR (not a direct push): push a branch and open a PR. The PR waits
+#      for human review; nothing here merges it.
 #
 # Why a PR and not a direct push: `master` is a protected branch (required
 # `verify` check + enforce_admins). A direct push — even from a bot — is
-# rejected, and a push made with GITHUB_TOKEN never triggers the check that
-# would unblock it (deadlock). The PR is opened with a GitHub App token, not
-# GITHUB_TOKEN, specifically because GITHUB_TOKEN-authored PRs do NOT trigger
-# further workflow runs — so `verify` would never start and auto-merge would
-# hang. Provision the app via repo secrets REFRESH_APP_ID and
-# REFRESH_APP_PRIVATE_KEY (Contents: RW + Pull requests: RW, installed on this
-# repo). Without them the job skips cleanly instead of failing.
+# rejected. The PR is opened with a GitHub App token, not GITHUB_TOKEN,
+# because GITHUB_TOKEN-authored PRs do NOT trigger further workflow runs, so
+# `verify` would never start. Provision the app via repo secrets REFRESH_APP_ID
+# and REFRESH_APP_PRIVATE_KEY (Contents: RW + Pull requests: RW, installed on
+# this repo). Without them the job skips cleanly instead of failing.
 #
-# Repo prerequisites (set out of band, once): "Allow auto-merge" must be ON and
-# squash merging allowed — the landing step uses `gh pr merge --squash --auto`.
+# Token hygiene: checkout does not persist any credential, and the write-capable
+# App token is minted only AFTER the Claude step has finished, in the step that
+# opens the PR. Claude reads untrusted web pages, so no write token may exist
+# while it runs.
+#
+# Dry run: workflow_dispatch with dry_run=true runs everything up to the patch
+# step, prints the diff stat and the updates/ file sizes to the job log, and
+# stops. It needs only CLAUDE_CODE_OAUTH_TOKEN (no App secrets) and opens no PR.
 #
 # On pull_request (references/** or SKILL.md changed):
 #   gate only — block merge if any file is stale or malformed.
@@ -39,6 +43,10 @@ on:
     inputs:
       force:
         description: "Refresh ALL reference files, ignoring the staleness horizon"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run: run the refresh, print the diff stat and updates/ sizes, open no PR (App secrets not needed)"
         type: boolean
         default: false
   pull_request:
@@ -54,7 +62,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Run staleness gate
         run: python3 scripts/check_refs.py
@@ -71,26 +79,23 @@ jobs:
         id: appcreds
         env:
           APP_ID: ${{ secrets.REFRESH_APP_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' }}
         run: |
-          if [ -n "$APP_ID" ]; then
+          # A dry run opens no PR, so it does not need the App; treat the gate as passed.
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "dry run: App credentials not required."
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$APP_ID" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
-            echo "REFRESH_APP_ID / REFRESH_APP_PRIVATE_KEY not set — cannot open an auto-merge PR against protected master. Skipping refresh." >&2
+            echo "REFRESH_APP_ID / REFRESH_APP_PRIVATE_KEY not set — cannot open a PR against protected master. Skipping refresh." >&2
             echo "configured=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Generate GitHub App token
-        id: app-token
-        if: steps.appcreds.outputs.configured == 'true'
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ secrets.REFRESH_APP_ID }}
-          private-key: ${{ secrets.REFRESH_APP_PRIVATE_KEY }}
-
       - name: Checkout (full history)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          token: ${{ steps.app-token.outputs.token || github.token }}
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Check for stale files
@@ -128,10 +133,10 @@ jobs:
           fi
 
       # From here on, every step requires: stale files present, Claude creds set,
-      # AND app creds set (needed to land the result).
+      # AND app creds set (needed to land the result; a dry run passes that gate).
       - name: Install Claude Code
         if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
-        run: npm install -g @anthropic-ai/claude-code
+        run: npm install -g @anthropic-ai/claude-code@2.1.332
 
       - name: Refresh stale files
         if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
@@ -147,8 +152,60 @@ jobs:
         if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
         run: python3 scripts/update_dates.py
 
-      - name: Open auto-merge PR
-        if: steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
+      - name: Dry-run report
+        if: github.event.inputs.dry_run == 'true' && steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true'
+        run: |
+          # Intent-to-add makes brand-new files under updates/ show up in the stat.
+          if [ -d updates ]; then git add -N updates/; fi
+          git diff --stat
+          echo "--- files under updates/ (bytes) ---"
+          if [ -d updates ]; then
+            find updates -type f -exec wc -c {} +
+          else
+            echo "(no updates/ folder)"
+          fi
+          # refresh.sh sends Claude's stderr to updates/<date>/<name>.log (same date
+          # expression as refresh.sh); warnings about settings or flags that did not
+          # take effect would show up there. Only this run's folder is checked: older
+          # committed logs must neither fail nor satisfy the checks.
+          shopt -s nullglob
+          RUN_DIR="updates/$(date +%F)"
+          LOGS=("$RUN_DIR"/*.log)
+          PATCHES=("$RUN_DIR"/*.patch.md)
+          # Log and patch text comes from untrusted web content: stop the runner from
+          # reading workflow commands while it is printed, then resume before any check.
+          STOP="$(openssl rand -hex 16)"
+          echo "::stop-commands::$STOP"
+          for f in "${LOGS[@]}"; do
+            echo "--- log: $f (first 60 lines) ---"
+            head -n 60 "$f" || true
+          done
+          for f in "${PATCHES[@]}"; do
+            echo "--- patch: $f (first 40 lines) ---"
+            head -n 40 "$f" || true
+          done
+          echo "::$STOP::"
+          if [ ${#LOGS[@]} -eq 0 ]; then
+            echo "::error::dry run found no $RUN_DIR/*.log: the refresh step produced no log"
+            exit 1
+          fi
+          # A 'matches no tool' warning is only shown above, not fatal.
+          if grep -H -n -i -E 'did not load|were skipped|not been trusted|unknown option|unknown flag|unrecognized' "${LOGS[@]}"; then
+            echo "::error::a refresh log reports settings or flags that did not take effect"
+            exit 1
+          fi
+
+      # The write-capable App token is created only here, after the Claude step.
+      - name: Generate GitHub App token
+        id: app-token
+        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        with:
+          app-id: ${{ secrets.REFRESH_APP_ID }}
+          private-key: ${{ secrets.REFRESH_APP_PRIVATE_KEY }}
+
+      - name: Open refresh PR
+        if: github.event.inputs.dry_run != 'true' && steps.gate.outputs.stale_count != '0' && steps.creds.outputs.configured == 'true' && steps.appcreds.outputs.configured == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
@@ -169,8 +226,9 @@ jobs:
           BRANCH="auto-refresh/${TODAY}-${GITHUB_RUN_ID}"
           git switch -c "$BRANCH"
           git commit -m "chore: auto-refresh reference files ${TODAY}"
+          # Checkout stored no credential; let git use the App token from GH_TOKEN.
+          gh auth setup-git
           git push -u origin "$BRANCH"
           gh pr create --base master --head "$BRANCH" \
             --title "chore: auto-refresh reference files ${TODAY}" \
-            --body "Automated weekly reference re-verification. Review patches under \`updates/${TODAY}/\`. Auto-merges once the \`verify\` check passes."
-          gh pr merge "$BRANCH" --squash --auto --delete-branch
+            --body "Automated weekly reference re-verification. Review patches under \`updates/${TODAY}/\`. This PR waits for human review and is not merged automatically."
