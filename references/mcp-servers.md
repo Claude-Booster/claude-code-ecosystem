@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-10-12
+last_verified: 2026-11-30
 volatility: medium
 verify_horizon_days: 7
 primary_sources:
@@ -9,7 +9,7 @@ primary_sources:
 
 # MCP Servers
 
-Snapshot 2026-10-12.
+Snapshot 2026-11-30.
 
 ## Contents
 - Selection rule

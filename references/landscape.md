@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-10-12
+last_verified: 2026-11-30
 volatility: high
 verify_horizon_days: 7
 primary_sources:
@@ -8,7 +8,7 @@ primary_sources:
 
 # Competitive Landscape
 
-Snapshot 2026-10-12. `[VOLATILE]` — this table dates faster than anything else in the bundle.
+Snapshot 2026-11-30. `[VOLATILE]` — this table dates faster than anything else in the bundle.
 
 ## Contents
 - Status check before recommending

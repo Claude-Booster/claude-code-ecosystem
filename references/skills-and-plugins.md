@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-10-12
+last_verified: 2026-11-30
 volatility: medium
 verify_horizon_days: 7
 primary_sources:
@@ -9,7 +9,7 @@ primary_sources:
 
 # Skills and Plugins
 
-Snapshot 2026-10-12.
+Snapshot 2026-11-30.
 
 ## Contents
 - Why Skills displaced MCP
@@ -51,7 +51,7 @@ Community consensus, largely converged:
 | Repo | What it is | Signal |
 |---|---|---|
 | `anthropics/skills` | Official. Skill Creator plus document skills. | Note: the pre-built PowerPoint/Excel/Word/PDF skills are **not** available in Claude Code. The bundled claude-api skill is. |
-| `obra/superpowers` | Jesse Vincent's flagship framework — reframes Claude Code as a small dev team: brainstorming, subagent-driven dev, systematic debugging, red/green TDD, skill authoring. MIT. Accepted into Anthropic's marketplace. | `[VERIFIED]` ~298k GitHub stars (297,960 from the GitHub API on 2026-10-12; repo not archived, last push 2026-10-10, MIT). This is a primary source, so the dispute is settled as of this date. The figure is still rising, so quote it with its date. The official catalog also lists Superpowers at `[VENDOR]` 1,009,371 installs, with no "Anthropic verified" badge. |
+| `obra/superpowers` | Jesse Vincent's flagship framework — reframes Claude Code as a small dev team: brainstorming, subagent-driven dev, systematic debugging, red/green TDD, skill authoring. MIT. Accepted into Anthropic's marketplace. | `[VERIFIED]` ~330k GitHub stars (330,039 from the GitHub API on 2026-11-30; not archived, last push 2026-11-28, MIT). This is a primary source, so the dispute is settled as of this date. The figure is still rising, so quote it with its date. `[VENDOR]` The Superpowers detail page shows an "Anthropic verified" badge directly under the title (checked by verbatim quote on 2026-11-30). It shows 1,009,371 installs and has no "Made by" label. I can't tell whether the badge was added after 2026-10-12 or was misread then. |
 | `awesome-claude-skills`, `ComposioHQ/awesome-claude-skills` | curated lists | |
 `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026-06-26 and is read-only. Its README ("GSD Has Moved") names **open-gsd/gsd-core** as the active home. That repo is live: created 2026-05-22, last push 2026-10-12, about 10.4k stars. This happened before 2026-10-09, so it is an existing error, not a new event. The file currently presents an archived project as live. gstack (`garrytan/gstack`) is live: not archived, last push 2026-10-12.
 | Vendor skills | Vercel React best-practices, Supabase, Sentry, Trail of Bits static-analysis, n8n, Hookdeck | Usually the highest signal-to-noise — maintained by people who own the API |
@@ -69,7 +69,7 @@ Installed to `~/.claude/plugins/`. Toggle on and off without touching project co
 
 ## Marketplaces and notable plugins
 
-**Official** (`claude-plugins-official`, Anthropic-curated): `[VENDOR]` The official web catalog lists **342 plugins** (claude.com/marketplace/plugins header, 2026-10-12). Treat the number as drifting. The docs still say the catalog "changes often, so this page doesn't list it." The Anthropic-built vs. partner-built split (~33/~68) is no longer published anywhere primary; Anthropic's docs now say the catalog "changes often, so this page doesn't list it." Anthropic's own named plugins still include commit-commands, code-review, feature-dev, security-guidance, and the language-server plugins.
+**Official** (`claude-plugins-official`, Anthropic-curated): `[VENDOR]` The official web catalog header reads **547 plugins** (claude.com/marketplace/plugins, 2026-11-30), up from 342 on 2026-10-12. Treat it as drifting. The docs still don't list the catalog because it "changes often." Treat the number as drifting. The docs still say the catalog "changes often, so this page doesn't list it." The Anthropic-built vs. partner-built split (~33/~68) is no longer published anywhere primary; Anthropic's docs now say the catalog "changes often, so this page doesn't list it." Anthropic's own named plugins still include commit-commands, code-review, feature-dev, security-guidance, and the language-server plugins.
 
 **Community marketplaces:** buildwithclaude.com, claudemarketplaces.com, aitmpl.com, Agensi. `[REPORTED]` third-party plugin count reached the thousands by mid-2026.
 
@@ -79,6 +79,6 @@ Installed to `~/.claude/plugins/`. Toggle on and off without touching project co
 - **pr-review-toolkit** — specialized review subagents
 - **security-guidance**
 - **LSP plugins** (pyright, etc.) — cheap, high-value; give the agent real symbol resolution
-- **Langfuse-observability** — a tracing plugin made by Langfuse and listed in the official marketplace. It does not have the "Anthropic verified" badge. `[VENDOR]` 575 installs (2026-10-12). "Official" should mean "in the official marketplace," not "made by Anthropic." At this install count, its place in "Standouts" is weak.
+- `[VENDOR]` The Langfuse Observability detail page shows "Anthropic verified" under the title and 575 installs, with no "Made by" label (2026-11-30). The badge now seems to appear on many listings, including third-party ones (Superpowers, Context7, Playwright, GitHub). So "Anthropic verified" can't be used to tell Anthropic-made plugins from partner plugins. Keep the point that "Official" means "in the official marketplace," but change the evidence behind it. `[VENDOR]` 575 installs (2026-10-12). "Official" should mean "in the official marketplace," not "made by Anthropic." At this install count, its place in "Standouts" is weak.
 
 **Caution:** installing plugins re-creates the MCP bloat problem one level up, since plugins can carry MCP servers. Check what a plugin bundles before installing.
