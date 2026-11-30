@@ -118,4 +118,4 @@ This repo does **not** ship a project-level `.claude/settings.json` allow rule. 
 
 ## License
 
-MIT
+Released under the MIT License. See the [LICENSE](LICENSE) file.
