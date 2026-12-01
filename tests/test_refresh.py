@@ -57,8 +57,10 @@ class RefreshScriptTests(unittest.TestCase):
         # No bare Read: reads outside the working folder must stay denied in dontAsk mode.
         self.assertEqual(argv[argv.index("--allowedTools") + 1], "WebSearch,WebFetch")
         denied = argv[argv.index("--disallowedTools") + 1].split(",")
-        for tool in ("Write", "Edit", "MultiEdit", "NotebookEdit", "Bash", "mcp__*"):
+        for tool in ("Write", "Edit", "NotebookEdit", "Bash", "mcp__*"):
             self.assertIn(tool, denied)
+        # Claude Code has no MultiEdit tool; denying it only logs "matches no known tool".
+        self.assertNotIn("MultiEdit", denied)
         # A Read of anything under .git is denied through the flags.
         self.assertIn("Read(./.git/**)", denied)
         settings = json.loads(argv[argv.index("--settings") + 1])
@@ -135,6 +137,46 @@ class RefreshScriptTests(unittest.TestCase):
             self.skipTest("claude present in system PATH")
         self.assertEqual(r.returncode, 2)
         self.assertIn("not on PATH", r.stderr)
+
+
+class WorkflowLogCheckTests(unittest.TestCase):
+    """Static checks on the dry-run log scan in the refresh workflow (no bash needed)."""
+
+    def test_unknown_tool_deny_rule_warning_is_fatal(self):
+        wf = (REPO / ".github" / "workflows" / "reference-staleness.yml").read_text(encoding="utf-8")
+        scan = next(line for line in wf.splitlines() if "grep -H -n -i -E" in line)
+        self.assertIn("matches no", scan)
+        self.assertNotIn("matches no tool' warning is only shown", wf)
+
+    def test_apply_log_is_kept_out_of_the_claude_log_scan(self):
+        wf = (REPO / ".github" / "workflows" / "reference-staleness.yml").read_text(encoding="utf-8")
+        self.assertIn('[[ "$f" == */apply.log ]] && continue', wf)
+        # updates/ (which holds apply.log) is staged for the refresh PR.
+        self.assertIn("git add references/ updates/", wf)
+
+    def test_apply_step_output_runs_under_stop_commands(self):
+        wf = (REPO / ".github" / "workflows" / "reference-staleness.yml").read_text(encoding="utf-8")
+        step = wf.split("- name: Apply patches", 1)[1].split("- name:", 1)[0]
+        self.assertIn('echo "::stop-commands::$STOP"', step)
+        self.assertIn("python3 scripts/apply_patches.py", step)
+        self.assertIn('echo "::$STOP::"', step)
+
+    def test_trufflehog_image_is_pinned(self):
+        wf = (REPO / ".github" / "workflows" / "verify.yml").read_text(encoding="utf-8")
+        step = wf.split("trufflesecurity/trufflehog@", 1)[1]
+        self.assertRegex(step.split("\n", 1)[0], r"^[0-9a-f]{40} ")
+        self.assertRegex(step, r"version: 3\.100\.1@sha256:[0-9a-f]{64}")
+
+    def test_verify_job_runs_apply_patch_unit_tests(self):
+        wf = (REPO / ".github" / "workflows" / "verify.yml").read_text(encoding="utf-8")
+        self.assertIn('python3 -m unittest discover -s tests -p "test_apply_patches.py"', wf)
+
+    def test_prompt_asks_for_whole_single_lines_and_note_field(self):
+        prompt = (REPO / "prompts" / "refresh.md").read_text(encoding="utf-8")
+        self.assertIn("- was: <one whole line of the file, copied exactly", prompt)
+        self.assertIn("- now: <the complete replacement for that same line, item or cell, on ONE line", prompt)
+        self.assertIn("- note: <optional: anything you want the reviewer to know about this change>", prompt)
+        self.assertIn("Use one `###` block per changed line, with exactly one `was:` and one `now:`.", prompt)
 
 
 if __name__ == "__main__":

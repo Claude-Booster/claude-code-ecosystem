@@ -108,6 +108,8 @@ for name in "${TARGETS[@]}"; do
   #                           in dontAsk mode a read inside the working folder (this repo,
   #                           see the cd above) is allowed by default, and a read outside it is denied.
   #   --disallowedTools       also denies the write, shell and MCP tools, and any Read of ./.git/.
+  #                           List only real tool names: a rule for an unknown tool (such as
+  #                           the old "MultiEdit") protects nothing and logs "matches no known tool".
   #   --permission-mode       dontAsk denies every tool that is not pre-approved.
   #   --settings              blocks reads outside the working folder and turns hooks off.
   #   --setting-sources user  loads only user-level settings, never settings files from the repo.
@@ -118,7 +120,7 @@ for name in "${TARGETS[@]}"; do
       --model "$MODEL" \
       --tools "Read,WebFetch,WebSearch" \
       --allowedTools "WebSearch,WebFetch" \
-      --disallowedTools "Write,Edit,MultiEdit,NotebookEdit,Bash,mcp__*,Read(./.git/**)" \
+      --disallowedTools "Write,Edit,NotebookEdit,Bash,mcp__*,Read(./.git/**)" \
       --permission-mode dontAsk \
       --settings '{"permissions":{"blockReadsOutsideWorkingDirectories":true},"disableAllHooks":true}' \
       --setting-sources user \
