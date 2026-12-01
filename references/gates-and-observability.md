@@ -53,7 +53,7 @@ Read the benchmark caveat before using these numbers: **most are vendor-run.**
 
 `[VENDOR]` Greptile's own July 2025 benchmark (50 real-world PRs, 5 repos): Greptile caught **82%** of bugs, Cursor Bugbot 58%, Copilot 54%, CodeRabbit 44%, Graphite 6%. The same benchmark logged ~11 false positives per run for Greptile vs ~2 for CodeRabbit.
 
-`[DISPUTED]` The Signal65 "Evaluating AI Code Review Tools" study (March 2026) is heavily CodeRabbit-branded/-promoted (the widely circulated infographic is published as "CodeRabbit — Evaluating AI Code Review Tools") with no independent-sponsorship disclosure, so it does not support an "independent" / `[REPORTED]` framing. The precision number for Cursor Bugbot (**95.95%**) checks out, but **CodeRabbit effectively tied it at 95.88%**, and the study's own conclusion crowns CodeRabbit as the overall winner — so "Cursor Bugbot posted the highest precision in the field" is a 0.07-point edge, not a differentiator.
+`[DISPUTED]` The Signal65 "Evaluating AI Code Review Tools" study (March 2026) is heavily CodeRabbit-branded/-promoted (the widely circulated infographic is published as "CodeRabbit — Evaluating AI Code Review Tools") with no independent-sponsorship disclosure. It reports **95.95%** precision for Cursor Bugbot and **95.88%** for CodeRabbit, a 0.07-point gap, and its own conclusion names CodeRabbit the overall winner.
 
 Both can be true — they measure recall and precision respectively. Translate for the user rather than quoting either as "best":
 
@@ -61,7 +61,7 @@ Both can be true — they measure recall and precision respectively. Translate f
 |---|---|---|---|
 | **CodeRabbit** | broadest coverage, lowest noise, most adopted; GitHub/GitLab/Bitbucket/Azure DevOps | middling depth | small teams wanting one tool |
 | **Greptile** | deepest bug-catching via full-codebase indexing | accept more false positives | growth-stage teams that can absorb noise |
-| **Cursor Bugbot** | highest precision, leanest | Grok Build-native (Cursor was renamed Grok Build on November 30, 2026); `[VENDOR]` Usage-based pricing (~$1.00–1.50/run per the vendor's help center) was **announced May 11, 2026**, with existing customers migrating at their next renewal **on/after June 8, 2026** — so "June 2026" is the rollout, not the announcement. Source is the vendor's own help center, which supports `[VENDOR]`, not `[VERIFIED]` (no independent reproduction of the per-run cost). A June 2026 update also made Bugbot ~22% cheaper per run and added a `/review` command and effort levels. | teams already on Grok Build (formerly Cursor) |
+| **Cursor Bugbot** | highest precision, leanest | Grok Build-native (Cursor was renamed Grok Build on November 30, 2026); `[VENDOR]` Usage-based pricing (~$1.00–1.50/run per the vendor's help center) was **announced May 11, 2026**, with existing customers migrating at their next renewal **on/after June 8, 2026**; no independent reproduction of the per-run cost. A June 2026 update also made Bugbot ~22% cheaper per run and added a `/review` command and effort levels. | teams already on Grok Build (formerly Cursor) |
 | **Sentry Seer** (Code Review deprecated; removed December 8, 2026) | strongest on high/critical severity | narrow | production-incident focus |
 | Claude `/review`, GitHub PR review action | in-loop, no extra vendor | not a substitute for a dedicated reviewer | everyone, as a first pass |
 
@@ -75,7 +75,7 @@ Both can be true — they measure recall and precision respectively. Translate f
 
 Cite this when a user is scaling agent usage without scaling review.
 
-`[VERIFIED]` Anthropic's June 2026 research, **"Agentic coding and persistent returns to expertise"** (published June 16, 2026) — ~400,000 sessions across 235,000 users, Oct 2025–Apr 2026. (The underlying stats are confirmed: intermediate+ sessions reach verified success 28–33% of the time; novices reach it ~15%; novices abandon 19% of sessions vs 5–7% for everyone else.)
+`[VERIFIED]` Anthropic's June 2026 research, **"Agentic coding and persistent returns to expertise"** (published June 16, 2026) — ~400,000 sessions across 235,000 users, Oct 2025–Apr 2026.
 
 - A session rated intermediate or above reaches **verified success only 28–33% of the time**
 - **Novices abandon 19% of sessions** versus 5–7% for everyone else

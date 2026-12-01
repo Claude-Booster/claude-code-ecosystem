@@ -56,7 +56,7 @@ AGENTS.md is governed by the Agentic AI Foundation (Linux Foundation, MIT). Reco
 
 | Tool | What it does | Note |
 |---|---|---|
-`[VERIFIED]` Still active and not archived (v17.x). The installer asks for a browser sign-in and offers a 30-day trial of the hosted "CMEM Pro" observer, on a checkout page that asks for a payment method. The README calls cloud sync to cmem.ai opt-in. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the install flow pushes toward hosted services, and point to the local observer (`--provider host`) or to skipping sign-in with `CLAUDE_MEM_ONLINE_OPTIN=false`. `[DISPUTED]` CMEM Pro price: $30/mo in the v13.14.0 release note (v17.0.2 notes also cite a "$30/month hosted plan"), $20/mo or $199/yr on a third-party listing.
+| **claude-mem** | auto-captures sessions, compresses, injects into future sessions | `[VERIFIED]` Still active and not archived (v17.x). The installer asks for a browser sign-in and offers a 30-day trial of the hosted "CMEM Pro" observer, on a checkout page that asks for a payment method. The README calls cloud sync to cmem.ai opt-in. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the install flow pushes toward hosted services, and point to the local observer (`--provider host`). `[DISPUTED]` CMEM Pro price: $30/mo in the v13.14.0 release note (v17.0.2 notes also cite a "$30/month hosted plan"), $20/mo or $199/yr on a third-party listing. |
 | **Serena** | symbol-level code memory plus persistent project memory across sessions | Also the top MCP pick — see `mcp-servers.md` |
 | Smart Connections | semantic layer over an Obsidian vault | For users who keep notes there |
 
@@ -66,12 +66,12 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 
 | Tool | Type | Note |
 |---|---|---|
-| `[VERIFIED]` The canonical repo is now `github.com/ccusage/ccusage`. The npm package is still `ccusage`, and the license is still "MIT © @ryoppippi". The project is active and the recommendation stands; only the URL changed. | **The default recommendation.** Reads local JSONL — no account, no API key. `[VERIFIED]` The README's "Supported Sources" table lists 20 tools, including Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI, Goose, Grok Build CLI and DeepSeek Harness. |
+| **ccusage** | free npm CLI (ryoppippi) | **The default recommendation.** Reads local JSONL — no account, no API key. `[VERIFIED]` The canonical repo is now `github.com/ccusage/ccusage`; the npm package is still `ccusage`, and the license is still "MIT © @ryoppippi". `[VERIFIED]` The README's "Supported Sources" table lists 20 tools, including Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI, Goose, Grok Build CLI and DeepSeek Harness. |
 | **Claude-Code-Usage-Monitor** | Python TUI | burn-rate prediction |
 | **ccflare** | web dashboard | |
 | **CCSeva** | macOS menu bar | |
 | **ccstatusline** | status-line metrics | in-session visibility |
-| **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` Says it pauses or ends the agent process at a spend ceiling before the next call. I found no independent check of this. |
+| **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` Says it pauses or ends the agent process at a spend ceiling before the next call. No independent check found. |
 | claude-token-lens, cc-budget | | |
 
 Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.

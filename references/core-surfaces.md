@@ -103,6 +103,8 @@ Also: background tasks, checkpointing, sandboxing.
 
 `[VERIFIED]` Officially supported: **Amazon Bedrock** (including the Mantle endpoint), **Google Vertex AI** (now branded Google Cloud's Agent Platform), **Claude Models on Google Cloud (Anthropic managed)**, **Claude Platform on AWS**, **Microsoft Foundry**, and generic **LLM gateways/proxies** via `ANTHROPIC_BASE_URL` / `ANTHROPIC_AUTH_TOKEN`.
 
+`[VERIFIED]` **Claude apps gateway** is Anthropic's own self-hosted gateway for running Claude Code through Amazon Bedrock, Claude Platform on AWS, Google Cloud, or Microsoft Foundry, with SSO sign-in, per-group model access, and OTLP telemetry.
+
 Gateway model discovery: `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`. LiteLLM is documented, with an explicit Anthropic disclaimer that third-party gateways are neither endorsed nor audited.
 
 `[DISPUTED]` **"Anthropic Foundry" is not a product.** Secondary sources conflating this with Microsoft Foundry are wrong. Correct the user if they use the term.

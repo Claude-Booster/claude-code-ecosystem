@@ -37,7 +37,7 @@ The biggest genuine methodology shift of 2026. All of these converge on specify 
 | **BMAD-METHOD** | role agents — PO, architect, SM, dev, QA | ~56k | Heavy. Suits users who want simulated team process. |
 | **Task Master AI** | PRD → dependency-aware task graph | growth stalled, `[REPORTED]` ~+18% | Cursor-centric. MIT + Commons Clause — check licensing for commercial use. |
 | **GSD** | deep execution orchestration | | |
-Agent OS shipped **v3** (repositioned Jan 2026): Builder Methods deliberately stripped ~70% of the framework and now defers spec-writing to Plan Mode, keeping a thin standards-injection layer (`/shape-spec`, profiles, mission/roadmap/tech-stack files). It is **actively maintained**, not stagnant or defunct. The "publicly downsized" observation is correct, but "Do not recommend as current" is wrong — it is current, just leaner. (The repositioning predates the 2026-09-22 snapshot, so this is a standing mischaracterization rather than fresh drift, but it is a live-tool-painted-as-dead error and worth correcting.) This also softens the related claim in "The prior question" that lists Agent OS as a casualty of frontier models absorbing scaffolding — the direction is right, the "downsized out of relevance" implication is not.
+| **Agent OS** (Builder Methods) | v3: discovers and documents your coding standards and injects the relevant ones into context; spec shaping runs in Plan Mode | | `[VENDOR]` Free and open source. Suits users who mainly want codified coding standards. |
 | **SuperClaude** | | | |
 
 **Default recommendation:** plan mode first; OpenSpec when features regularly cross many files; Spec Kit when the organization needs the audit trail.
