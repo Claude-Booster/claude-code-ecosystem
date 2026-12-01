@@ -20,9 +20,9 @@ Snapshot 2026-10-12.
 
 ## Why Skills displaced MCP
 
-`[VERIFIED]` Anthropic launched Agent Skills on 2025-10-16 and published the format as an open standard on 2025-12-18 (now hosted at agentskills.io). The file merges these two dates into one. The error was already there before 2026-10-09; nothing changed after that date. By 2026 they are the recommended packaging for repeatable workflows, because of **progressive disclosure**:
+`[VERIFIED]` Anthropic launched Agent Skills on 2025-10-16 and published the format as an open standard on 2025-12-18 (now hosted at agentskills.io). By 2026 they are the recommended packaging for repeatable workflows, because of **progressive disclosure**:
 
-1. Name + description only — always in context, ~100 words
+1. Name + description only — always in context, ~100 tokens per skill
 2. SKILL.md body — loads when the description matches
 3. Bundled `references/`, `scripts/`, `assets/` — load on demand; scripts execute without loading
 
@@ -51,9 +51,9 @@ Community consensus, largely converged:
 | Repo | What it is | Signal |
 |---|---|---|
 | `anthropics/skills` | Official. Skill Creator plus document skills. | Note: the pre-built PowerPoint/Excel/Word/PDF skills are **not** available in Claude Code. The bundled claude-api skill is. |
-| `obra/superpowers` | Jesse Vincent's flagship framework — reframes Claude Code as a small dev team: brainstorming, subagent-driven dev, systematic debugging, red/green TDD, skill authoring. MIT. Accepted into Anthropic's marketplace. | `[VERIFIED]` ~298k GitHub stars (297,960 from the GitHub API on 2026-10-12; repo not archived, last push 2026-10-10, MIT). This is a primary source, so the dispute is settled as of this date. The figure is still rising, so quote it with its date. The official catalog also lists Superpowers at `[VENDOR]` 1,009,371 installs, with no "Anthropic verified" badge. |
+| `obra/superpowers` | Jesse Vincent's flagship framework — reframes Claude Code as a small dev team: brainstorming, subagent-driven dev, systematic debugging, red/green TDD, skill authoring. MIT. Accepted into Anthropic's marketplace. | `[VERIFIED]` ~331k GitHub stars (330,914 from the GitHub API on 2026-12-01; repo not archived, last push 2026-11-28, MIT). The figure is still rising, so quote it with its date. The official catalog lists Superpowers at `[VENDOR]` 1,009,371 installs (the same figure as on 2026-10-12). `[DISPUTED]` whether its detail page has the "Anthropic verified" badge: absent on 2026-10-12, reported present on 2026-12-01. |
 | `awesome-claude-skills`, `ComposioHQ/awesome-claude-skills` | curated lists | |
-`[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026-06-26 and is read-only. Its README ("GSD Has Moved") names **open-gsd/gsd-core** as the active home. That repo is live: created 2026-05-22, last push 2026-10-12, about 10.4k stars. This happened before 2026-10-09, so it is an existing error, not a new event. The file currently presents an archived project as live. gstack (`garrytan/gstack`) is live: not archived, last push 2026-10-12.
+`[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026-06-26 and is read-only. Its README ("GSD Has Moved") names **open-gsd/gsd-core** as the active home. That repo is live: created 2026-05-22, last push 2026-12-01, about 12.0k stars (11,957 on 2026-12-01). gstack (`garrytan/gstack`) is live: not archived, last push 2026-12-01, about 143k stars (143,118 on 2026-12-01).
 | Vendor skills | Vercel React best-practices, Supabase, Sentry, Trail of Bits static-analysis, n8n, Hookdeck | Usually the highest signal-to-noise — maintained by people who own the API |
 
 ## Plugin mechanics
@@ -69,7 +69,7 @@ Installed to `~/.claude/plugins/`. Toggle on and off without touching project co
 
 ## Marketplaces and notable plugins
 
-**Official** (`claude-plugins-official`, Anthropic-curated): `[VENDOR]` The official web catalog lists **342 plugins** (claude.com/marketplace/plugins header, 2026-10-12). Treat the number as drifting. The docs still say the catalog "changes often, so this page doesn't list it." The Anthropic-built vs. partner-built split (~33/~68) is no longer published anywhere primary; Anthropic's docs now say the catalog "changes often, so this page doesn't list it." Anthropic's own named plugins still include commit-commands, code-review, feature-dev, security-guidance, and the language-server plugins.
+**Official** (`claude-plugins-official`): `[VENDOR]` The web catalog header shows **554 plugins** with the "Works with" filter set to Claude and Claude Code (claude.com/marketplace/plugins, 2026-12-01; it showed 342 on 2026-10-12). Treat the number as drifting. Anthropic's docs say most official-marketplace plugins "come from partners and other authors rather than from Anthropic" and that the catalog "changes often, so this page doesn't list it." Anthropic's own named plugins include commit-commands, code-review, feature-dev, security-guidance, and the language-server plugins.
 
 **Community marketplaces:** buildwithclaude.com, claudemarketplaces.com, aitmpl.com, Agensi. `[REPORTED]` third-party plugin count reached the thousands by mid-2026.
 
@@ -81,4 +81,4 @@ Installed to `~/.claude/plugins/`. Toggle on and off without touching project co
 - **LSP plugins** (pyright, etc.) — cheap, high-value; give the agent real symbol resolution
 - **Langfuse-observability** — a tracing plugin made by Langfuse and listed in the official marketplace. It does not have the "Anthropic verified" badge. `[VENDOR]` 575 installs (2026-10-12). "Official" should mean "in the official marketplace," not "made by Anthropic." At this install count, its place in "Standouts" is weak.
 
-**Caution:** installing plugins re-creates the MCP bloat problem one level up, since plugins can carry MCP servers. Check what a plugin bundles before installing.
+**Caution:** installing plugins re-creates the MCP bloat problem one level up, since plugins can carry MCP servers. Check what a plugin bundles before installing. The `/plugin` details pane lists what it **Will install**. For official-marketplace plugins opened by name, it also shows **Every turn** and **When invoked** token estimates. After install, `claude plugin details <name>` reports the plugin's **Always-on** token cost.

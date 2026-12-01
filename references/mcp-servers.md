@@ -21,7 +21,7 @@ Snapshot 2026-10-12.
 
 ## Selection rule
 
-`[VERIFIED]` Claude Code turns tool search on by default. MCP tool definitions are held back until needed, and only tool names and server instructions load at session start. All tools still load upfront in these cases: This means:
+`[VERIFIED]` Claude Code turns tool search on by default. MCP tool definitions are held back until needed, and only tool names and server instructions load at session start. All tools still load upfront with `ENABLE_TOOL_SEARCH=false`, on models earlier than Opus 4 / Sonnet 4 (and earlier Google Cloud Agent Platform models), on Azure-hosted Microsoft Foundry deployments, under `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` or the HIPAA configuration, when `ToolSearch` is denied, and for servers or tools marked `alwaysLoad`. This means:
 
 - Start with zero. Add one server, justify it, measure `/context`, repeat.
 - Prefer a **Skill** if the workflow doesn't need live external data. Skills load only on description match.
@@ -34,9 +34,9 @@ When a user complains about context exhaustion or degraded quality, check server
 
 | Server | Maintainer | What it does | Note |
 |---|---|---|---|
-| **Serena** | Oraios AI (GPL-3.0-or-later for the Serena application; its SolidLSP component stays MIT). The licence was split by component in a commit dated 2026-09-14, with a CLA added; the change is not retroactive. `[VERIFIED]` | LSP-backed symbol-level code retrieval and editing; persistent project memory | Highest leverage on large codebases. `[VERIFIED]` ~30k stars (GitHub repo page, 2026-10-12) `[VENDOR]` Serena's README says its basic file and shell tools (`search_for_pattern`, `replace_content`, `list_dir`, `find_file`, `read_file`, `execute_shell_command`) are "typically disabled by default" when it runs inside harnesses such as Claude Code. Tools can be scoped through YAML at the global, launch-command, project, context and mode levels. Scoping is still advised. |
+| **Serena** | Oraios AI (GPL-3.0-or-later for the Serena application; its SolidLSP component stays MIT). The licence was split by component in a commit dated 2026-09-14, with a CLA added; the change is not retroactive. `[VERIFIED]` | LSP-backed symbol-level code retrieval and editing; persistent project memory | Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub repo page, 2026-12-01) `[VENDOR]` Serena's README says its basic file and shell tools (`search_for_pattern`, `replace_content`, `list_dir`, `find_file`, `read_file`, `execute_shell_command`) are "typically disabled by default" when it runs inside harnesses such as Claude Code. Tools can be scoped through YAML at the global, launch-command, project, context and mode levels. Scoping is still advised. |
 | **Context7** | Upstash | live, version-specific library documentation | Fixes the stale-API-surface failure mode |
-| `[VENDOR]` The project is still active and not archived. Its README now says "If you are using a coding agent, you might benefit from using the CLI+SKILLS instead", and keeps MCP for long-running or exploratory work that needs persistent browser state. |
+| **Playwright MCP** | Microsoft | browser automation via accessibility snapshots | `[VENDOR]` The project is still active and not archived. Its README now says "If you are using a coding agent, you might benefit from using the CLI+SKILLS instead", and keeps MCP for long-running or exploratory work that needs persistent browser state. |
 | **GitHub MCP** | GitHub | issues, PRs, repo ops | |
 | One DB server | varies | schema introspection, queries | **Use a read-only role.** A write-capable DSN is a footgun. |
 
@@ -56,9 +56,9 @@ Check archive status before recommending any reference server by memory — the 
 
 ## Registries and gateways
 
-**Registries:** the official MCP registry (`[REPORTED]` 17,000+ servers), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
+**Registries:** the official MCP registry (`[REPORTED]` 38,000+ unique servers at latest version, independent crawl of the registry API on 2026-10-01; the count grows fast), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
 
-**Gateways** (worth it past ~5 servers or any multi-user setup): MintMCP, MCP Manager, Aptible MCP Gateway, Obot. They centralize the trust boundary: server allowlisting, tool-level access control, audit logging, credential management.
+**Gateways** (worth it past ~5 servers or any multi-user setup): Mintive (formerly MintMCP), MCP Manager (Usercentrics), Aptible MCP Gateway (early access, waitlist), Obot. They centralize the trust boundary: server allowlisting, tool-level access control, audit logging, credential management.
 
 ## Security
 
