@@ -38,9 +38,9 @@ Clean separation, each layer with one job:
 - **Initialize in subdirectories, not repo root**, for large monorepos — `/init` in the directory you're working in
 - Give each task the smallest useful context
 
-`[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 200 lines by including only essentials," and recommend moving workflow-specific instructions into skills that load on demand. `[REPORTED]` Splitting instructions into rule files under `.claude/rules/`, each scoped to a path glob, is still community practice.
+`[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 200 lines by including only essentials," and recommend moving workflow-specific instructions into skills that load on demand. `[VERIFIED]` Splitting instructions into rule files under `.claude/rules/`, each scoped with a `paths:` glob in frontmatter, is now documented by Anthropic; a path-scoped rule loads only when Claude reads or edits a matching file.
 
-`[VERIFIED]` Anthropic notes Claude tends to over-engineer. Adding an explicit "use the simplest possible approach" line to CLAUDE.md is standard mitigation.
+`[VERIFIED]` Anthropic's best-practices guide now says the opposite: Claude tends to read a request conservatively and build the smallest thing that satisfies it, so add "be ambitious" to a prompt when you want edge cases and natural follow-ons handled. Over-building now mostly comes from acting on every review finding; the guide's review prompts end with "skip style".
 
 **Encode prohibitions explicitly rather than as advisory prose.** "Never modify files in `generated/`" outperforms "be careful with generated files." But remember the ceiling: CLAUDE.md is advisory regardless of phrasing. Anything that genuinely must not happen belongs in a PreToolUse hook — see `gates-and-observability.md`.
 
@@ -56,7 +56,7 @@ AGENTS.md is governed by the Agentic AI Foundation (Linux Foundation, MIT). Reco
 
 | Tool | What it does | Note |
 |---|---|---|
-`[VERIFIED]` Still active and not archived (v13.x). The installer now asks for a browser sign-in and offers a 30-day trial of the hosted "CMEM Pro" observer. Cloud sync to cmem.ai is available. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the default setup may sync session memory to a cloud service, and point to the local observer (`--provider host`). `[DISPUTED]` CMEM Pro price: $30/mo in the v13.14.0 release note, $20/mo or $199/yr on a third-party listing.
+| **claude-mem** | auto-captures sessions, compresses, injects into future sessions | `[VERIFIED]` Still active and not archived (v17.x). The installer asks for a browser sign-in and offers a 30-day trial of the hosted "CMEM Pro" observer, on a checkout page that asks for a payment method. The README calls cloud sync to cmem.ai opt-in. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the install flow pushes toward hosted services, and point to the local observer (`--provider host`). `[DISPUTED]` CMEM Pro price: $30/mo in the v13.14.0 release note (v17.0.2 notes also cite a "$30/month hosted plan"), $20/mo or $199/yr on a third-party listing. |
 | **Serena** | symbol-level code memory plus persistent project memory across sessions | Also the top MCP pick — see `mcp-servers.md` |
 | Smart Connections | semantic layer over an Obsidian vault | For users who keep notes there |
 
@@ -66,21 +66,21 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 
 | Tool | Type | Note |
 |---|---|---|
-| `[VERIFIED]` The canonical repo is now `github.com/ccusage/ccusage`. The npm package is still `ccusage`, and the license is still "MIT © @ryoppippi". The project is active and the recommendation stands; only the URL changed. | **The default recommendation.** Reads local JSONL — no account, no API key. `[VERIFIED]` The README's "Supported Sources" table lists 18 tools, including Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI and Goose. |
+| **ccusage** | free npm CLI (ryoppippi) | **The default recommendation.** Reads local JSONL — no account, no API key. `[VERIFIED]` The canonical repo is now `github.com/ccusage/ccusage`; the npm package is still `ccusage`, and the license is still "MIT © @ryoppippi". `[VERIFIED]` The README's "Supported Sources" table lists 20 tools, including Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI, Goose, Grok Build CLI and DeepSeek Harness. |
 | **Claude-Code-Usage-Monitor** | Python TUI | burn-rate prediction |
 | **ccflare** | web dashboard | |
 | **CCSeva** | macOS menu bar | |
 | **ccstatusline** | status-line metrics | in-session visibility |
-| **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` Says it pauses or ends the agent process at a spend ceiling before the next call. I found no independent check of this. |
+| **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` Says it pauses or ends the agent process at a spend ceiling before the next call. No independent check found. |
 | claude-token-lens, cc-budget | | |
 
-Built-ins first: `/usage`, `/status`, `/cost`, `/context`. Most users asking about spend need `/context` habits, not a new tool.
+Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.
 
 `[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control.
 
 ## Rate limits and spend
 
-`[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max 5×, Max 20× — not by published token counts.
+`[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max ($100, 5× Pro per 5 hours and per week), Ultra ($200, formerly Max 20×, 10× Pro per week) — not by published token counts. Verified Ultra accounts have no 5-hour cap; unverified ones keep a temporary one. Max and Ultra also have a separate weekly Fable limit.
 
 `[VERIFIED]` **The v2.1.89 release (March 2026) caused widely-reported 3–50× faster rate-limit consumption**, with some Max 20× users exhausting quota within ~70 minutes of reset. If a user reports sudden limit problems, check their CLI version.
 

@@ -30,8 +30,8 @@ Correct these if the user repeats them:
 
 | Claim in circulation | Reality |
 |---|---|
-| "Opus 4.8 is the default model" | Stale. Defaults are plan-dependent; Opus 5 or Sonnet 5 depending on tier. |
-| "Sonnet 4.6 is the current Sonnet" | Stale. Sonnet 5 since 2026-06-30. |
+| "Opus 4.8 is the default model" | Stale. Opus 5.5 is the default on Pro, Max, Ultra, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Bedrock and Google Cloud (Claude Code v2.1.280+); Microsoft Foundry defaults to Sonnet 5.5. |
+| "Sonnet 4.6 is the current Sonnet" | Stale. Sonnet 5.5 since 2026-09-28; Sonnet 5 shipped 2026-06-30. |
 | "Anthropic Foundry" | Not a product. The real entity is Microsoft Foundry. |
 | Precise install/star counts stated to three significant figures | Almost always invented or copied from a stale scrape. |
 
@@ -39,8 +39,8 @@ Correct these if the user repeats them:
 
 | Subject | Conflicting values | How to handle |
 |---|---|---|
-| `obra/superpowers` stars | 94k / 232k (v6.0 release notes) / ~288k | Say "one of the largest community skill collections." Don't pick a number. |
-| Serena stars | ~19k–24k depending on snapshot | Range, or omit. |
+| `obra/superpowers` stars | 94k / 232k (v6.0 release notes) / ~288k / ~331k (GitHub, 2026-12-01) | Say "one of the largest community skill collections." Don't pick a number. |
+| Serena stars | ~19k–32k depending on snapshot | Range, or omit. |
 | Official plugin marketplace size | ~100 curated; "thousands" third-party | The ~100 curated figure is firmer. |
 | Code review catch rates | Greptile 82% vs CodeRabbit 44% `[VENDOR]`; Bugbot ~95.95% precision `[REPORTED]` | Both directions are real — one measures recall, one precision. Explain the trade-off rather than ranking. |
 
@@ -49,7 +49,7 @@ Correct these if the user repeats them:
 Never present these as measurement. Always attribute.
 
 - **Ruflo:** 84.8% SWE-bench solve rate, 75% cost savings. Self-reported, no independent reproduction found.
-- **Augment:** #1 on SWE-Bench Pro. Self-reported.
+- **Augment:** #1 on SWE-Bench Pro (Auggie 51.8% on the 731-task public set, February 2026, all top agents on Opus 4.5). Self-reported; current standing not re-confirmed.
 - **Greptile:** the July 2025 50-PR benchmark, including the competitor numbers in it. Run by Greptile.
 
 ## Verified primary sources
@@ -57,17 +57,17 @@ Never present these as measurement. Always attribute.
 These held up against official documentation or primary research. Safe to state as fact, with the snapshot date attached.
 
 **Anthropic official:**
-- Model lineup, pricing, and plan-dependent defaults (Claude Code model-config docs)
-- Opus 5 release 2026-07-24 at $5/$25; Sonnet 5 release 2026-06-30 at $2/$10, made permanent 2026-08-10
+- Model lineup and provider-dependent defaults (Claude Code model-config docs); per-token pricing (Anthropic pricing docs)
+- Opus 5 release 2026-07-24 at $5/$25; Sonnet 5 release 2026-06-30 at $2/$10, made permanent 2026-08-10; Opus 5.5 release 2026-09-22 at $4/$20; Sonnet 5.5 release 2026-09-28 at $2/$10; Haiku 5.5 release 2026-10-07 at $0.10/$0.50 for prompts up to 100K tokens ($0.50/$2.50 above); Fable 5.2 release 2026-11-09 at $8/$40
 - Hooks and permissions as the deterministic enforcement mechanism ("Steering Claude Code")
 - Large-codebase context guidance — lean layered CLAUDE.md, subdirectory init
 - GitHub Action v1 interactive vs automation modes
 - Self-hosted runner beta for Team/Enterprise
-- Supported enterprise paths: Bedrock, Vertex AI, Claude Platform on AWS, Microsoft Foundry, LLM gateways
+- Supported enterprise paths: Amazon Bedrock (including Mantle), Google Cloud's Agent Platform (formerly Vertex AI), Claude Models on Google Cloud (Anthropic managed), Claude Platform on AWS, Microsoft Foundry, LLM gateways, self-hosted Claude apps gateway
 - Agent Skills as an open standard, October 2025; plugin marketplace 2025-10-09
 - OpenTelemetry in CLI and Agent SDK
 - Cost figures: ~$13/developer/active-day, $150–250/developer/month
-- 2026-04-04 policy blocking Pro/Max subscriptions with third-party agent frameworks
+- 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party agent frameworks, superseded 2026-06-15 by a separate programmatic usage budget (Agent SDK, `claude -p`, third-party tools) funded by a monthly credit equal to the subscription fee, billed at API rates, no rollover [REPORTED]
 
 **Anthropic research, June 2026 — "How Claude Code is used in practice"** (~400,000 sessions, 235,000 users, Oct 2025–Apr 2026): 28–33% verified success rate at intermediate+ difficulty; 19% novice abandonment vs 5–7% for others. This is the best-powered study available on the question and is worth citing by name.
 
@@ -75,9 +75,9 @@ These held up against official documentation or primary research. Safe to state 
 
 **Security guidance:** CSA research note July 2026 (IDE auto-execution of project MCP servers with dev privileges, no process isolation); NSA/CISA-adjacent guidance June 2026; Microsoft state-of-MCP-security 2026.
 
-**CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`).
+**CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`), CVE-2026-88968 (macOS Edit-tool TOCTOU symlink race letting code inside the Bash sandbox write outside the workspace, CVSS 8.8, fixed in v2.1.251, published 2026-11-09).
 
-**Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-09-18); v2.1.89 rate-limit consumption regression (March 2026); BloopAI shutdown (2026-04-10); Gemini CLI individual retirement (2026-06-18); Roo Code archived (May 2026); Factory $200M at $5B (2026-09-15); Cursor acquires Graphite (Dec 2025); Cowork GA (2026-04-09); Channels (2026-03-20, iMessage 2026-03-26).
+**Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-09-18); v2.1.89 rate-limit consumption regression (March 2026); BloopAI shutdown (2026-04-10); Gemini CLI individual retirement (2026-06-18); Roo Code archived (May 2026); Factory $200M at $5B (2026-09-15); Cursor acquires Graphite (Dec 2025); Cowork GA (2026-04-09); Channels (2026-03-20, iMessage 2026-03-26); Sonnet 4.5 retired on Anthropic-operated platforms (2026-11-30, still available deprecated on Bedrock `bedrock-runtime`); Opus 4.5 deprecated 2026-11-23, retiring 2027-01-22.
 
 **Third-party telemetry:** Faros AI "Acceleration Whiplash," ~22,000 developers / 4,000+ teams. Credible methodology, single vendor, directionally useful — tag `[REPORTED]`.
 

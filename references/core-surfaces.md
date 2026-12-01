@@ -36,7 +36,7 @@ All official, listed cheapest-context-first:
 | MCP servers | `.mcp.json` | session start | reaching external systems |
 | Plugins | `~/.claude/plugins/` | on install | bundling all of the above |
 
-Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/review`, `/security-review`, `/usage`, `/status`, `/cost`, `/rewind` (also Esc-Esc for checkpoints).
+Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code-review` (alias `/review`; `/code-review ultra` runs a multi-agent cloud review), `/security-review`, `/usage` (aliases `/cost`, `/stats`), `/status`, `/rewind` (also Esc-Esc for checkpoints), `/workflows`.
 
 `[VERIFIED]` **Hooks are the only deterministic guardrail.** Anthropic's own guidance states CLAUDE.md is advisory by construction — the model follows it most of the time — and that real enforcement requires hooks and permissions. PreToolUse is the primary security checkpoint. The frequently-quoted "70% vs 100%" compliance split is community framing, not an Anthropic figure `[REPORTED]`.
 
@@ -48,18 +48,18 @@ Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/review`, `/s
 
 | Model | Released | Input / Output per Mtok | Use for |
 |---|---|---|---|
-| Fable 5.1 | Mythos tier | — | explicit selection only, never a default |
-| Opus 5 | 2026-07-24 | $5 / $25 | hard multi-file reasoning, architecture |
-| Sonnet 5 | 2026-06-30 | $2 / $10 | daily driver |
-| Haiku 4.5 | 2025-10 | ~$1 / $5 | subagent fan-out, mechanical edits |
+| Fable 5.2 | 2026-11-09 | $8 / $40 | explicit selection only, never a default |
+| Opus 5.5 | 2026-09-22 | $4 / $20 | hard multi-file reasoning, architecture |
+| Sonnet 5.5 | 2026-09-28 | $2 / $10 | daily driver |
+| Haiku 5.5 | 2026-10-07 | $0.10 / $0.50 (prompts ≤100K tokens; $0.50 / $2.50 above) | subagent fan-out, mechanical edits |
 
-Legacy Opus 4.5–4.8 and Sonnet 4.5/4.6 remain pinnable by model ID.
+Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Sonnet 4.5 is retired on the Anthropic API (still served on Amazon Bedrock `bedrock-runtime`), and its retirement date on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) was 2026-11-30.
 
-`[VERIFIED]` **There is no single global default** — it is plan- and provider-dependent. Max, Team Premium, Enterprise, and the Anthropic API default to Opus 5. Pro and Team Standard default to Sonnet 5. Microsoft Foundry defaults to Sonnet 4.5.
+`[VERIFIED]` **There is no single global default** — it is plan- and provider-dependent. Pro, Max, Ultra, Team, Enterprise, and the Anthropic API default to Opus 5.5, as do Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry defaults to Sonnet 5.5. No Fable model is a default on any plan or provider.
 
 `[VERIFIED]` Sonnet 5 pricing was made permanent 2026-08-10, cancelling a planned increase to $3/$15.
 
-`[DISPUTED]` Many blogs assert "Opus 4.8 is the default" or "Sonnet 4.6 is current." Both were briefly true earlier in 2026 and are now stale. Do not repeat them.
+`[DISPUTED]` Many blogs assert "Opus 4.8 is the default," "Sonnet 4.6 is current," or "Opus 5 / Sonnet 5 are the latest." Each was true at some point in 2026 and is now stale. Do not repeat them.
 
 ## IDE, GitHub, and CI
 
@@ -73,9 +73,9 @@ Legacy Opus 4.5–4.8 and Sonnet 4.5/4.6 remain pinnable by model ID.
 - Claude Code runs at `claude.ai/code` (clone, edit, open PRs with no local setup), plus desktop and mobile apps.
 - **Cowork** — "Claude Code without the code." Research preview 2026-01-12, GA 2026-04-09. By Sept 2026 runs on web and mobile with remote cloud-sandbox execution as default. Shares Projects and Artifacts with Chat. Isolated Linux VM (Apple Virtualization on macOS, QEMU/KVM on Linux).
 
-`[VERIFIED]` **Cowork compliance gap:** as of May 2026 Cowork activity was excluded from Audit Logs, Compliance API, and Data Exports. Flag this for any regulated-industry user.
+`[VERIFIED]` **Cowork compliance gap:** as of May 2026 Cowork activity was excluded from Audit Logs, Compliance API, and Data Exports. `[VENDOR]` Compliance API coverage for Cowork (desktop, web, mobile) became generally available 2026-08-26, with one transcript per session; Audit Log and Data Export coverage for Cowork is unconfirmed. Flag this for any regulated-industry user.
 
-`[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in a repo's `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`). Both make cloning untrusted repos with broad permissions a live risk, not a hypothetical one.
+`[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in a repo's `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`). `[REPORTED]` CVE-2026-88968 (published 2026-11-09, CVSS 8.8, fixed in 2.1.251): a TOCTOU race in the Edit tool on macOS lets code running inside the Bash sandbox redirect writes outside the workspace. All three make cloning untrusted repos with broad permissions a live risk, not a hypothetical one.
 
 ## Remote control
 
@@ -94,14 +94,16 @@ If a user is building a custom Telegram/Slack control plane, check whether Chann
 Progression, each more autonomous:
 
 1. **Subagents** — isolated context windows, stable, general availability.
-2. **Agent Teams** — experimental. Gated behind `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, invoked with `/team`. Shipped in the Opus 4.6 era.
-3. **Dynamic workflows** — research preview. Claude writes an orchestration script on the fly and fans out coordinated subagents. `[REPORTED]` Jarred Sumner credited dynamic workflows plus adversarial code review for rewriting Bun from Zig to Rust in six days.
+2. **Agent Teams** — experimental. Gated behind `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`; started by asking Claude in natural language to spawn teammates (there is no `/team` command). Shipped in the Opus 4.6 era.
+3. **Dynamic workflows** — available on all paid plans (turned on from `/config` on Pro), the Anthropic API, Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. Claude writes a JavaScript orchestration script that a background runtime executes, fanning out coordinated subagents (16 concurrent by default, 1,000 per run). Trigger with the `ultracode` keyword or `/effort ultracode`, watch with `/workflows`; `/deep-research` is bundled. `[REPORTED]` Jarred Sumner credited dynamic workflows plus adversarial code review for rewriting Bun from Zig to Rust in six days.
 
 Also: background tasks, checkpointing, sandboxing.
 
 ## Enterprise deployment
 
-`[VERIFIED]` Officially supported: **Amazon Bedrock**, **Google Vertex AI** (now branded Google Cloud's Agent Platform), **Claude Platform on AWS**, **Microsoft Foundry**, and generic **LLM gateways/proxies** via `ANTHROPIC_BASE_URL` / `ANTHROPIC_AUTH_TOKEN`.
+`[VERIFIED]` Officially supported: **Amazon Bedrock** (including the Mantle endpoint), **Google Vertex AI** (now branded Google Cloud's Agent Platform), **Claude Models on Google Cloud (Anthropic managed)**, **Claude Platform on AWS**, **Microsoft Foundry**, and generic **LLM gateways/proxies** via `ANTHROPIC_BASE_URL` / `ANTHROPIC_AUTH_TOKEN`.
+
+`[VERIFIED]` **Claude apps gateway** is Anthropic's own self-hosted gateway for running Claude Code through Amazon Bedrock, Claude Platform on AWS, Google Cloud, or Microsoft Foundry, with SSO sign-in, per-group model access, and OTLP telemetry.
 
 Gateway model discovery: `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`. LiteLLM is documented, with an explicit Anthropic disclaimer that third-party gateways are neither endorsed nor audited.
 

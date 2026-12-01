@@ -1,0 +1,251 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-01
+applying as : 2026-12-01
+
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 
+          now: `[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Anthropic notes Claude tends to over-engineer. Adding an ex
+          now: `[VERIFIED]` Anthropic's best-practices guide now says the opposite: Cla
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Still active and not archived (v13.x). The installer now as
+          now: `[VERIFIED]` Still active and not archived (v17.x). The installer asks f
+  [APPLY] context-and-cost.md: replaced claim
+          was: **The default recommendation.** Reads local JSONL — no account, no API k
+          now: **The default recommendation.** Reads local JSONL — no account, no API k
+  [APPLY] context-and-cost.md: replaced claim
+          was: Built-ins first: `/usage`, `/status`, `/cost`, `/context`. Most users as
+          now: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** a
+          now: `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** a
+  [HOLD]  context-and-cost.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  context-and-cost.md (verdict: CHANGED)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/revi
+          now: Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code
+  [APPLY] core-surfaces.md: replaced claim
+          was: | Fable 5.1 | Mythos tier | — | explicit selection only, never a default
+          now: | Fable 5.2 | 2026-11-09 | $8 / $40 | explicit selection only, never a d
+  [APPLY] core-surfaces.md: replaced claim
+          was: | Opus 5 | 2026-07-24 | $5 / $25 | hard multi-file reasoning, architectu
+          now: | Opus 5.5 | 2026-09-22 | $4 / $20 | hard multi-file reasoning, architec
+  [APPLY] core-surfaces.md: replaced claim
+          was: | Sonnet 5 | 2026-06-30 | $2 / $10 | daily driver |
+          now: | Sonnet 5.5 | 2026-09-28 | $2 / $10 | daily driver |
+  [APPLY] core-surfaces.md: replaced claim
+          was: | Haiku 4.5 | 2025-10 | ~$1 / $5 | subagent fan-out, mechanical edits |
+          now: | Haiku 5.5 | 2026-10-07 | $0.10 / $0.50 (prompts ≤100K tokens; $0.50 / 
+  [APPLY] core-surfaces.md: replaced claim
+          was: Legacy Opus 4.5–4.8 and Sonnet 4.5/4.6 remain pinnable by model ID.
+          now: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` **There is no single global default** — it is plan- and pro
+          now: `[VERIFIED]` **There is no single global default** — it is plan- and pro
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[DISPUTED]` Many blogs assert "Opus 4.8 is the default" or "Sonnet 4.6 
+          now: `[DISPUTED]` Many blogs assert "Opus 4.8 is the default," "Sonnet 4.6 is
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` **Cowork compliance gap:** as of May 2026 Cowork activity w
+          now: `[VERIFIED]` **Cowork compliance gap:** as of May 2026 Cowork activity w
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in 
+          now: `[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in 
+  [APPLY] core-surfaces.md: replaced claim
+          was: **Agent Teams** — experimental. Gated behind `CLAUDE_CODE_EXPERIMENTAL_A
+          now: **Agent Teams** — experimental. Gated behind `CLAUDE_CODE_EXPERIMENTAL_A
+  [APPLY] core-surfaces.md: replaced claim
+          was: **Dynamic workflows** — research preview. Claude writes an orchestration
+          now: **Dynamic workflows** — available on all paid plans (turned on from `/co
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` Officially supported: **Amazon Bedrock**, **Google Vertex A
+          now: `[VERIFIED]` Officially supported: **Amazon Bedrock** (including the Man
+  [HOLD]  core-surfaces.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [APPLY] evidence-ledger.md: replaced claim
+          was: Stale. Defaults are plan-dependent; Opus 5 or Sonnet 5 depending on tier
+          now: Stale. Opus 5.5 is the default on Pro, Max, Ultra, Team, Enterprise, the
+  [APPLY] evidence-ledger.md: replaced claim
+          was: Stale. Sonnet 5 since 2026-06-30.
+          now: Stale. Sonnet 5.5 since 2026-09-28; Sonnet 5 shipped 2026-06-30.
+  [APPLY] evidence-ledger.md: replaced claim
+          was: Model lineup, pricing, and plan-dependent defaults (Claude Code model-co
+          now: Model lineup and provider-dependent defaults (Claude Code model-config d
+  [APPLY] evidence-ledger.md: replaced claim
+          was: Opus 5 release 2026-07-24 at $5/$25; Sonnet 5 release 2026-06-30 at $2/$
+          now: Opus 5 release 2026-07-24 at $5/$25; Sonnet 5 release 2026-06-30 at $2/$
+  [APPLY] evidence-ledger.md: replaced claim
+          was: Supported enterprise paths: Bedrock, Vertex AI, Claude Platform on AWS, 
+          now: Supported enterprise paths: Amazon Bedrock (including Mantle), Google Cl
+  [APPLY] evidence-ledger.md: replaced claim
+          was: 2026-04-04 policy blocking Pro/Max subscriptions with third-party agent 
+          now: 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party age
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.jso
+          now: **CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.jso
+  [APPLY] evidence-ledger.md: replaced claim
+          was: ~19k–24k depending on snapshot
+          now: ~19k–32k depending on snapshot
+  [APPLY] evidence-ledger.md: replaced claim
+          was: 94k / 232k (v6.0 release notes) / ~288k
+          now: 94k / 232k (v6.0 release notes) / ~288k / ~331k (GitHub, 2026-12-01)
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **Augment:** #1 on SWE-Bench Pro. Self-reported.
+          now: **Augment:** #1 on SWE-Bench Pro (Auggie 51.8% on the 731-task public se
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-0
+          now: **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-0
+  [HOLD]  evidence-ledger.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  evidence-ledger.md (verdict: CHANGED)
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Deterministic exit codes.** The hook contract is binary; ambiguity def
+          now: **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events 
+  [APPLY] gates-and-observability.md: replaced claim
+          was: `[VERIFIED]` Built into the Claude Code CLI. The Agent SDK emits no tele
+          now: `[VERIFIED]` Built into the Claude Code CLI. The Agent SDK emits no tele
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Novices abandon 19% of troubled sessions** versus 5–7% for everyone el
+          now: **Novices abandon 19% of sessions** versus 5–7% for everyone else
+  [APPLY] gates-and-observability.md: replaced claim
+          was: `[VERIFIED]` **Cursor agreed to acquire Graphite**, announced **December
+          now: `[VERIFIED]` **Cursor agreed to acquire Graphite**, announced **December
+  [APPLY] gates-and-observability.md: replaced claim
+          was: Cursor-native; `[VENDOR]` Usage-based pricing (~$1.00–1.50/run per Curso
+          now: Grok Build-native (Cursor was renamed Grok Build on November 30, 2026); 
+  [APPLY] gates-and-observability.md: replaced claim
+          was: teams already on Cursor
+          now: teams already on Grok Build (formerly Cursor)
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Sentry Seer**
+          now: **Sentry Seer** (Code Review deprecated; removed December 8, 2026)
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Backends in use:** Langfuse (official Claude Code plugin plus OpenInfe
+          now: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+  [HOLD]  gates-and-observability.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  gates-and-observability.md (verdict: CHANGED)
+  [APPLY] landscape.md: replaced claim
+          was: Four entries below changed status in 2026. Check this list before naming
+          now: These entries changed status in 2026. Check this list before naming any 
+  [APPLY] landscape.md: replaced claim
+          was: enterprise (Code Assist) only; Antigravity is the successor platform
+          now: enterprise (Code Assist Standard/Enterprise) and paid Gemini API keys on
+  [APPLY] landscape.md: replaced claim
+          was: Enterprise-only now. 1M context is the differentiator.
+          now: Enterprise and paid-API-key only now. 1M context is the differentiator.
+  [APPLY] landscape.md: replaced claim
+          was: maintenance only
+          now: unmaintained; repo is read-only, no further fixes
+  [APPLY] landscape.md: replaced claim
+          was: The autonomy champion — unattended multi-hour runs. `[VERIFIED]` native 
+          now: The autonomy champion — unattended multi-hour runs. `[VERIFIED]` native 
+  [APPLY] landscape.md: replaced claim
+          was: Background agents in cloud VMs, `[REPORTED]` up to 8 parallel jobs. Acqu
+          now: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+  [APPLY] landscape.md: replaced claim
+          was: Antigravity is Gemini CLI's successor; Jules is an async GitHub agent
+          now: Antigravity is Gemini CLI's successor; Jules is shutting down: read-only
+  [APPLY] landscape.md: replaced claim
+          was: Whole-codebase Context Engine plus Slack and git history. `[VENDOR]` cla
+          now: Whole-codebase Context Engine plus Slack and git history. Harness bought
+  [APPLY] landscape.md: replaced claim
+          was: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+          now: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+  [APPLY] landscape.md: replaced claim
+          was: `[REPORTED]` ~95–100k stars, 75+ providers, multi-session, privacy-first
+          now: `[VERIFIED]` ~230k stars (2026-12-01), `[REPORTED]` 75+ providers, multi
+  [APPLY] landscape.md: replaced claim
+          was: Zechner/Ronacher. Sub-1k-token system prompt, "lazy skills." `[REPORTED]
+          now: Zechner/Ronacher. Sub-1k-token system prompt, "lazy skills." `[VERIFIED]
+  [APPLY] landscape.md: replaced claim
+          was: agentic (Sourcegraph)
+          now: agentic (Amp, Inc.; spun out of Sourcegraph Dec 2025)
+  [APPLY] landscape.md: replaced claim
+          was: **Consolidation and capital.** Factory at $5B, Cursor absorbing Graphite
+          now: **Consolidation and capital.** Factory at $5B, SpaceX buying Cursor (now
+  [APPLY] landscape.md: replaced claim
+          was: Want IDE-native background agents → Cursor
+          now: Want IDE-native background agents → Grok Build (formerly Cursor)
+  [APPLY] landscape.md: replaced claim
+          was: **Cursor**
+          now: **Grok Build** (formerly Cursor)
+  [APPLY] landscape.md: replaced claim
+          was: **Crush** (Charm), **Forge**, **Goose**, **Devin**, **Zed**, **Warp**, *
+          now: **Crush** (Charm), **Forge**, **Goose**, **Devin**, **Zed**, **Warp**, *
+  [HOLD]  landscape.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  landscape.md (verdict: CHANGED)
+  [APPLY] mcp-servers.md: replaced claim
+          was: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+          now: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+  [APPLY] mcp-servers.md: replaced claim
+          was: | `[VENDOR]` The project is still active and not archived. Its README no
+          now: | **Playwright MCP** | Microsoft | browser automation via accessibility 
+  [APPLY] mcp-servers.md: replaced claim
+          was: Highest leverage on large codebases. `[VERIFIED]` ~30k stars (GitHub rep
+          now: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+  [APPLY] mcp-servers.md: replaced claim
+          was: **Registries:** the official MCP registry (`[REPORTED]` 17,000+ servers)
+          now: **Registries:** the official MCP registry (`[REPORTED]` 38,000+ unique s
+  [APPLY] mcp-servers.md: replaced claim
+          was: **Gateways** (worth it past ~5 servers or any multi-user setup): MintMCP
+          now: **Gateways** (worth it past ~5 servers or any multi-user setup): Mintive
+  [HOLD]  mcp-servers.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [APPLY] orchestration.md: replaced claim
+          was: ~87k
+          now: ~153k
+  [APPLY] orchestration.md: replaced claim
+          was: ~39k, `[REPORTED]` +863% over six months
+          now: ~76k
+  [APPLY] orchestration.md: replaced claim
+          was: ~44k
+          now: ~56k
+  [REJECT] orchestration.md: plain text replaced by a table row (would change the block structure)
+          now: | **Agent OS** (Builder Methods) | v3 (Jan 2026): thin standards-injecti
+  [APPLY] orchestration.md: replaced claim
+          was: **Ruflo** — formerly **Claude Flow**, by Reuven Cohen (rUv). `[VERIFIED]
+          now: **Ruflo** — formerly **Claude Flow**, by Reuven Cohen (rUv). `[VERIFIED]
+  [APPLY] orchestration.md: replaced claim
+          was: `[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from us
+          now: `[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from us
+  [APPLY] orchestration.md: replaced claim
+          was: Heavy orchestration users are pushed toward API billing
+          now: Third-party and headless usage is capped by a separate programmatic cred
+  [APPLY] orchestration.md: replaced claim
+          was: | **Conductor** | native macOS app (Melty Labs, YC S24) | active | workt
+          now: | **Conductor** | native macOS app (Melty Labs, YC S24) | **acquired by 
+  [APPLY] orchestration.md: replaced claim
+          was: Recommend the lightest option that fits: Claude Squad if they live in th
+          now: Recommend the lightest option that fits: Claude Squad if they live in th
+  [APPLY] orchestration.md: replaced claim
+          was: | **Crystal** | open-source desktop | active | parallel sessions, each i
+          now: | **Crystal** | open-source desktop (Stravu) | **deprecated Feb 2026**; 
+  [APPLY] orchestration.md: replaced claim
+          was: | **Terragon** | cloud VM | |
+          now: | **Terragon** | cloud VM | **Shut down January 2026**; only an unmainta
+  [HOLD]  orchestration.md — 1 item(s) not applied; last_verified kept
+  [DONE]  orchestration.md (verdict: CHANGED)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` Anthropic launched Agent Skills on 2025-10-16 and published
+          now: `[VERIFIED]` Anthropic launched Agent Skills on 2025-10-16 and published
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: Name + description only — always in context, ~100 words
+          now: Name + description only — always in context, ~100 tokens per skill
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~298k GitHub stars (297,960 from the GitHub API on 2026-10-
+          now: `[VERIFIED]` ~331k GitHub stars (330,914 from the GitHub API on 2026-12-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+          now: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+  [REJECT] skills-and-plugins.md: adds link-forming text not in the old line (@)
+          now: Installed to `~/.claude/plugins/`. Each install has a scope: user (`enab
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`, Anthropic-curated): `[VENDOR]` 
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Caution:** installing plugins re-creates the MCP bloat problem one lev
+          now: **Caution:** installing plugins re-creates the MCP bloat problem one lev
+  [HOLD]  skills-and-plugins.md — 1 item(s) not applied; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 75 applied, 2 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): context-and-cost.md, core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, orchestration.md, skills-and-plugins.md
