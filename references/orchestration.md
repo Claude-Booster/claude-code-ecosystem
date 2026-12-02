@@ -89,7 +89,7 @@ Community options if first-party doesn't fit:
 
 This reshaped the orchestration market and is the single most important practical fact in this file. Consequences:
 
-- When signed in with a subscription, third-party and headless usage (Agent SDK, `claude -p`) currently draws from the plan's regular usage limits; the separate programmatic credit announced for 2026-06-15 was paused, and Anthropic says it will give advance notice before any future change
+- When signed in with a subscription, third-party and headless usage (Agent SDK, `claude -p`) currently draws from the plan's regular usage limits; the separate programmatic credit announced for 2026-06-15 was paused
 - Some tools listed above may not work on a subscription plan — verify before recommending
 - The economics of swarm orchestrators changed materially, since they were often justified by flat-rate subscription pricing
 
