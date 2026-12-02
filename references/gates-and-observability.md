@@ -31,7 +31,7 @@ Base layer every serious setup should have, wired to hooks:
 Design notes that hold up in practice:
 
 - **Stdlib-only gate scripts.** A gate that fails because a dependency drifted is worse than no gate.
-- **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events that can block), and any other code, including exit 1, is a non-blocking error that fails open; timeouts also fail open unless the hook sets `"onFailure": "block"` (v2.1.295+). A policy gate must use exit 2.
+- **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events that can block), and any other code, including exit 1, is a non-blocking error that fails open; timeouts also fail open. Setting `"onFailure": "block"` on a `command`, `http` or `mcp_tool` hook makes any failure (an exit code other than 0 or 2, a timeout, failure to start, an HTTP error or invalid output) block the action instead (v2.1.295+; v2.1.328+ for `mcp_tool`). It does not apply to `Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle` or async hooks. A policy gate must use exit 2.
 - **Gate on the smallest unit that can fail.** PostToolUse per-edit catches problems while the agent still has context to fix them; end-of-session gates catch them after the reasoning is gone.
 - **Prohibitions belong here, not in prose.** "Never touch `migrations/`" as a PreToolUse deny is enforcement; the same sentence in CLAUDE.md is a suggestion.
 
@@ -41,7 +41,7 @@ Design notes that hold up in practice:
 
 `[VERIFIED]` No application code is required, only environment variables, set either in the process environment or per call via `options.env`. In TypeScript, `options.env` *replaces* the inherited environment, so spread `...process.env` into it. Do not use the `console` exporter under the SDK, because stdout is the SDK's message channel. Export errors fail silently unless `CLAUDE_CODE_OTEL_DIAG_STDERR=1` is set (v2.1.179+). This is still the recommended production default.
 
-**Backends in use:** Langfuse (acquired by ClickHouse January 2026, core still MIT-licensed; official Claude Code plugin plus OpenInference `ClaudeAgentSDKInstrumentation`), LangSmith, Arize Phoenix (OSS OpenInference reference; Arize has signed a definitive agreement to be acquired by Dynatrace), OpenObserve, Future AGI. Helicone has been in maintenance mode since Mintlify acquired it on March 3, 2026 (security fixes and new models only), so it is not a choice for new setups.
+**Backends in use:** Langfuse (acquired by ClickHouse January 2026, core still MIT-licensed; official Claude Code plugin plus OpenInference `ClaudeAgentSDKInstrumentation`), LangSmith, Arize Phoenix (OSS OpenInference reference; Dynatrace completed its acquisition of Arize on October 1, 2026, and Arize continues to support Phoenix as open source), OpenObserve, Future AGI. Helicone has been in maintenance mode since Mintlify acquired it on March 3, 2026 (security fixes and new models only), so it is not a choice for new setups.
 
 `[VERIFIED]` Attach end-user identity as `OTEL_RESOURCE_ATTRIBUTES` (e.g. `enduser.id=…,tenant.id=…`, percent-encoded) on each `query()` call. The built-in identity attributes identify the *credential*, not the end user. With end-user identity attached, `tool_decision`, `tool_result`, `mcp_server_connection` and `permission_mode_changed` events become a per-user audit trail you can send to a SIEM. This is the usual prerequisite for chargeback.
 
@@ -65,7 +65,7 @@ Both can be true — they measure recall and precision respectively. Translate f
 | **Sentry Seer** (Code Review deprecated; removed December 8, 2026) | strongest on high/critical severity | narrow | production-incident focus |
 | Claude `/review`, GitHub PR review action | in-loop, no extra vendor | not a substitute for a dedicated reviewer | everyone, as a first pass |
 
-`[VERIFIED]` **Cursor agreed to acquire Graphite**, announced **December 19, 2025** (cash + equity, undisclosed terms). Graphite continues as an independent product with the same team. SpaceX closed its acquisition of Cursor on August 14, 2026, and renamed Cursor to **Grok Build** on November 30, 2026, so Graphite now sits under SpaceX. No 2026 report of Graphite or its Diamond reviewer shutting down was found.
+`[VERIFIED]` **Cursor agreed to acquire Graphite**, announced **December 19, 2025** (cash + equity, undisclosed terms). Graphite continues as an independent product with the same team. SpaceX closed its acquisition of Cursor on August 14, 2026, and renamed Cursor to **Grok Build** on November 30, 2026, so Graphite now sits under SpaceX. Graphite retired the "Diamond" name in October 2025 and merged its AI reviewer into **Graphite Agent**. No 2026 report of Graphite or Graphite Agent shutting down was found.
 
 `[REPORTED]` Consensus growth-stage setup: Greptile plus a bug-focused tool. Small teams: CodeRabbit alone.
 

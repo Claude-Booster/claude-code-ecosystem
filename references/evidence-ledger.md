@@ -30,7 +30,7 @@ Correct these if the user repeats them:
 
 | Claim in circulation | Reality |
 |---|---|
-| "Opus 4.8 is the default model" | Stale. Opus 5.5 is the default on Pro, Max, Ultra, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Bedrock and Google Cloud (Claude Code v2.1.280+); Microsoft Foundry defaults to Sonnet 5.5. |
+| "Opus 4.8 is the default model" | Stale. Opus 5.5 is the default on Pro, Max, Ultra, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Bedrock and Google Cloud (Claude Code v2.1.280+); Microsoft Foundry defaults to Sonnet 5.5 from v2.1.332 (earlier versions default to Sonnet 4.5, which retired 2026-11-30 on Foundry). |
 | "Sonnet 4.6 is the current Sonnet" | Stale. Sonnet 5.5 since 2026-09-28; Sonnet 5 shipped 2026-06-30. |
 | "Anthropic Foundry" | Not a product. The real entity is Microsoft Foundry. |
 | Precise install/star counts stated to three significant figures | Almost always invented or copied from a stale scrape. |
@@ -67,7 +67,7 @@ These held up against official documentation or primary research. Safe to state 
 - Agent Skills as an open standard, October 2025; plugin marketplace 2025-10-09
 - OpenTelemetry in CLI and Agent SDK
 - Cost figures: ~$13/developer/active-day, $150–250/developer/month
-- 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party agent frameworks, superseded 2026-06-15 by a separate programmatic usage budget (Agent SDK, `claude -p`, third-party tools) funded by a monthly credit equal to the subscription fee, billed at API rates, no rollover [REPORTED]
+- 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party agent frameworks [REPORTED]; the separate programmatic usage budget announced for 2026-06-15 was paused before taking effect, so Agent SDK and `claude -p` usage signed in with a Claude plan still draws from subscription limits [VERIFIED]; since 2026-10-07 Max ($100/month), Ultra ($200/month) and Team ($20 per Standard seat, $100 per Premium seat, pooled and capped at $500/month) include monthly API credits that cover the Agent SDK and `claude -p` only when run with an API key from a linked Console organization, with no rollover; Free, Pro and Enterprise are not eligible [VERIFIED]
 
 **Anthropic research, June 2026 — "How Claude Code is used in practice"** (~400,000 sessions, 235,000 users, Oct 2025–Apr 2026): 28–33% verified success rate at intermediate+ difficulty; 19% novice abandonment vs 5–7% for others. This is the best-powered study available on the question and is worth citing by name.
 
@@ -75,7 +75,7 @@ These held up against official documentation or primary research. Safe to state 
 
 **Security guidance:** CSA research note July 2026 (IDE auto-execution of project MCP servers with dev privileges, no process isolation); NSA/CISA-adjacent guidance June 2026; Microsoft state-of-MCP-security 2026.
 
-**CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`), CVE-2026-88968 (macOS Edit-tool TOCTOU symlink race letting code inside the Bash sandbox write outside the workspace, CVSS 8.8, fixed in v2.1.251, published 2026-11-09).
+**CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`), CVE-2026-88968 (macOS Edit-tool TOCTOU symlink race letting code inside the Bash sandbox write outside the workspace, fixed in v2.1.251; severity [DISPUTED]: CVSS v4.0 7.7 in Anthropic's GHSA-5xjx-9qx6-jcrv vs CVSS v3.1 8.8 in the GitLab advisory database; publication date [DISPUTED]: 2026-10-26 GHSA, 2026-11-03 CVE record, 2026-11-09 GitLab).
 
 **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-09-18); v2.1.89 rate-limit consumption regression (March 2026); BloopAI shutdown (2026-04-10); Gemini CLI individual retirement (2026-06-18); Roo Code archived (May 2026); Factory $200M at $5B (2026-09-15); Cursor acquires Graphite (Dec 2025); Cowork GA (2026-04-09); Channels (2026-03-20, iMessage 2026-03-26); Sonnet 4.5 retired on Anthropic-operated platforms (2026-11-30, still available deprecated on Bedrock `bedrock-runtime`); Opus 4.5 deprecated 2026-11-23, retiring 2027-01-22.
 
