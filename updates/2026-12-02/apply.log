@@ -1,0 +1,85 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-02
+applying as : 2026-12-02
+
+  [APPLY] context-and-cost.md: replaced claim
+          was: auto-captures sessions, compresses, injects into future sessions
+          now: auto-captures sessions, compresses, injects into future sessions
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Still active and not archived (v17.x). The installer asks f
+          now: `[VERIFIED]` Still active and not archived (v17.x). The installer asks f
+  [HOLD]  context-and-cost.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  context-and-cost.md (verdict: CHANGED)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+          now: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [REJECT] core-surfaces.md: new URL host 'api.anthropic.com' is not in the file or the allowed list
+          now: `[VERIFIED]` **Self-hosted environments:** runners started with `claude 
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in 
+          now: `[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in 
+  [HOLD]  core-surfaces.md — 1 item(s) not applied; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [APPLY] evidence-ledger.md: replaced claim
+          was: 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party age
+          now: 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party age
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.jso
+          now: **CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.jso
+  [APPLY] evidence-ledger.md: replaced claim
+          was: Stale. Opus 5.5 is the default on Pro, Max, Ultra, Team, Enterprise, the
+          now: Stale. Opus 5.5 is the default on Pro, Max, Ultra, Team, Enterprise, the
+  [HOLD]  evidence-ledger.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  evidence-ledger.md (verdict: CHANGED)
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events 
+          now: **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events 
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+          now: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+  [APPLY] gates-and-observability.md: replaced claim
+          was: `[VERIFIED]` **Cursor agreed to acquire Graphite**, announced **December
+          now: `[VERIFIED]` **Cursor agreed to acquire Graphite**, announced **December
+  [HOLD]  gates-and-observability.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  gates-and-observability.md (verdict: CHANGED)
+  [WARN]  landscape.md — CHANGED but no was/now pairs found
+  [HOLD]  landscape.md — no applicable items; last_verified kept
+  [NOOP]  landscape.md — no changes (already up to date)
+  [APPLY] mcp-servers.md: replaced claim
+          was: **Registries:** the official MCP registry (`[REPORTED]` 38,000+ unique s
+          now: **Registries:** the official MCP registry (`[DISPUTED]` about 40,000 ser
+  [HOLD]  mcp-servers.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [APPLY] orchestration.md: replaced claim
+          was: `[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from us
+          now: `[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from us
+  [APPLY] orchestration.md: replaced claim
+          was: Third-party and headless usage is capped by a separate programmatic cred
+          now: When signed in with a subscription, third-party and headless usage (Agen
+  [APPLY] orchestration.md: replaced claim
+          was: container isolation instead of worktrees — stronger boundary
+          now: each workspace is an isolated git worktree with its own branch, terminal
+  [APPLY] orchestration.md: replaced claim
+          was: YC S25, voice via LiveKit, `[REPORTED]` ~$9–20/mo
+          now: pivoted to an open-source (Apache-2.0), self-hostable managed agent plat
+  [APPLY] orchestration.md: replaced claim
+          was: relay sees your code — disqualifying for many enterprise contexts
+          now: Not a remote control for Claude Code any more — do not recommend for thi
+  [HOLD]  orchestration.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  orchestration.md (verdict: CHANGED)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~331k GitHub stars (330,914 from the GitHub API on 2026-12-
+          now: `[VERIFIED]` ~331k GitHub stars (330,781 from the GitHub API on 2026-12-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Langfuse-observability** — a tracing plugin made by Langfuse and liste
+          now: **Langfuse-observability** — a tracing plugin made by Langfuse and liste
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` Anthropic launched Agent Skills on 2025-10-16 and published
+          now: `[VERIFIED]` Anthropic launched Agent Skills on 2025-10-16 and published
+  [HOLD]  skills-and-plugins.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 20 applied, 1 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): context-and-cost.md, core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, orchestration.md, skills-and-plugins.md

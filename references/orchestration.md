@@ -62,7 +62,7 @@ Very active category. All solve the same problem — running N agents on one rep
 | **Crystal** | open-source desktop (Stravu) | **deprecated Feb 2026**; final release v0.3.5 | Replaced by Nimbalyst, from the same team. Still runs but gets no updates. Do not recommend. |
 | **Claude Squad** | terminal (tmux + worktrees) | active | leanest option; no GUI dependency |
 | **Nimbalyst** | cross-platform visual workspace + iOS app, MIT | active | |
-| **Sculptor** | Imbue | active | container isolation instead of worktrees — stronger boundary |
+| **Sculptor** | Imbue | active | each workspace is an isolated git worktree with its own branch, terminal and diff view; free, open source, MIT |
 | **Vibe Kanban** | agent-agnostic kanban, Apache-2.0 | `[VERIFIED]` **BloopAI shut down 2026-04-10**; community-maintained since | Flag the maintenance status if recommending |
 | Abralo, Superset, Emdash, VibeTree | various | | |
 
@@ -77,7 +77,7 @@ Community options if first-party doesn't fit:
 | Tool | Model | Caveat |
 |---|---|---|
 | **Happy Coder** | free, E2EE, native mobile | |
-| **Omnara** | YC S25, voice via LiveKit, `[REPORTED]` ~$9–20/mo | relay sees your code — disqualifying for many enterprise contexts |
+| **Omnara** | pivoted to an open-source (Apache-2.0), self-hostable managed agent platform; no longer a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has no platform fee and bills models and sandboxes pay-as-you-go |
 | **Terragon** | cloud VM | **Shut down January 2026**; only an unmaintained open-source snapshot (terragon-labs/terragon-oss) remains. Do not recommend. |
 | **Grass** | cloud VM, laptop-off operation | |
 | **CCGram / CCBot** | Telegram bridges | |
@@ -85,11 +85,11 @@ Community options if first-party doesn't fit:
 
 ## The subscription policy change
 
-`[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from using their subscriptions with most third-party agent frameworks.** `[REPORTED]` From 2026-06-15 this was restructured: programmatic use (Agent SDK, `claude -p` headless, third-party tools) draws from a separate monthly credit equal to the subscription fee, with overflow billed at API rates through extra usage; subscription limits are reserved for interactive use.
+`[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from using their subscriptions with most third-party agent frameworks.** `[VERIFIED]` A restructure announced 2026-05-13 would have moved programmatic use (Agent SDK, `claude -p`, third-party apps) onto a separate monthly credit from 2026-06-15. Anthropic paused it before it took effect, and its support article says this usage "still draw[s] from your subscription limits." Separately, since 2026-10-07 Max ($100/mo), Ultra ($200/mo) and Team ($20 Standard / $100 Premium per seat, pooled, capped at $500/mo) plans include monthly API credits. These apply only with an API key from a linked Claude Console organization, do not cover interactive Claude Code, expire each billing cycle, and are not available on Free, Pro or Enterprise.
 
 This reshaped the orchestration market and is the single most important practical fact in this file. Consequences:
 
-- Third-party and headless usage is capped by a separate programmatic credit equal to the plan fee; heavy orchestration users exceed it quickly and pay API rates through extra usage
+- When signed in with a subscription, third-party and headless usage (Agent SDK, `claude -p`) currently draws from the plan's regular usage limits; the separate programmatic credit announced for 2026-06-15 was paused, and Anthropic says it will give advance notice before any future change
 - Some tools listed above may not work on a subscription plan — verify before recommending
 - The economics of swarm orchestrators changed materially, since they were often justified by flat-rate subscription pricing
 

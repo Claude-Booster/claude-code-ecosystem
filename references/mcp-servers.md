@@ -56,7 +56,7 @@ Check archive status before recommending any reference server by memory — the 
 
 ## Registries and gateways
 
-**Registries:** the official MCP registry (`[REPORTED]` 38,000+ unique servers at latest version, independent crawl of the registry API on 2026-10-01; the count grows fast), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
+**Registries:** the official MCP registry (`[DISPUTED]` about 40,000 servers per a full walk of the registry API on 2026-12-01, which does not state how it removes duplicates; another third-party guide reports 64,935 servers on 2026-11-15, 63,896 of them with an active latest version; counts depend heavily on version collapsing and spam filtering), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
 
 **Gateways** (worth it past ~5 servers or any multi-user setup): Mintive (formerly MintMCP), MCP Manager (Usercentrics), Aptible MCP Gateway (early access, waitlist), Obot. They centralize the trust boundary: server allowlisting, tool-level access control, audit logging, credential management.
 
