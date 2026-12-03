@@ -12,3 +12,9 @@
 
 # Pin LF everywhere (baseline fingerprints are content-bound)
 * text=auto eol=lf
+
+# Keep repo infrastructure out of exported archives
+.githooks/ export-ignore
+.github/ export-ignore
+.gitignore export-ignore
+CLAUDE.md export-ignore
