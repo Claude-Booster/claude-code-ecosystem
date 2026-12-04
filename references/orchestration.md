@@ -77,7 +77,7 @@ Community options if first-party doesn't fit:
 | Tool | Model | Caveat |
 |---|---|---|
 | **Happy Coder** | free, E2EE, native mobile | |
-| **Omnara** | `[VENDOR]` relaunched (changelog entry 2026-09-09) as an open-source (Apache-2.0), self-hostable managed agent platform, and still actively developed; its site and docs no longer mention a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has a $0 platform fee, bills models at provider token rates and machines by active time, and credits carry a 5% service fee. Sources: https://github.com/omnara-ai/omnara, https://www.omnara.com, https://docs.omnara.com/changelog |
+| **Omnara** | `[VENDOR]` relaunched as an open-source (Apache-2.0), self-hostable managed agent platform, and still actively developed; its site and docs no longer mention a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has a $0 platform fee, bills models at provider token rates and machines by active time, and credits carry a 5% service fee. The first changelog entry is dated 2026-09-09 and says the relaunch was on September 2. Sources: https://github.com/omnara-ai/omnara, https://www.omnara.com, https://docs.omnara.com/changelog |
 | **Terragon** | cloud VM | **Shut down January 2026**; only an unmaintained open-source snapshot (terragon-labs/terragon-oss) remains. Do not recommend. |
 | **Grass** | cloud VM, laptop-off operation | |
 | **CCGram / CCBot** | Telegram bridges | |
