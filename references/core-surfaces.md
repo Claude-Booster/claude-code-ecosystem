@@ -66,7 +66,7 @@ Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain 
 - **VS Code** and **JetBrains** extensions are official. VS Code gained screen-reader/accessibility support in 2026.
 - **GitHub Action:** `anthropics/claude-code-action@v1`. `[VERIFIED]` Two auto-detected modes — *interactive* (waits for an `@claude` trigger phrase in issues/PRs) and *automation* (runs a supplied prompt). Install via `/install-github-app`. Supports `/review` and `/fix`.
 - Automatic PR Code Review is a **distinct product** requiring the official GitHub app, not the same thing as the action.
-- `[VERIFIED]` **Self-hosted runners:** `claude self-hosted-runner`, public beta for Team/Enterprise — run sessions on your own compute.
+- `[VERIFIED]` **Self-hosted environments:** runners started with `claude self-hosted-runner` execute Claude Code cloud sessions on your own compute. Public beta for Team/Enterprise, off by default (an Owner enables it), unavailable with Zero Data Retention or the HIPAA configuration; Code Review and Claude Security sessions don't route to them yet. Session content still goes to Anthropic's API.
 
 ## Web, desktop, mobile, Cowork
 
