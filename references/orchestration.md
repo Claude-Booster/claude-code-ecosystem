@@ -91,6 +91,6 @@ This changed what third-party orchestrators cost subscribers in April 2026, but 
 
 - When signed in with a subscription, third-party and headless usage (Agent SDK, `claude -p`) currently draws from the plan's regular usage limits; the separate programmatic credit announced for 2026-06-15 was paused
 - Some tools listed above may not work on a subscription plan — verify before recommending
-- If third-party harness use is billed as extra usage rather than drawn from subscription limits, swarm orchestrators cost pay-as-you-go rates, so do not assume flat-rate pricing without checking the current terms
+- If third-party harness use is billed as extra usage rather than drawn from subscription limits, swarm orchestrators cost pay-as-you-go rates, so confirm the current terms before assuming flat-rate pricing
 
 Always ask which plan the user is on before recommending a third-party framework.
