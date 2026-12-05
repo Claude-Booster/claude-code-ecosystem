@@ -71,7 +71,7 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 | **ccflare** | web dashboard | |
 | **CCSeva** | macOS menu bar | |
 | **ccstatusline** | status-line metrics | in-session visibility |
-| **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` Says it pauses or ends the agent process at a spend ceiling before the next call. No independent check found. |
+| **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` The vendor says it escalates from a notification to pausing (SIGSTOP) or killing (SIGTERM) the agent process at a burn-rate, token or dollar ceiling before the next API call, and calls its 40-70% prompt-compression figures "reproducible". The only evidence is the vendor's own open-source benchmark harness; no independent review or test was found, and the page itself cites none (https://www.terseai.org/claude-code-cost-tracker). |
 | claude-token-lens, cc-budget | | |
 
 Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.

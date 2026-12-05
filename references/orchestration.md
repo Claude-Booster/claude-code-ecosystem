@@ -36,9 +36,9 @@ The biggest genuine methodology shift of 2026. All of these converge on specify 
 | **OpenSpec** | lightweight TypeScript; per-change propose/apply/archive as a continuity layer | ~76k | Fastest-growing. Best fit for brownfield and solo/small-team work. |
 | **BMAD-METHOD** | role agents — PO, architect, SM, dev, QA | ~56k | Heavy. Suits users who want simulated team process. |
 | **Task Master AI** | PRD → dependency-aware task graph | growth stalled, `[REPORTED]` ~+18% | Cursor-centric. MIT + Commons Clause — check licensing for commercial use. |
-| **GSD** | deep execution orchestration | | |
+| **GSD** (`open-gsd/gsd-core`) | context-engineering and spec-driven phase loop; research, planning and execution run in fresh-context subagents | ~12.1k | `[VERIFIED]` Active (not archived; last push 2026-12-04). MIT; works with Claude Code and other agent CLIs. Continues the archived `gsd-build/get-shit-done`. Source: https://github.com/open-gsd/gsd-core |
 | **Agent OS** (Builder Methods) | v3: discovers and documents your coding standards and injects the relevant ones into context; spec shaping runs in Plan Mode | | `[VENDOR]` Free and open source. Suits users who mainly want codified coding standards. |
-| **SuperClaude** | | | |
+| **SuperClaude** | configuration framework: slash commands, agent personas and behavioral modes installed into Claude Code (`pipx install superclaude`) | ~24.0k | `[VERIFIED]` Active (not archived; v4.3.1 released 2026-11-27, last push 2026-12-03). MIT. Source: https://github.com/SuperClaude-Org/SuperClaude_Framework |
 
 **Default recommendation:** plan mode first; OpenSpec when features regularly cross many files; Spec Kit when the organization needs the audit trail.
 
@@ -77,7 +77,7 @@ Community options if first-party doesn't fit:
 | Tool | Model | Caveat |
 |---|---|---|
 | **Happy Coder** | free, E2EE, native mobile | |
-| **Omnara** | pivoted to an open-source (Apache-2.0), self-hostable managed agent platform; no longer a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has no platform fee and bills models and sandboxes pay-as-you-go |
+| **Omnara** | `[VENDOR]` relaunched as an open-source (Apache-2.0), self-hostable managed agent platform, and still actively developed; its site and docs no longer mention a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has a $0 platform fee, bills models at provider token rates and machines by active time, and credits carry a 5% service fee. The first changelog entry is dated 2026-09-09 and says the relaunch was on September 2. Sources: https://github.com/omnara-ai/omnara, https://www.omnara.com, https://docs.omnara.com/changelog |
 | **Terragon** | cloud VM | **Shut down January 2026**; only an unmaintained open-source snapshot (terragon-labs/terragon-oss) remains. Do not recommend. |
 | **Grass** | cloud VM, laptop-off operation | |
 | **CCGram / CCBot** | Telegram bridges | |
