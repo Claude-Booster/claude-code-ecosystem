@@ -36,9 +36,9 @@ The biggest genuine methodology shift of 2026. All of these converge on specify 
 | **OpenSpec** | lightweight TypeScript; per-change propose/apply/archive as a continuity layer | ~76k | Fastest-growing. Best fit for brownfield and solo/small-team work. |
 | **BMAD-METHOD** | role agents — PO, architect, SM, dev, QA | ~56k | Heavy. Suits users who want simulated team process. |
 | **Task Master AI** | PRD → dependency-aware task graph | growth stalled, `[REPORTED]` ~+18% | Cursor-centric. MIT + Commons Clause — check licensing for commercial use. |
-| **GSD** | deep execution orchestration | | |
+| **GSD** (`open-gsd/gsd-core`) | context-engineering and spec-driven phase loop; research, planning and execution run in fresh-context subagents | ~12.1k | `[VERIFIED]` Active (not archived; last push 2026-12-04). MIT; works with Claude Code and other agent CLIs. Continues the archived `gsd-build/get-shit-done`. Source: https://github.com/open-gsd/gsd-core |
 | **Agent OS** (Builder Methods) | v3: discovers and documents your coding standards and injects the relevant ones into context; spec shaping runs in Plan Mode | | `[VENDOR]` Free and open source. Suits users who mainly want codified coding standards. |
-| **SuperClaude** | | | |
+| **SuperClaude** | configuration framework: slash commands, agent personas and behavioral modes installed into Claude Code (`pipx install superclaude`) | ~24.0k | `[VERIFIED]` Active (not archived; v4.3.1 released 2026-11-27, last push 2026-12-03). MIT. Source: https://github.com/SuperClaude-Org/SuperClaude_Framework |
 
 **Default recommendation:** plan mode first; OpenSpec when features regularly cross many files; Spec Kit when the organization needs the audit trail.
 
@@ -77,7 +77,7 @@ Community options if first-party doesn't fit:
 | Tool | Model | Caveat |
 |---|---|---|
 | **Happy Coder** | free, E2EE, native mobile | |
-| **Omnara** | pivoted to an open-source (Apache-2.0), self-hostable managed agent platform; no longer a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has no platform fee and bills models and sandboxes pay-as-you-go |
+| **Omnara** | `[VENDOR]` relaunched as an open-source (Apache-2.0), self-hostable managed agent platform, and still actively developed; its site and docs no longer mention a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has a $0 platform fee, bills models at provider token rates and machines by active time, and credits carry a 5% service fee. The first changelog entry is dated 2026-09-09 and says the relaunch was on September 2. Sources: https://github.com/omnara-ai/omnara, https://www.omnara.com, https://docs.omnara.com/changelog |
 | **Terragon** | cloud VM | **Shut down January 2026**; only an unmaintained open-source snapshot (terragon-labs/terragon-oss) remains. Do not recommend. |
 | **Grass** | cloud VM, laptop-off operation | |
 | **CCGram / CCBot** | Telegram bridges | |
@@ -85,12 +85,12 @@ Community options if first-party doesn't fit:
 
 ## The subscription policy change
 
-`[VERIFIED]` **2026-04-04: Anthropic blocked Pro/Max subscribers from using their subscriptions with most third-party agent frameworks.** `[VERIFIED]` A restructure announced 2026-05-13 would have moved programmatic use (Agent SDK, `claude -p`, third-party apps) onto a separate monthly credit from 2026-06-15. Anthropic paused it before it took effect, and its support article says this usage "still draw[s] from your subscription limits." Separately, since 2026-10-07 Max ($100/mo), Ultra ($200/mo) and Team ($20 Standard / $100 Premium per seat, pooled, capped at $500/mo) plans include monthly API credits. These apply only with an API key from a linked Claude Console organization, do not cover interactive Claude Code, expire each billing cycle, and are not available on Free, Pro or Enterprise.
+`[REPORTED]` **2026-04-04: Anthropic told subscribers that Claude subscription limits no longer cover third-party harnesses, starting with OpenClaw, with pay-as-you-go extra usage as the alternative** (TechCrunch, quoting Anthropic's email to subscribers). `[DISPUTED]` Anthropic's current support articles do not agree on where such use is billed: the Agent SDK article says third-party app usage "still draw[s] from your subscription limits," while the login article says Anthropic may allow certain third-party tools for subscribers with usage credits enabled but reserves the right to draw that use from usage credits rather than subscription limits. `[VERIFIED]` A restructure announced 2026-05-13 would have moved programmatic use (Agent SDK, `claude -p`, third-party apps) onto a separate monthly credit from 2026-06-15. Anthropic paused it before it took effect, and its support article says this usage "still draw[s] from your subscription limits." Separately, since 2026-10-07 Max ($100/mo), Ultra ($200/mo) and Team ($20 Standard / $100 Premium per seat, pooled, capped at $500/mo) plans include monthly API credits. These apply only with an API key from a linked Claude Console organization, do not cover interactive Claude Code, expire each billing cycle, and are not available on Free, Pro or Enterprise.
 
-This reshaped the orchestration market and is the single most important practical fact in this file. Consequences:
+This changed what third-party orchestrators cost subscribers in April 2026, but the current terms are disputed (above), so check them before recommending a tool. Consequences:
 
 - When signed in with a subscription, third-party and headless usage (Agent SDK, `claude -p`) currently draws from the plan's regular usage limits; the separate programmatic credit announced for 2026-06-15 was paused
 - Some tools listed above may not work on a subscription plan — verify before recommending
-- The economics of swarm orchestrators changed materially, since they were often justified by flat-rate subscription pricing
+- If third-party harness use is billed as extra usage rather than drawn from subscription limits, swarm orchestrators cost pay-as-you-go rates, so do not assume flat-rate pricing without checking the current terms
 
 Always ask which plan the user is on before recommending a third-party framework.
