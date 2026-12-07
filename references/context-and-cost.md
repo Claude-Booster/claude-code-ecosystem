@@ -69,18 +69,18 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 | **ccusage** | free npm CLI (ryoppippi) | **The default recommendation.** Reads local JSONL — no account, no API key. `[VERIFIED]` The canonical repo is now `github.com/ccusage/ccusage`; the npm package is still `ccusage`, and the license is still "MIT © @ryoppippi". `[VERIFIED]` The README's "Supported Sources" table lists 20 tools, including Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI, Goose, Grok Build CLI and DeepSeek Harness. |
 | **Claude-Code-Usage-Monitor** | Python TUI | burn-rate prediction |
 | **ccflare** | web dashboard | |
-| **CCSeva** | macOS menu bar | |
+| **CCSeva** | macOS menu bar (native Swift app; the Electron build is being phased out) | |
 | **ccstatusline** | status-line metrics | in-session visibility |
 | **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` The vendor says it escalates from a notification to pausing (SIGSTOP) or killing (SIGTERM) the agent process at a burn-rate, token or dollar ceiling before the next API call, and calls its 40-70% prompt-compression figures "reproducible". The only evidence is the vendor's own open-source benchmark harness; no independent review or test was found, and the page itself cites none (https://www.terseai.org/claude-code-cost-tracker). |
 | claude-token-lens, cc-budget | | |
 
-Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.
+Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes; pressing `f` (v2.1.305+) has Claude Code apply the recommendations it can, showing each change first. Most users asking about spend need `/context` habits, not a new tool.
 
 `[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control.
 
 ## Rate limits and spend
 
-`[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max ($100, 5× Pro per 5 hours and per week), Ultra ($200, formerly Max 20×, 10× Pro per week) — not by published token counts. Verified Ultra accounts have no 5-hour cap; unverified ones keep a temporary one. Max and Ultra also have a separate weekly Fable limit.
+`[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max ($100, 5× Pro per 5 hours and per week), Ultra ($200, formerly Max 20×, 10× Pro per week) — not by published token counts. Verified Ultra accounts have no 5-hour cap; unverified ones keep a temporary one. On Max and Ultra, Fable is included but capped at half of the weekly limit; on Pro, Fable is available only through usage credits.
 
 `[VERIFIED]` **The v2.1.89 release (March 2026) caused widely-reported 3–50× faster rate-limit consumption**, with some Max 20× users exhausting quota within ~70 minutes of reset. If a user reports sudden limit problems, check their CLI version.
 
@@ -91,7 +91,7 @@ Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/c
 **Efficiency practices, highest leverage first:**
 
 1. Aggressive `/clear` between unrelated tasks
-2. Model routing — Haiku for fan-out, Sonnet daily, Opus for genuinely hard reasoning
+2. Model routing — Haiku for simple subagent fan-out. `[DISPUTED]` Anthropic's cost docs say "Sonnet handles most coding tasks well… Reserve Opus for complex architectural decisions", but the best-practices guide says Opus 5.5 is the default model on most plans, "handles most coding well", and that Sonnet costs less on routine work
 3. Prompt caching — watch cache-creation vs cache-read token split
 4. Minimize MCP servers. `[VERIFIED]` MCP tool definitions are now deferred by default, so only tool names and server instructions enter context until a tool is used. The per-server context cost is smaller than it was, but still not zero. CLI tools (`gh`, `aws`, `gcloud`) are still more context-efficient, and turning off unused servers through `/mcp` is still the guidance.
 5. Scope requests before sending rather than letting the agent explore

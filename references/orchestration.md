@@ -44,7 +44,7 @@ The biggest genuine methodology shift of 2026. All of these converge on specify 
 
 ## Swarm orchestrators
 
-**Ruflo** — formerly **Claude Flow**, by Reuven Cohen (rUv). `[VERIFIED]` Renamed January 2026 to avoid Anthropic trademark conflict. SPARC methodology, hive-mind topology, rewritten toward Rust/WASM. ~83k stars `[REPORTED]`.
+**Ruflo** — formerly **Claude Flow**, by Reuven Cohen (rUv). `[DISPUTED]` Renamed in early 2026: some guides say January 2026, while the changelog's first Ruflo-branded release is v3.5.0 (2026-02-27). The trademark motive is only reported; the README gives no reason beyond the name's origin. The npm package and CLI still use the `claude-flow` name. SPARC methodology, hive-mind topology, rewritten toward Rust/WASM. ~83k stars `[REPORTED]`.
 
 `[DISPUTED]` Ruflo claims 84.8% SWE-bench and 75% cost savings; an independent audit found the figure is produced by `simulate_benchmarks.py`, which adds `random.uniform(-0.05, 0.05)` to hardcoded base rates rather than running the suite, and Ruflo does not appear on the official SWE-bench leaderboard. Do not cite the number as a benchmark result; if mentioned at all, mark it as fabricated/synthetic.
 
