@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-10-12
+last_verified: 2026-12-07
 volatility: high
 verify_horizon_days: 7
 primary_sources:
@@ -9,7 +9,7 @@ primary_sources:
 
 # Context and Cost
 
-Snapshot 2026-10-12.
+Snapshot 2026-12-07.
 
 ## Contents
 - The four-layer context stack
