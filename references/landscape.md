@@ -21,7 +21,7 @@ These entries changed status in 2026. Check this list before naming any tool:
 
 | Tool | Status | Correct reference |
 |---|---|---|
-| **Roo Code** | `[VERIFIED]` archived May 2026 | successor is Roomote; migration target is Kilo Code |
+| **Roo Code** | `[VERIFIED]` archived May 2026 | team now builds Roomote; Roo's archived README recommends Cline or the community fork ZooCode; Kilo Code publishes its own Roo migration guide |
 | **Gemini CLI** | `[VERIFIED]` free/individual access retired 2026-06-18 | enterprise (Code Assist Standard/Enterprise) and paid Gemini API keys only; Antigravity CLI is the successor |
 | **Continue** | v2.0 is final | unmaintained; repo is read-only, no further fixes |
 | **Claude Flow** | renamed | Ruflo — see `orchestration.md` |
@@ -33,9 +33,9 @@ These entries changed status in 2026. Check this list before naming any tool:
 | **OpenAI Codex CLI** | terminal agent | The autonomy champion — unattended multi-hour runs. `[VERIFIED]` native Windows support and its own sandbox as of March 2026. `[VERIFIED]` Default GPT-6.2 Sol since CLI 0.171.0 (2026-11-20). Best choice if already on a ChatGPT plan. |
 | **Gemini CLI** | terminal agent | Enterprise and paid-API-key only now. 1M context is the differentiator. |
 | **Google Antigravity / Jules** | agent platform / async | Antigravity is Gemini CLI's successor; Jules is shutting down: read-only since 2026-11-11, closes 2026-12-31, with its learnings going into Antigravity |
-| **Grok Build** (formerly Cursor) | AI IDE | Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-14; IDE features, agent sessions and third-party models carry over. Background agents in cloud VMs, `[REPORTED]` up to 8 parallel jobs. Acquired Graphite. `[VOLATILE]` OpenAI is ending model access and has extended it past 2026-11-12 only temporarily. |
+| **Grok Build** (formerly Cursor) | AI IDE | Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-14; IDE features, agent sessions and third-party models carry over. Background agents in cloud VMs, `[REPORTED]` up to 8 parallel jobs. Acquired Graphite. `[VOLATILE]` OpenAI reversed its planned cutoff: a new OpenAI–SpaceX agreement (2026-12-02) keeps OpenAI models available in Grok Build and widens access to Astra models. |
 | **Cline** | OSS IDE extension | Governance and approval workflow focus |
-| **Kilo Code** | OSS IDE + CLI | `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on OpenCode, 500+ models, worktree Agent Manager. `[VENDOR]` 5M+ users; Kilo Desktop now GA. |
+| **Kilo Code** | OSS IDE + CLI | `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on OpenCode, 500+ models, worktree Agent Manager. `[VERIFIED]` Acquired by Anaconda (announced 2026-07-15); existing products and plans unchanged. `[VENDOR]` 5M+ users; Kilo Desktop now GA. |
 | **OpenCode** | OSS terminal | `[VERIFIED]` ~230k stars (2026-12-01), `[REPORTED]` 75+ providers, multi-session, privacy-first |
 | **Amp** | agentic (Amp, Inc.; spun out of Sourcegraph Dec 2025) | Semantic code graph, cross-repo reasoning. Shipped a desktop app Sept 2026. |
 | **Factory Droid** | agent | `[VERIFIED]` raised $200M at $5B valuation 2026-09-15 |
