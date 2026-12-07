@@ -46,7 +46,7 @@ Clean separation, each layer with one job:
 
 ## AGENTS.md convergence
 
-`[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md fallback** — read when no CLAUDE.md is present.
+`[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md fallback** — read when no CLAUDE.md is present. Some setups, including Amazon Bedrock and sessions with telemetry off, need v2.1.281 or later; which file wins is set under "Project instructions" in `/config`.
 
 History worth knowing: this followed a 4,000+ upvote GitHub issue, and the long-standing workaround was `ln -s AGENTS.md CLAUDE.md`. If a user still has that symlink, it's now redundant.
 
@@ -74,13 +74,13 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 | **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` The vendor says it escalates from a notification to pausing (SIGSTOP) or killing (SIGTERM) the agent process at a burn-rate, token or dollar ceiling before the next API call, and calls its 40-70% prompt-compression figures "reproducible". The only evidence is the vendor's own open-source benchmark harness; no independent review or test was found, and the page itself cites none (https://www.terseai.org/claude-code-cost-tracker). |
 | claude-token-lens, cc-budget | | |
 
-Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.
+Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes; on v2.1.305 or later, pressing `f` applies the recommendations Claude Code can act on. Most users asking about spend need `/context` habits, not a new tool.
 
 `[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control.
 
 ## Rate limits and spend
 
-`[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max ($100, 5× Pro per 5 hours and per week), Ultra ($200, formerly Max 20×, 10× Pro per week) — not by published token counts. Verified Ultra accounts have no 5-hour cap; unverified ones keep a temporary one. Max and Ultra also have a separate weekly Fable limit.
+`[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max ($100, 5× Pro per 5 hours and per week), Ultra ($200, formerly Max 20×, 10× Pro per week) — not by published token counts. Verified Ultra accounts have no 5-hour cap; unverified ones keep a temporary one. `[DISPUTED]` Fable on Max and Ultra: Anthropic's Max and Ultra help articles describe a separate weekly Fable limit, but its Fable plan article says Fable can use up to 50% of the same weekly limit and is not a separate limit. `[VERIFIED]` On Pro plans and standard Team seats, Fable is not included in plan limits and runs on usage credits.
 
 `[VERIFIED]` **The v2.1.89 release (March 2026) caused widely-reported 3–50× faster rate-limit consumption**, with some Max 20× users exhausting quota within ~70 minutes of reset. If a user reports sudden limit problems, check their CLI version.
 
