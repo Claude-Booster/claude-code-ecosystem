@@ -1,0 +1,57 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-07
+applying as : 2026-12-07
+
+  [REJECT] context-and-cost.md: adds link-forming text not in the old line (@)
+          now: `[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md 
+  [HOLD]  context-and-cost.md — 1 item(s) not applied; last_verified kept
+  [NOOP]  context-and-cost.md — no changes (already up to date)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+          now: Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [HOLD]  core-surfaces.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [WARN]  evidence-ledger.md — CHANGED but no was/now pairs found
+  [HOLD]  evidence-ledger.md — no applicable items; last_verified kept
+  [NOOP]  evidence-ledger.md — no changes (already up to date)
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events 
+          now: **Deterministic exit codes.** Exit 0 proceeds, exit 2 blocks (on events 
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+          now: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+  [REJECT] gates-and-observability.md: adds link-forming text not in the old line (@)
+          now: Claude `/code-review` (local, any plan), managed Code Review (Team/Enter
+  [REJECT] gates-and-observability.md: adds link-forming text not in the old line (@)
+          now: Grok Build-native (Cursor was renamed Grok Build on November 30, 2026; o
+  [HOLD]  gates-and-observability.md — 2 item(s) not applied; last_verified kept
+  [DONE]  gates-and-observability.md (verdict: CHANGED)
+  [APPLY] landscape.md: replaced claim
+          was: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+          now: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+  [APPLY] landscape.md: replaced claim
+          was: Semantic code graph, cross-repo reasoning. Shipped a desktop app Sept 20
+          now: Semantic code graph, cross-repo reasoning. Desktop app on macOS, and on 
+  [HOLD]  landscape.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  landscape.md (verdict: CHANGED)
+  [APPLY] mcp-servers.md: replaced claim
+          was: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+          now: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+  [HOLD]  mcp-servers.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [DONE]  orchestration.md (verdict: UNCHANGED)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~331k GitHub stars (330,781 from the GitHub API on 2026-12-
+          now: `[VERIFIED]` ~334k GitHub stars (334,044 from the GitHub API on 2026-12-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+          now: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [REJECT] skills-and-plugins.md: new URL host 'skills.sh' is not in the file or the allowed list
+          now: **Caution:** installing plugins re-creates the MCP bloat problem one lev
+  [HOLD]  skills-and-plugins.md — 1 item(s) not applied; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 9 applied, 4 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): context-and-cost.md, core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, skills-and-plugins.md

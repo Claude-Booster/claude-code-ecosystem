@@ -53,7 +53,7 @@ Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code-review`
 | Sonnet 5.5 | 2026-09-28 | $2 / $10 | daily driver |
 | Haiku 5.5 | 2026-10-07 | $0.10 / $0.50 (prompts ≤100K tokens; $0.50 / $2.50 above) | subagent fan-out, mechanical edits |
 
-Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
+Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Opus 4.5 is deprecated (announced 2026-11-23) and retires on Anthropic-operated platforms on 2027-01-22, with Opus 5.5 as the recommended replacement; Amazon Bedrock and Claude Models on Google Cloud (Google managed) set their own dates. Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
 
 `[VERIFIED]` **There is no single global default** — it is plan- and provider-dependent. Pro, Max, Ultra, Team, Enterprise, and the Anthropic API default to Opus 5.5, as do Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry defaults to Sonnet 5.5. No Fable model is a default on any plan or provider.
 
