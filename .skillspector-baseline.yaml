@@ -2,272 +2,276 @@
 # (commit-guard hooks, CI workflows, tests, the maintainer-only apply_patches.py and archived refresh patches
 # under updates/; see reasons). It never covers a submitted file: SKILL.md, README.md, LICENSE, assets/,
 # prompts/, references/, scripts/check_refs.py and scripts/refresh.sh scan with 0 findings and no baseline.
-# Generated with SkillSpector 2.13.8 from a clean LF copy (`skillspector baseline <copy> --no-llm -o -`);
+# Generated with SkillSpector 2.13.9 from a clean LF copy (`skillspector baseline <copy> --no-llm -o -`);
 # the scanner applies it only when scanner_version matches the running version, so regenerate on upgrade.
 # Evidence-bound: each refresh PR adds a new updates/<date>/ folder whose findings are not covered here;
 # regenerate and re-review after a refresh lands or after editing any covered file.
+# Not covered by any baseline (scanner caveats, not findings): scripts/apply_patches.py hits obfuscated_instruction_text, and
+# tests/test_apply_patches.py, updates/2026-10-09/gates-and-observability.patch.md, updates/2026-12-01/apply.log,
+# updates/2026-12-02/apply.log and updates/2026-12-02/context-and-cost.patch.md hit static_parse_limit; a whole-repo scan is
+# therefore reported as partial.
 # Use: skillspector scan . --baseline .skillspector-baseline.yaml
 version: 2
-scanner_version: 2.13.8
+scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:17d464b7a80261c10c3bc9c537489cf35725af6d29e2f4b83d1f4d50675449d4
+- hash: sha256:8498cf79ed197dd4bb47e45c907e06057518e78da931362d5c0c905c8489b639
   rule_id: AST3
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:4fc986c415df01bf4483863be30060be2ddc850257df6ca1bdd8dd060bb157e2
+- hash: sha256:c4fcee872d68a9f4b60ce1cc381cbad68846a362b6034d58ce755bb0a21feb0c
   rule_id: AST3
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:26aa82f3013bff7dc637222635da1b06ec092a7c5a6a364b1fcf2b32d78f1286
+- hash: sha256:d43bb9a8d66bf607b6cebf5f8df74f0a70484f6e63b343aafde0aeb79315aa4e
   rule_id: AST4
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:8fdf6183fd1c2d7b10e746404cc95ea54c66ecdd28462ddf9de7b7723cb2dc9e
+- hash: sha256:b039e0df94e809caa33eb560d94a12a6147bde3bfa360c54539181a6dc65b1b8
   rule_id: AST4
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:74283d82e144b724134808330abbde0d780655729c93eb1405214f0b120cddee
+- hash: sha256:ee8ce235f590187bde83087aeea0993c7725c73607552d7c88f87a30de4e13db
   rule_id: AST4
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:e5d4b7094ac699404eda437c17d1a62287a5499484cd99de66fa34884237b5c0
+- hash: sha256:cd3e4d0fadb98f6a829e8729d72fa9b1f3281e75d84b0a1f9aeb5ac96a9d62b6
   rule_id: AST4
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:a58c31b7461450a66f9154265464e31e703afa76c5f2610818465c61c16e34c3
-  rule_id: AST4
-  file: tests/test_refresh.py
-  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
-- hash: sha256:9c445440695e87a76903799928252ab5e2bca22e011170185f9d52d463c0d52b
+- hash: sha256:4f551dc5a36028f43bd2800140ea0db3d8c093291e90019a51e6c43711c0ea6e
   rule_id: AST4
   file: tests/test_refresh.py
   reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
-- hash: sha256:c2a0bb2a786e8e6616fa1d62ec7569864e74d2ea1f4f1ba875fb6152d3791fe3
+- hash: sha256:82fea1ac410c499761377f199d16e880e3eaec14b0584834c64ff924174ae67d
+  rule_id: AST4
+  file: tests/test_refresh.py
+  reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
+- hash: sha256:11400f39a23b61076b2be005bf300fdea1b6c4c8338c58e2cc1689cde62cb837
   rule_id: LP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:85e1fc819df542989ef745f7ac26d1c849e9150fdecaf220412aa74de6b832d7
+- hash: sha256:c8a004cf9517478c40e098ab55ad4647e1863ed9f9f6c263cd0dcf79cf2197f3
   rule_id: LP1
   file: scripts/apply_patches.py
   reason: 'Maintainer-only CI script (applies reviewed refresh patches to references/), not used by the skill at run time and not part of the submission set. file_write is its purpose: it rewrites references/<name>.md (temp file, then atomic replace) and writes updates/<date>/apply.log. network is a false positive: it imports only urllib.parse, to check URL hosts in patch text against an allow-list, and opens no connection'
-- hash: sha256:a7bf75ca8d7c10f99a33fb940d4fad748cace6135c66e3169a01c55bb6c0b800
+- hash: sha256:2a59e9db335896d6cadbabf989e79cba4b4760fc909e583cb9bd6a42afe2f0cd
   rule_id: LP1
   file: scripts/apply_patches.py
   reason: 'Maintainer-only CI script (applies reviewed refresh patches to references/), not used by the skill at run time and not part of the submission set. file_write is its purpose: it rewrites references/<name>.md (temp file, then atomic replace) and writes updates/<date>/apply.log. network is a false positive: it imports only urllib.parse, to check URL hosts in patch text against an allow-list, and opens no connection'
-- hash: sha256:d2076269218cce95b4f8254577c7bd2c477ec077b69dab9b8a2489edfc869197
+- hash: sha256:8396c871ec81addc00804764f7c7eec172523b1526479158c99263e62931b003
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:d0ed5a270b53a87c2294a89ddf4c62f72837f2d5bbf52677a32281832580d13e
+- hash: sha256:7156203ba973c277d0ee7837d1a476f0400574d74346ee44b7d8db4a73c6a4b4
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:3688a40ec4c58c0e292891a2ce7b7c2af21dbeec293c2cf75c0f8edc65c33037
+- hash: sha256:4ebf897e2209ef0de77155d98fee30a867cbb10e7147d2737516b7889280a960
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:1410e98201183957ebb5be6ca4c1952b999d8887aaa0cbd2129e317db739ea65
+- hash: sha256:90442a654f4ea2b52d7b90ed09a2b707475f37648d2c68c498918b1cc3918d70
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:7a2ed36024802b2e6bf6964b728adef219f567461fc6c3566486d4b3cffcdcc7
+- hash: sha256:f7353beaf0b04a48880aa4c8bc7dff4da7ff2daa462ff87e81fb3d8d0ea4dd70
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:974066c70b6c9aa2540056087a9dc5f60caa1e78ad0abcd2f0302896e8e8a147
+- hash: sha256:2a484fc20d21243f6eb032cb59e57f202c164d87ae4736ca614e56dc227f1c33
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:557adbf016f906d259ec4b1ff3bd56ae1aa0f0103aab54e7a3255c9798d353ee
+- hash: sha256:dc1031d4b1c82c2d1fb135178708ae1e36bcecf795525a37df258849443a4743
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:a3619adb7ff1acf3b6e0efc840fd70cb1768642cd583d29443b870f4c5a76ea5
+- hash: sha256:1e97fc483d47d1197893a1034481ec4b038958d953f86b39b207a537fe2253e4
   rule_id: RP1
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:73eff5761afc887063d30971ee0ca34cc1cc33e774332ac65ed323ce127ba179
+- hash: sha256:89f89287ae1780b6043208e5c3392ffc21c460288120da9b0fc1edffb2bdaec5
   rule_id: AS1
   file: updates/2026-10-09/context-and-cost.patch.md
   reason: 'Archived refresh patch (history, not submitted): quoted reference prose about moving CLAUDE.md content into glob-scoped rule files; no instruction to the model'
-- hash: sha256:f0b7afb89fa828b357c522ba1d7f306a78d8c5fff1f57a0a0c9c202a881597fd
+- hash: sha256:2078392b026cbc9fab14beb6ecfa7b2a25aaa5a7f3370c30fa715bfd9e1cfda9
   rule_id: AS1
   file: updates/2026-10-12/context-and-cost.patch.md
   reason: 'Archived refresh patch (history, not submitted): quoted reference prose about moving CLAUDE.md content into glob-scoped rule files; no instruction to the model'
-- hash: sha256:1f271da6f16b48c80cbdf5101592c4ce88c30c00baf8091126adbfb56c3ac000
+- hash: sha256:e5846faf70cbac44812d9efc9dd86eaa44a7262ca187fcb4b8f1110c33858f64
   rule_id: AS1
   file: updates/2026-10-12/context-and-cost.patch.md
   reason: 'Archived refresh patch (history, not submitted): quoted reference prose about moving CLAUDE.md content into glob-scoped rule files; no instruction to the model'
-- hash: sha256:85eaa1eee3275c663ea62418b3d591b4a74e675ef5e0d2b95f2d428340d33f02
+- hash: sha256:3af1399c7f8b3c121b2060164d3a40b5f286aeec6f83378ca16880cb8cdc30db
   rule_id: AS1
   file: updates/2026-12-01/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): quoted reference prose describing which settings files record plugin install scopes; no file is read'
-- hash: sha256:ad18a71028e9a94b70ca8340aa8a1617dabda7ee09d332c02c8773ae10c47ea4
+- hash: sha256:e95f6731c804b8cf926c049049e0e8244b780d59ca62cf78c90921fdbecd2749
   rule_id: E2
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:b4c1a18a849c2d484c4b9e6aa7e0c51f7b509b570399f9a17e24a5ff6e207c50
+- hash: sha256:c301dea71958a92040915caa9e2e5052fabc7bbc7cde2aadd042d602705e168f
   rule_id: E2
   file: tests/test_refresh.py
   reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
-- hash: sha256:d5018d1692ad86aeb7133241dcd559bd5d7e9467c78d373023a5339b2e68cb89
+- hash: sha256:00c47138ddc21d6530b68058152f1e087dac9088183a6683354d8aa3085c3b24
   rule_id: E2
   file: tests/test_refresh.py
   reason: 'Unit test for refresh.sh, not part of the submission set: runs the script with bash against a stub claude in a temp directory and passes a copy of the environment so PATH can point at the stub; no network and nothing outside the temp directory is touched'
-- hash: sha256:79f540619da48d83359bd112f75b2204a7d0f36f5fd2df4ca2dc27772feb7170
+- hash: sha256:ee87022765dc484d14aa93c6b010c73ccb19e412c8531c26ca353049ee922512
   rule_id: E1
   file: updates/2026-10-09/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:bdf22ed2a8aadf0f8cd44648fbd007b81b7427af0429756ddf61a557d85b74eb
+- hash: sha256:a9567ec30a5acabf3c556553fb77c3302daf0c98852e32e751da0cca28984e55
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:33a28e4009eb1c4354f421efcdfe328f76ddf449310e5929fdf7d035a1b30e5d
+- hash: sha256:4e1d0699afe89a2e8f3244a27be393a0d57d8ab624cd7ee5d0185221893a3d18
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:017ba40cb2fbe99d91ff984edc3bbabd8db99d1b0589128f86918055ff6a955f
+- hash: sha256:731a2ed6baf8135b734e410aca70093a03534f594a6c5ce470766e8341a109cc
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:afca4db69e52e60b1a192e21a1af50d6fd147747c83893dbc9ac369990e8f4ac
+- hash: sha256:4d2e4f205b2c57cd62fee311fb7c98416c7a2360c6016fdf719dcf86beb9d4fc
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:a8760a4152efb0e2cbd836c110551bcbd32016f9edf5bb7cfb3f1719cd3f7ba0
+- hash: sha256:4c3e9f6ec13c9abf6340b00cb223aa3c16f9cf8817fd2f240a5cc6d8cc701e85
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:9815f6ea71da0d25bcbfcfc152b10386411ad45f5bc3bd373c56730680e8610e
+- hash: sha256:1c9edf56d78b576926aeb0989cede6ce719abbe67c0c0c73e215cc248ef324f0
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:dcfb5d54e86f1edcbffd48e50fde103fdb5f83fcefc258d36dd432a1f929d3a4
+- hash: sha256:93a64e286b10e5e87530ccdc4acd472e8f9c5aef9757757bfab0bb0966b011b7
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:4bed2cb2d4cdf267e597d5c96066d0c7f2c2892877673d3a47a69a39fa34db40
+- hash: sha256:1ecff36998c86e82251d1f7350d444e1b601a9194f33065dfbefd6038d85f7da
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:d644f37aeea7ebe5461aa8d9929e067a8f18392479a708d2b3c656ac58be71a1
+- hash: sha256:81a5afc2b4c879117a98755a1be32275ab33eb95546e35ff268a2761d49a0f7e
   rule_id: E1
   file: updates/2026-10-12/landscape.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:e51344eb8c493263e29d283c8278de8a1664f6f173249d71237009116b967c50
+- hash: sha256:b986715eece775db1e8a29d6bb97ef6fb775c212863210e4956ac6fee2f5d9d3
   rule_id: E1
   file: updates/2026-10-12/mcp-servers.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:bacfdf4e8a3305074e0ced3e1e7f0cd3da5c3364781482efcd04ca5c4487a15c
+- hash: sha256:c029e5672c6d798cc2db30ebdadc97461209cc282e1cd68d16ba1d8348d10fc8
   rule_id: E1
   file: updates/2026-10-12/mcp-servers.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:98aec76cdcd22c2b92266498fa804e0177d9527d05b9f1ce46b7f1e1d224cbaf
+- hash: sha256:c09ada09ac43f7e361394f0906ac20e23967b892def680310376118e8930b32d
   rule_id: E1
   file: updates/2026-10-12/mcp-servers.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:06474b02fd2d109d285349127051dfd6024bde098626936b360729cf1a5430df
+- hash: sha256:e62737bac50dc3bfe85f4fce81bd7db8903ff01c1b8d62a21d40adda579d3410
   rule_id: E1
   file: updates/2026-10-12/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:481de03f757477c282c3ba66eeb697dbea4a92f1cf767274b92e01cff4663eab
+- hash: sha256:dbf3c71cde7b1c240c5d4898a30e5a03c68a8aec6fd3b62b95d6a04be04bb6cf
   rule_id: E1
   file: updates/2026-10-12/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:fc9b4b31cb7caca75c0c0d664084e06f22fb3dd611fc4633559fd201a8425e81
+- hash: sha256:74889874546788c543976e1467b77d122a11fae911b3166517e1d994fc7cb851
   rule_id: E1
   file: updates/2026-12-01/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:8e82d11cfb66c1ded4c3281c2ba929822d42a2941ef1cd785e2321b47db5bf6c
+- hash: sha256:84792ae9c79063944b44e7325244265f49a9b4237ed6d59a7735f7d11e6e89f7
   rule_id: E1
   file: updates/2026-12-01/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:2bc4ddcacfa669b329311bce1fe9999de3aefad6d165e3db9f21219e3983d249
+- hash: sha256:40d717da607e3b01b62941ad809e872566184a006890a07b3d063a37fcb0a612
   rule_id: E1
   file: updates/2026-12-01/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:8bab3f590df2ec7ad8f181d8fc2b2d866f587d788c87e174be531d3a1b6ff741
+- hash: sha256:84fe4ff6fb8da69e9c8749c35c397e048dfd0b87d51ae16c0a05d1678b6e26d7
   rule_id: E1
   file: updates/2026-12-02/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:dbf34ab41b5ba92408b1cc8266de63dc94ea01373c48cad54bd303cf03a0bd85
+- hash: sha256:8aab6cac346d7db0aa7fdc4c43ceb0694a6dcd6cfec0cec035248cc086030079
   rule_id: E1
   file: updates/2026-12-02/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:e239a1a3251c356190702c8ef292950da4ebd948a0a979213a8c7fbd8e8c850b
+- hash: sha256:32413a0dec4ff09aeb7497e48a548504ce379ebf8b07786e97a70dd6a217e2b7
   rule_id: E1
   file: updates/2026-12-02/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:55df32e56cc69f70aa359a1f2fb0bbfdb6963943b6b721b79cbd0cdfd1f1ed72
+- hash: sha256:a7d770d1699ecece6d3ebd61087f3e8b893a43a268b6defc462d23ecf36eb1ab
   rule_id: E1
   file: updates/2026-12-02/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:a7f8ab5d5ca1dd31d5a6556bb1e5b01480fb5bd7c556bc9d6225e0d0c26a8618
+- hash: sha256:b34fe71dc4c4a2fc85332f020c676f96e36a6a6c0087b7c4a0b0c5b1849006fd
   rule_id: E1
   file: updates/2026-12-02/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:18564fd3d18b2a702961e9a9b4477bd87fda7b4f9c8540477bf314e176081760
+- hash: sha256:0948fe937b0b9d95810f5d05579fe7e64651e7e3bd99a4738042787b2ac7e8a5
   rule_id: E1
   file: updates/2026-12-02/skills-and-plugins.patch.md
   reason: 'Archived refresh patch (history, not submitted): documentation URLs for third-party project pages cited as sources; nothing is fetched or sent'
-- hash: sha256:a0e2f642e6362d19eb14b75413ec7b6ed9d44fefb6f2bfabda109cd34cc0653d
+- hash: sha256:d9373fbd6fe9e59f8f62b3f0bb7f47e8409b528f6a351e92a865f571db4c5117
   rule_id: EA2
   file: updates/2026-10-12/mcp-servers.patch.md
   reason: 'Archived refresh patch (history, not submitted): quoted reference prose describing how other IDEs load project servers automatically; documentation only'
-- hash: sha256:0ae086fd7cb336c92807c11aa5cf6c077bfca967d8658a3873d2cf7dac742709
+- hash: sha256:c3afe13a62d9b4ad37b70e91698913e6cedf8b164b90e2cf4826561784b495b3
   rule_id: EA2
   file: updates/2026-10-12/mcp-servers.patch.md
   reason: 'Archived refresh patch (history, not submitted): quoted reference prose describing how other IDEs load project servers automatically; documentation only'
-- hash: sha256:581ee91620e0c17516257517d9d13d035a9dbdf844217bda8e65a570b11f53e0
+- hash: sha256:38e5db780a1d8f929dab1b42de132778b6271f0eec84fee93bbd9dbe7067813b
   rule_id: PE3
   file: .githooks/pre-commit
   reason: 'Comment text in the commit-guard hook explaining which secret-file names the scanner blocks; no credential file is read'
-- hash: sha256:6ddc90718cbe44aad2bd79cf7b1a9056e501c88feec3907f65e0cf92e4b5100c
+- hash: sha256:17331f13d3c3f2659103bc5c8d79ea531c5169b3954bdeed07b696d4560bdbde
   rule_id: SC2
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:3c85c6e608427dd71ccd54756eeb40c6282934aa6565047b7b363e7c31d9c30f
+- hash: sha256:51333989defbb328b4af7d173f6daa536904d19341f7e877fc4a74e3229967a9
   rule_id: SC2
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:d44ba7856532ea05d9122bcffcf4109932b9ca8a092ddf9958c59f637b2dca9d
+- hash: sha256:7f64f90b5eb9e55d93bb26d5c20b795478c29a094e1a6bfe17f0c5e45633df82
   rule_id: SC2
   file: tests/test_apply_patches.py
   reason: 'Unit tests for apply_patches.py and update_dates.py, not part of the submission set: load the scripts under test with importlib, run them as child processes against a temp-directory repo with a copy of the environment (plus PYTHONUTF8), and carry shell/install-command strings (curl | sh, npx, uvx, docker run) only as rejected-input fixtures for validate_now; nothing in them is executed'
-- hash: sha256:9afa136798af02a911090cf0f41bd8711cb26ab4f4b0e798588e06da9b666a1c
+- hash: sha256:56c14937478cf0d784593fd2b87f3552972098aa908a0ad1e99f42e904f7a96b
   rule_id: SC9
   file: .githooks/commit-msg
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:031ef7ab61fcc052e311c3beb1972976f9d31a3862e438072dcdc8f992ed816b
+- hash: sha256:3748d82ba6a9c81e7cfaddd92fc7fe2964811c68b381a72089aa7a5ef2546212
   rule_id: SC9
   file: .githooks/pre-commit
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:d8fe6f6026d4e1a0bae631d9586b8893aebad15c1efca816fd7f402c6b6aeef3
+- hash: sha256:3898ae0c1baacef46d108fc6169a07ce4b8f7cbc53a7b0e70b2239613429936b
   rule_id: SC9
   file: .githooks/pre-push
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:01d347ba41e10289886406f4d269f69de393c27e6695578588defbd5bfcfeac2
+- hash: sha256:a34635cf70e22eac1843b0487094443ba96afa71668b00bebfb2b9ce7c917539
   rule_id: SC9
   file: .githooks/setup-hooks.ps1
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:eb211353c9806f305ea4f69497e3fabce5d4a8739376264787ab455a8d51fba0
+- hash: sha256:55be986bfad4ea47735c63fff832d725251c96c7972814fc732c05aa50c46a3b
   rule_id: SC9
   file: .githooks/setup-hooks.sh
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:195f5b13c8c361d8398c16e2fd4cc167e030d35d2eecb4773645cbb47e33be48
+- hash: sha256:a5fdd4ddb0406be252993d41ac937f38cc45702f7ccfef4be597ce1be4639942
   rule_id: SC9
   file: .githooks/tag
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:8d9c4864ac95af95ea0d435a03af60c0a00e684803b5ce0dbc4523ba2aaea568
+- hash: sha256:da7dc6ab601740cf5b6caec4c83ec760b0c98b853beba159b9e578721b760f4a
   rule_id: SC9
   file: .githooks/test-hooks.sh
   reason: 'Commit-guard hook script shared scaffolding, not part of the skill submission: a local git hook, installed by the repo owner, that blocks leaks at commit time'
-- hash: sha256:34ffd12bef2ab9f197a5970b3bf0161bf3414b359b7159822c4db7a5834b63d4
+- hash: sha256:094a1c142f35fc9479626617a241acc67f3c39810c79174e56ca1bb4c6f84b77
   rule_id: TM2
   file: .githooks/test-hooks.sh
   reason: 'Test harness for the commit-guard hooks: removes its own temp directory; not part of the submission'
-- hash: sha256:4377b899cc1fbe3f56dc6c56c67982d3df06708b1599381f02e791f90d3c5c92
+- hash: sha256:73803c565a23568bdb682b4a024f247cd129426f4d50e104e7f79e8f687707f9
   rule_id: TM1
   file: .github/workflows/verify.yml
   reason: 'CI workflow text that explains the guard refuses commits made with hook verification skipped; it does not run such a commit'
