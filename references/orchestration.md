@@ -32,7 +32,7 @@ The biggest genuine methodology shift of 2026. All of these converge on specify 
 
 | Framework | Shape | `[REPORTED]` stars | Fit |
 |---|---|---|---|
-| **GitHub Spec Kit** | governance layer, `/speckit.*` commands, a "constitution" doc | ~153k | Teams needing auditable process. Criticized as slow in the planning phase. |
+| **GitHub Spec Kit** | governance layer, `/speckit.*` commands, a "constitution" doc | ~155k | Teams needing auditable process. Criticized as slow in the planning phase. |
 | **OpenSpec** | lightweight TypeScript; per-change propose/apply/archive as a continuity layer | ~76k | Fastest-growing. Best fit for brownfield and solo/small-team work. |
 | **BMAD-METHOD** | role agents — PO, architect, SM, dev, QA | ~56k | Heavy. Suits users who want simulated team process. |
 | **Task Master AI** | PRD → dependency-aware task graph | growth stalled, `[REPORTED]` ~+18% | Cursor-centric. MIT + Commons Clause — check licensing for commercial use. |
@@ -48,7 +48,7 @@ The biggest genuine methodology shift of 2026. All of these converge on specify 
 
 `[DISPUTED]` Ruflo claims 84.8% SWE-bench and 75% cost savings; an independent audit found the figure is produced by `simulate_benchmarks.py`, which adds `random.uniform(-0.05, 0.05)` to hardcoded base rates rather than running the suite, and Ruflo does not appear on the official SWE-bench leaderboard. Do not cite the number as a benchmark result; if mentioned at all, mark it as fabricated/synthetic.
 
-**ECC / Everything Claude Code** — agent-harness optimization system spanning skills, instincts, memory, and security across Claude Code, Codex, and Cursor.
+**ECC / Everything Claude Code** (`affaan-m/ECC`) — agent-harness optimization system spanning skills, instincts, memory, and security; Claude Code is the stable primary target, with Codex supported natively and Cursor, OpenCode and Copilot CLI in beta.
 
 Community sentiment tracks Anthropic's guidance here: high star counts, lower real-world retention than the numbers suggest.
 
@@ -76,7 +76,7 @@ Community options if first-party doesn't fit:
 
 | Tool | Model | Caveat |
 |---|---|---|
-| **Happy Coder** | free, E2EE, native mobile | |
+| **Happy Coder** | free, E2EE, native mobile; the README now points multi-model and team use to a separate desktop app ("Happy Harness") | |
 | **Omnara** | `[VENDOR]` relaunched as an open-source (Apache-2.0), self-hostable managed agent platform, and still actively developed; its site and docs no longer mention a mobile/voice remote for Claude Code | Not a remote control for Claude Code any more — do not recommend for this use. Self-hosting is free; Omnara Cloud has a $0 platform fee, bills models at provider token rates and machines by active time, and credits carry a 5% service fee. The first changelog entry is dated 2026-09-09 and says the relaunch was on September 2. Sources: https://github.com/omnara-ai/omnara, https://www.omnara.com, https://docs.omnara.com/changelog |
 | **Terragon** | cloud VM | **Shut down January 2026**; only an unmaintained open-source snapshot (terragon-labs/terragon-oss) remains. Do not recommend. |
 | **Grass** | cloud VM, laptop-off operation | |
