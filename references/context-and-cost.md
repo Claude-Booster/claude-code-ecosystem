@@ -28,14 +28,14 @@ Clean separation, each layer with one job:
 3. **CLAUDE.md** — accumulated project memory, Claude-specific
 4. **Skills** — reusable capabilities, loaded on match
 
-`[VERIFIED]` Every retrieval source competes for the same finite window. Layering without disclosure discipline crowds out the actual task. This is the mechanism behind most "Claude got worse partway through" reports.
+`[VERIFIED]` Every retrieval source competes for the same window. Anthropic's large-codebase guide says unrelated instructions and file reads cost tokens and degrade Claude's performance, and its best-practices guide says every CLAUDE.md line takes a little of Claude's attention on every task. With a 1M-token window on most current models and auto-compaction, running out of context is now rare; the cost is paying for, and attending to, context the task doesn't need.
 
 ## CLAUDE.md conventions
 
 `[VERIFIED]` Anthropic's large-codebase guidance:
 
 - Keep it **lean and layered** — root file is pointers and gotchas, not documentation
-- **Initialize in subdirectories, not repo root**, for large monorepos — `/init` in the directory you're working in
+- **Layer CLAUDE.md by directory** in large monorepos: a lean root file for repo-wide rules plus one file per package or subsystem; start Claude in the package for scoped work and at the repo root for cross-package tasks
 - Give each task the smallest useful context
 
 `[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 200 lines by including only essentials," and recommend moving workflow-specific instructions into skills that load on demand. `[VERIFIED]` Splitting instructions into rule files under `.claude/rules/`, each scoped with a `paths:` glob in frontmatter, is now documented by Anthropic; a path-scoped rule loads only when Claude reads or edits a matching file.
@@ -46,7 +46,7 @@ Clean separation, each layer with one job:
 
 ## AGENTS.md convergence
 
-`[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md fallback** — read when no CLAUDE.md is present.
+`[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md fallback** — read when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it. The **Project instructions** setting in `/config` can switch to reading both files (`claude-md-and-agents-md`), CLAUDE.md only, or managed-only.
 
 History worth knowing: this followed a 4,000+ upvote GitHub issue, and the long-standing workaround was `ln -s AGENTS.md CLAUDE.md`. If a user still has that symlink, it's now redundant.
 
@@ -69,14 +69,14 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 | **ccusage** | free npm CLI (ryoppippi) | **The default recommendation.** Reads local JSONL — no account, no API key. `[VERIFIED]` The canonical repo is now `github.com/ccusage/ccusage`; the npm package is still `ccusage`, and the license is still "MIT © @ryoppippi". `[VERIFIED]` The README's "Supported Sources" table lists 20 tools, including Claude Code, Codex, OpenCode, Amp, Gemini CLI, Copilot CLI, Goose, Grok Build CLI and DeepSeek Harness. |
 | **Claude-Code-Usage-Monitor** | Python TUI | burn-rate prediction |
 | **ccflare** | web dashboard | |
-| **CCSeva** | macOS menu bar | |
+| **CCSeva** | macOS menu bar (native Swift app; the Electron app is being phased out) | |
 | **ccstatusline** | status-line metrics | in-session visibility |
 | **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` The vendor says it escalates from a notification to pausing (SIGSTOP) or killing (SIGTERM) the agent process at a burn-rate, token or dollar ceiling before the next API call, and calls its 40-70% prompt-compression figures "reproducible". The only evidence is the vendor's own open-source benchmark harness; no independent review or test was found, and the page itself cites none (https://www.terseai.org/claude-code-cost-tracker). |
 | claude-token-lens, cc-budget | | |
 
 Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.
 
-`[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control.
+`[VERIFIED]` For team-level spend caps, Anthropic's cost docs list spend limits in the claude.ai admin console (Teams/Enterprise), workspace spend limits in the Claude Console (API), and, on Bedrock, Google Cloud's Agent Platform and Microsoft Foundry, a self-hosted Claude apps gateway with per-user, per-group or org-default daily, weekly or monthly caps. **LiteLLM** is the LLM gateway the docs name for tracking spend by key, and they note it is unaffiliated with Anthropic and not security-audited.
 
 ## Rate limits and spend
 
@@ -91,7 +91,7 @@ Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/c
 **Efficiency practices, highest leverage first:**
 
 1. Aggressive `/clear` between unrelated tasks
-2. Model routing — Haiku for fan-out, Sonnet daily, Opus for genuinely hard reasoning
+2. Model routing — Opus (the default) for most coding and multi-step work, Sonnet for lighter well-scoped tasks, `model: haiku` for simple subagent jobs; tune `/effort` before switching models
 3. Prompt caching — watch cache-creation vs cache-read token split
 4. Minimize MCP servers. `[VERIFIED]` MCP tool definitions are now deferred by default, so only tool names and server instructions enter context until a tool is used. The per-server context cost is smaller than it was, but still not zero. CLI tools (`gh`, `aws`, `gcloud`) are still more context-efficient, and turning off unused servers through `/mcp` is still the guidance.
 5. Scope requests before sending rather than letting the agent explore
