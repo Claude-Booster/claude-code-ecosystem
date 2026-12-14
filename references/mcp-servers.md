@@ -21,7 +21,7 @@ Snapshot 2026-10-12.
 
 ## Selection rule
 
-`[VERIFIED]` Claude Code turns tool search on by default. MCP tool definitions are held back until needed, and only tool names and server instructions load at session start. All tools still load upfront with `ENABLE_TOOL_SEARCH=false`, on models earlier than Opus 4 / Sonnet 4 (and earlier Google Cloud Agent Platform models), on Azure-hosted Microsoft Foundry deployments, under `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` or the HIPAA configuration, when `ToolSearch` is denied, and for servers or tools marked `alwaysLoad`. This means:
+`[VERIFIED]` Claude Code turns tool search on by default. MCP tool definitions are held back until needed, and only tool names and server instructions load at session start. All tools still load upfront with `ENABLE_TOOL_SEARCH=false`, below the context threshold under `ENABLE_TOOL_SEARCH=auto` (10% by default, or `auto:N`), on models earlier than Opus 4 / Sonnet 4, on Google Cloud Agent Platform models earlier than Opus 4.5 / Sonnet 4.5 / Haiku 4.5, on Azure-hosted Microsoft Foundry deployments, under `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` (unless the organization's managed settings keep tool search on, v2.1.227+) or the HIPAA configuration, when `ToolSearch` is denied or left out of `--tools`, and for servers or tools marked `alwaysLoad`. This means:
 
 - Start with zero. Add one server, justify it, measure `/context`, repeat.
 - Prefer a **Skill** if the workflow doesn't need live external data. Skills load only on description match.
@@ -56,7 +56,7 @@ Check archive status before recommending any reference server by memory — the 
 
 ## Registries and gateways
 
-**Registries:** the official MCP registry (`[DISPUTED]` about 40,000 servers per a full walk of the registry API on 2026-12-01, which does not state how it removes duplicates; another third-party guide reports 64,935 servers on 2026-11-15, 63,896 of them with an active latest version; counts depend heavily on version collapsing and spam filtering), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
+**Registries:** the official MCP registry (`[DISPUTED]` about 40,000 servers per a full walk of the registry API on 2026-12-01, which does not state how it removes duplicates; another third-party guide reports 64,935 servers on 2026-11-15, 63,896 of them with an active latest version; a third-party census that walked `GET /v0/servers` on 2026-12-09 counted 86,956 distinct server names, 85,667 with an active latest version, deleted servers excluded and names compared exactly; counts depend heavily on version collapsing and spam filtering), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
 
 **Gateways** (worth it past ~5 servers or any multi-user setup): Mintive (formerly MintMCP), MCP Manager (Usercentrics), Aptible MCP Gateway (early access, waitlist), Obot. They centralize the trust boundary: server allowlisting, tool-level access control, audit logging, credential management.
 

@@ -74,9 +74,9 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 | **Terse** | commercial (macOS/Windows, trial then $4.99/mo) | `[VENDOR]` The vendor says it escalates from a notification to pausing (SIGSTOP) or killing (SIGTERM) the agent process at a burn-rate, token or dollar ceiling before the next API call, and calls its 40-70% prompt-compression figures "reproducible". The only evidence is the vendor's own open-source benchmark harness; no independent review or test was found, and the page itself cites none (https://www.terseai.org/claude-code-cost-tracker). |
 | claude-token-lens, cc-budget | | |
 
-Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.
+Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes for any pattern behind at least 10% of recent usage; on v2.1.305 or later, pressing `f` applies the ones Claude Code can act on. Most users asking about spend need `/context` habits, not a new tool.
 
-`[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control.
+`[VERIFIED]` **LiteLLM** tracks spend per key at the gateway. Anthropic's cost docs list it as one per-user attribution option on Bedrock, Google Cloud's Agent Platform and Microsoft Foundry, and say it is unaffiliated with Anthropic and not audited for security. On Team and Enterprise plans, spend limits are set in claude.ai admin settings; on the Console, use workspace spend limits.
 
 ## Rate limits and spend
 
@@ -91,7 +91,7 @@ Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/c
 **Efficiency practices, highest leverage first:**
 
 1. Aggressive `/clear` between unrelated tasks
-2. Model routing — Haiku for fan-out, Sonnet daily, Opus for genuinely hard reasoning
+2. Model routing — Opus (the default) for most coding and multi-step work, Sonnet for lighter well-scoped tasks, Haiku (`model: haiku`) for simple subagent jobs
 3. Prompt caching — watch cache-creation vs cache-read token split
 4. Minimize MCP servers. `[VERIFIED]` MCP tool definitions are now deferred by default, so only tool names and server instructions enter context until a tool is used. The per-server context cost is smaller than it was, but still not zero. CLI tools (`gh`, `aws`, `gcloud`) are still more context-efficient, and turning off unused servers through `/mcp` is still the guidance.
 5. Scope requests before sending rather than letting the agent explore
