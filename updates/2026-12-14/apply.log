@@ -1,0 +1,77 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-14
+applying as : 2026-12-14
+
+  [APPLY] context-and-cost.md: replaced claim
+          was: Model routing — Haiku for fan-out, Sonnet daily, Opus for genuinely hard
+          now: Model routing — Opus (the default) for most coding and multi-step work, 
+  [APPLY] context-and-cost.md: replaced claim
+          was: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+          now: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway —
+          now: `[VERIFIED]` **LiteLLM** tracks spend per key at the gateway. Anthropic'
+  [HOLD]  context-and-cost.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  context-and-cost.md (verdict: CHANGED)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+          now: Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [HOLD]  core-surfaces.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-0
+          now: **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-0
+  [HOLD]  evidence-ledger.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  evidence-ledger.md (verdict: CHANGED)
+  [APPLY] gates-and-observability.md: replaced claim
+          was: Claude `/review`, GitHub PR review action
+          now: Claude `/code-review` (`/review` is an alias), managed Code Review for T
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Sentry Seer** (Code Review deprecated; removed December 8, 2026)
+          now: **Sentry Seer** (Code Review removed December 8, 2026; Seer now offers o
+  [APPLY] gates-and-observability.md: replaced claim
+          was: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+          now: **Backends in use:** Langfuse (acquired by ClickHouse January 2026, core
+  [HOLD]  gates-and-observability.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  gates-and-observability.md (verdict: CHANGED)
+  [APPLY] landscape.md: replaced claim
+          was: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+          now: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+  [APPLY] landscape.md: replaced claim
+          was: Need a 1M-token context window → Gemini/Antigravity, enterprise only
+          now: Need a very large context window → Gemini via paid API key or Code Assis
+  [APPLY] landscape.md: replaced claim
+          was: **Consolidation and capital.** Factory at $5B, SpaceX buying Cursor (now
+          now: **Consolidation and capital.** Factory at $5B, SpaceX buying Cursor (now
+  [APPLY] landscape.md: replaced claim
+          was: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+          now: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point; acquired b
+  [HOLD]  landscape.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  landscape.md (verdict: CHANGED)
+  [APPLY] mcp-servers.md: replaced claim
+          was: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+          now: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+  [APPLY] mcp-servers.md: replaced claim
+          was: **Registries:** the official MCP registry (`[DISPUTED]` about 40,000 ser
+          now: **Registries:** the official MCP registry (`[DISPUTED]` about 40,000 ser
+  [HOLD]  mcp-servers.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [WARN]  orchestration.md — CHANGED but no was/now pairs found
+  [HOLD]  orchestration.md — no applicable items; last_verified kept
+  [NOOP]  orchestration.md — no changes (already up to date)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~331k GitHub stars (330,781 from the GitHub API on 2026-12-
+          now: `[VERIFIED]` ~337k GitHub stars (337.4k on the GitHub repo page on 2026-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+          now: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Caution:** installing plugins re-creates the MCP bloat problem one lev
+          now: **Caution:** installing plugins re-creates the MCP bloat problem one lev
+  [HOLD]  skills-and-plugins.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 18 applied, 0 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): context-and-cost.md, core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, orchestration.md, skills-and-plugins.md
