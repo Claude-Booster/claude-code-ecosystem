@@ -53,7 +53,7 @@ Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code-review`
 | Sonnet 5.5 | 2026-09-28 | $2 / $10 | daily driver |
 | Haiku 5.5 | 2026-10-07 | $0.10 / $0.50 (prompts ≤100K tokens; $0.50 / $2.50 above) | subagent fan-out, mechanical edits |
 
-Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
+Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Opus 4.5 is still pinnable but was deprecated 2026-11-23 and retires on Anthropic-operated platforms on 2027-01-22 (recommended replacement: Opus 5.5). Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
 
 `[VERIFIED]` **There is no single global default** — it is plan- and provider-dependent. Pro, Max, Ultra, Team, Enterprise, and the Anthropic API default to Opus 5.5, as do Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry defaults to Sonnet 5.5. No Fable model is a default on any plan or provider.
 
@@ -66,7 +66,7 @@ Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain 
 - **VS Code** and **JetBrains** extensions are official. VS Code gained screen-reader/accessibility support in 2026.
 - **GitHub Action:** `anthropics/claude-code-action@v1`. `[VERIFIED]` Two auto-detected modes — *interactive* (waits for an `@claude` trigger phrase in issues/PRs) and *automation* (runs a supplied prompt). Install via `/install-github-app`. Supports `/review` and `/fix`.
 - Automatic PR Code Review is a **distinct product** requiring the official GitHub app, not the same thing as the action.
-- `[VERIFIED]` **Self-hosted environments:** runners started with `claude self-hosted-runner` execute Claude Code cloud sessions on your own compute. Public beta for Team/Enterprise, off by default (an Owner enables it), unavailable with Zero Data Retention or the HIPAA configuration; Code Review and Claude Security sessions don't route to them yet. Session content still goes to Anthropic's API.
+- `[VERIFIED]` **Self-hosted environments:** runners started with `claude self-hosted-runner` execute Claude Code cloud sessions on your own compute. Public beta for Team/Enterprise, off by default (an Owner enables it), unavailable with Zero Data Retention or the HIPAA configuration; Code Review and Claude Security sessions don't route to them yet. Session content still goes to Anthropic's API, including when a runner sends model requests to Bedrock or Agent Platform. Runner releases v2.1.339, v2.1.340 and v2.1.345 (Dec 2026) shipped breaking changes (`--trust-workspace false`, provider and sign-in now read from `managed-settings.json`, git invocation, `--base-dir` permissions); read the changelog before updating a fleet.
 
 ## Web, desktop, mobile, Cowork
 
@@ -84,7 +84,7 @@ First-party, replacing most community bridges:
 | Feature | Shipped | What it does |
 |---|---|---|
 | Remote Control | 2026 | drive a local CLI session from the Claude mobile app |
-| Channels | 2026-03-20 | control sessions from Telegram/Discord; iMessage added 2026-03-26 |
+| Channels | 2026-03-20 | push chat messages and webhooks into a running local session (research preview; Team/Enterprise Owners must enable); Telegram/Discord plugins, iMessage added 2026-03-26 |
 | Dispatch | 2026 | message a task from phone, spawns a Desktop session |
 
 If a user is building a custom Telegram/Slack control plane, check whether Channels already covers it.
