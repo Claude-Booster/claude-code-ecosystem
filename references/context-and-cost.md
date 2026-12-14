@@ -76,13 +76,13 @@ Caution the user: auto-injecting memory is the fastest way to reintroduce the co
 
 Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/context`. On Pro, Max, Ultra, Team and Enterprise plans, `/usage` also breaks recent usage down by skill, subagent, plugin and MCP server and recommends fixes. Most users asking about spend need `/context` habits, not a new tool.
 
-`[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control.
+`[VERIFIED]` **LiteLLM** enforces org-wide hard budgets at the gateway — the right answer for team-level spend control. `[REPORTED]` Pin an explicit version: on 2026-10-21 LiteLLM's own release pipeline published a credential-stealing `litellm==1.107.0` to PyPI and to the Docker Hub/GHCR tags `v1.107.0`, `latest`, `main-latest` and `main-stable`. This was its second supply-chain compromise of 2026, after 1.82.7/1.82.8 in March. The last clean release is 1.106.2. Anyone who ran 1.107.0 should assume data was taken and rotate every credential the host could reach. Anthropic's LLM-gateway docs also note that LiteLLM is unaffiliated with Anthropic and has not been audited for security.
 
 ## Rate limits and spend
 
 `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** and a **weekly cap**, shared across Claude Code, Claude.ai chat, and Cowork. Plans are defined by multiplier — Pro baseline, Max ($100, 5× Pro per 5 hours and per week), Ultra ($200, formerly Max 20×, 10× Pro per week) — not by published token counts. Verified Ultra accounts have no 5-hour cap; unverified ones keep a temporary one. Max and Ultra also have a separate weekly Fable limit.
 
-`[VERIFIED]` **The v2.1.89 release (March 2026) caused widely-reported 3–50× faster rate-limit consumption**, with some Max 20× users exhausting quota within ~70 minutes of reset. If a user reports sudden limit problems, check their CLI version.
+`[REPORTED]` **Around the v2.1.89 release (March 2026), users widely reported 3–50× faster rate-limit consumption**, with some Max 20× (now Ultra) users exhausting quota within ~70 minutes of reset. Anthropic acknowledged that limits were draining faster than expected but did not attribute it to that version. If a user reports sudden limit problems, check their CLI version.
 
 `[VERIFIED]` Anthropic's own cost documentation cites roughly **$13/developer/active-day** and **$150–250/developer/month**, with 90% of users below $30/active-day.
 
