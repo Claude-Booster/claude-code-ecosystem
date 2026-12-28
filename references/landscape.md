@@ -33,9 +33,9 @@ These entries changed status in 2026. Check this list before naming any tool:
 | **OpenAI Codex CLI** | terminal agent | The autonomy champion — unattended multi-hour runs. `[VERIFIED]` native Windows support and its own sandbox as of March 2026. `[VERIFIED]` Default GPT-6.2 Sol since CLI 0.171.0 (2026-11-20). Best choice if already on a ChatGPT plan. |
 | **Gemini CLI** | terminal agent | Enterprise and paid-API-key only now. 1M context is the differentiator. |
 | **Google Antigravity / Jules** | agent platform / async | Antigravity is Gemini CLI's successor; Jules is shutting down: read-only since 2026-11-11, closes 2026-12-31, with its learnings going into Antigravity |
-| **Grok Build** (formerly Cursor) | AI IDE | Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-14; IDE features, agent sessions and third-party models carry over. Background agents in cloud VMs, `[REPORTED]` up to 8 parallel jobs. Acquired Graphite. `[VOLATILE]` OpenAI is ending model access and has extended it past 2026-11-12 only temporarily. |
+| **Grok Build** (formerly Cursor) | AI IDE | Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-14; IDE features, agent sessions and third-party models carry over. Background agents in cloud VMs, `[REPORTED]` up to 8 parallel jobs. Acquired Graphite. `[REPORTED]` OpenAI dropped its planned cutoff on 2026-12-02: a new agreement with SpaceX keeps OpenAI models (GPT-6 family, including Astra and Sol 6.2) in Grok Build. No term or end date has been published. `[VOLATILE]` |
 | **Cline** | OSS IDE extension | Governance and approval workflow focus |
-| **Kilo Code** | OSS IDE + CLI | `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on OpenCode, 500+ models, worktree Agent Manager. `[VENDOR]` 5M+ users; Kilo Desktop now GA. |
+| **Kilo Code** | OSS IDE + CLI | `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point; acquired by Anaconda (announced 2026-07-15), with existing products and plans unchanged so far. Rebuilt on OpenCode, 500+ models, worktree Agent Manager. `[VENDOR]` 5M+ users; Kilo Desktop GA since 2026-11-17. |
 | **OpenCode** | OSS terminal | `[VERIFIED]` ~230k stars (2026-12-01), `[REPORTED]` 75+ providers, multi-session, privacy-first |
 | **Amp** | agentic (Amp, Inc.; spun out of Sourcegraph Dec 2025) | Semantic code graph, cross-repo reasoning. Shipped a desktop app Sept 2026. |
 | **Factory Droid** | agent | `[VERIFIED]` raised $200M at $5B valuation 2026-09-15 |
@@ -52,7 +52,7 @@ Four things an experienced Claude Code user may not have tracked:
 
 **Cross-tool standards emerged.** AGENTS.md and Agent Skills now work across vendors. This makes multi-tool setups genuinely practical for the first time and reduces lock-in in both directions — worth mentioning to anyone worried about committing.
 
-**Consolidation and capital.** Factory at $5B, SpaceX buying Cursor (now Grok Build), Harness taking Augment's assets, Cursor absorbing Graphite, Google closing Jules, Continue going unmaintained, Bloop shutting down, Roo archiving. The long tail is thinning.
+**Consolidation and capital.** Factory at $5B, SpaceX buying Cursor (now Grok Build), Harness taking Augment's assets, Anaconda buying Kilo Code, Cursor absorbing Graphite, Google closing Jules, Continue going unmaintained, Bloop shutting down, Roo archiving. The long tail is thinning.
 
 **The fork tree resolved.** Cline → Roo Code → Kilo Code ended with Kilo as the live branch. Anyone still on Roo should be told it's archived.
 
@@ -61,7 +61,7 @@ Four things an experienced Claude Code user may not have tracked:
 Usually: no, and the question is misframed. The differentiators are narrow and most practitioners run two tools rather than switching:
 
 - Need unattended multi-hour autonomy → add Codex CLI
-- Need a 1M-token context window → Gemini/Antigravity, enterprise only
+- Need a very large context window → Gemini via paid API key or Code Assist Standard/Enterprise; `[DISPUTED]` Antigravity documents up to 512K tokens for Gemini 4 Neon, while 1M is cited for the Gemini API and for Gemini 4 Hydrogen
 - Need cross-repo semantic search → Amp or Augment
 - Want IDE-native background agents → Grok Build (formerly Cursor)
 - Want fully open-source and provider-agnostic → OpenCode or Kilo
