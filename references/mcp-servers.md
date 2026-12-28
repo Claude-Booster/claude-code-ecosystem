@@ -56,7 +56,7 @@ Check archive status before recommending any reference server by memory — the 
 
 ## Registries and gateways
 
-**Registries:** the official MCP registry (`[DISPUTED]` about 40,000 servers per a full walk of the registry API on 2026-12-01, which does not state how it removes duplicates; another third-party guide reports 64,935 servers on 2026-11-15, 63,896 of them with an active latest version; counts depend heavily on version collapsing and spam filtering), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
+**Registries:** the official MCP registry (`[DISPUTED]` about 40,000 servers per a full walk of the registry API on 2026-12-01, which does not state how it removes duplicates; another third-party guide reports 64,935 servers on 2026-11-15, 63,896 of them with an active latest version; a CrawlCheck walk of the registry API on 2026-12-09 reports 86,973 server names with versions collapsed to names and no stated spam filtering, and dates 79,409 of them to 2026-12-01 or earlier; counts depend heavily on version collapsing and spam filtering), plus community directories — claudedirectory.org, mcp.directory, LobeHub, awesome-mcp-servers.
 
 **Gateways** (worth it past ~5 servers or any multi-user setup): Mintive (formerly MintMCP), MCP Manager (Usercentrics), Aptible MCP Gateway (early access, waitlist), Obot. They centralize the trust boundary: server allowlisting, tool-level access control, audit logging, credential management.
 
@@ -70,7 +70,7 @@ This is the part to take seriously. MCP's tool-description field is unsanitized 
 
 `[VERIFIED]` Hasan et al. 2025 (arXiv:2506.13538) surveyed 1,899 open-source MCP servers: **7.2% contained general security vulnerabilities, 5.5% exhibited MCP-specific tool-poisoning vectors.**
 
-`[DISPUTED]` The CSA note (2026-07-01) does name Claude Code among IDEs that run project-defined servers automatically. Claude Code's own docs disagree for interactive use: Claude Code asks for approval before using `.mcp.json` servers, and approvals committed in an untrusted cloned repo are ignored. Project servers do load without a prompt in `claude -p` and Agent SDK runs. The process-isolation part of the CSA claim stands for the other tools named.
+`[DISPUTED]` The CSA note (2026-07-01) does name Claude Code among IDEs that run project-defined servers automatically. Claude Code's own docs disagree for interactive use: Claude Code asks for approval before using `.mcp.json` servers, and approvals committed in an untrusted cloned repo are ignored. Project servers do load without a prompt in `claude -p` runs, Agent SDK sessions, cloud sessions outside a project's threads, and sessions started in `bypassPermissions` mode with `skipDangerousModePermissionPrompt` set in user or managed settings. `disabledMcpjsonServers`, `--setting-sources` (SDK: `settingSources`) or `--strict-mcp-config` keeps them out. The process-isolation part of the CSA claim stands for the other tools named.
 
 **Controls that converge across NSA/CISA-adjacent guidance (June 2026) and Microsoft's state-of-MCP-security (2026):**
 
