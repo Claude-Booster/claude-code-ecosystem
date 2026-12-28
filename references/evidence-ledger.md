@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-10-12
+last_verified: 2026-12-14
 volatility: high
 verify_horizon_days: 7
 primary_sources:
@@ -8,7 +8,7 @@ primary_sources:
 
 # Evidence Ledger
 
-Snapshot 2026-10-12. Read this before citing any number from this bundle.
+Snapshot 2026-12-14. Read this before citing any number from this bundle.
 
 ## Contents
 - Why this file exists
@@ -49,7 +49,7 @@ Correct these if the user repeats them:
 Never present these as measurement. Always attribute.
 
 - **Ruflo:** 84.8% SWE-bench solve rate, 75% cost savings. Self-reported, no independent reproduction found.
-- **Augment:** #1 on SWE-Bench Pro (Auggie 51.8% on the 731-task public set, February 2026, all top agents on Opus 4.5). Self-reported; current standing not re-confirmed.
+- **Augment:** #1 on SWE-Bench Pro (Auggie 51.8% on the 731-task public set, February 2026, all top agents on Opus 4.5). Self-reported; current standing not re-confirmed. Epoch AI's review (2026-09-01) rates SWE-Bench Pro itself "Flawed," citing an OpenAI audit (2026-07-08) estimating ~30% or more of tasks are broken `[REPORTED]`.
 - **Greptile:** the July 2025 50-PR benchmark, including the competitor numbers in it. Run by Greptile.
 
 ## Verified primary sources
@@ -77,7 +77,7 @@ These held up against official documentation or primary research. Safe to state 
 
 **CVEs:** CVE-2025-59536 (malicious hooks via repo `.claude/settings.json`), CVE-2026-21852 (API key exfiltration via `ANTHROPIC_BASE_URL`), CVE-2026-88968 (macOS Edit-tool TOCTOU symlink race letting code inside the Bash sandbox write outside the workspace, fixed in v2.1.251; severity [DISPUTED]: CVSS v4.0 7.7 in Anthropic's GHSA-5xjx-9qx6-jcrv vs CVSS v3.1 8.8 in the GitLab advisory database; publication date [DISPUTED]: 2026-10-26 GHSA, 2026-11-03 CVE record, 2026-11-09 GitLab).
 
-**Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-09-18); v2.1.89 rate-limit consumption regression (March 2026); BloopAI shutdown (2026-04-10); Gemini CLI individual retirement (2026-06-18); Roo Code archived (May 2026); Factory $200M at $5B (2026-09-15); Cursor acquires Graphite (Dec 2025); Cowork GA (2026-04-09); Channels (2026-03-20, iMessage 2026-03-26); Sonnet 4.5 retired on Anthropic-operated platforms (2026-11-30, still available deprecated on Bedrock `bedrock-runtime`); Opus 4.5 deprecated 2026-11-23, retiring 2027-01-22.
+**Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-09-18); v2.1.89 rate-limit consumption regression (March 2026); BloopAI shutdown (2026-04-10); Gemini CLI individual retirement (2026-06-18); Roo Code archived (May 2026); Factory $200M at $5B (2026-09-15); Factory acquires Typedef (2026-10-30) and HumanLayer (2026-11-04) `[VENDOR]`; Cursor acquires Graphite (Dec 2025); Cowork GA (2026-04-09); Channels (2026-03-20, iMessage 2026-03-26); Sonnet 4.5 retired on Anthropic-operated platforms (2026-11-30, still available deprecated on Bedrock `bedrock-runtime`); Opus 4.5 deprecated 2026-11-23, retiring 2027-01-22.
 
 **Third-party telemetry:** Faros AI "Acceleration Whiplash," ~22,000 developers / 4,000+ teams. Credible methodology, single vendor, directionally useful — tag `[REPORTED]`.
 

@@ -35,7 +35,7 @@ Clean separation, each layer with one job:
 `[VERIFIED]` Anthropic's large-codebase guidance:
 
 - Keep it **lean and layered** — root file is pointers and gotchas, not documentation
-- **Initialize in subdirectories, not repo root**, for large monorepos — `/init` in the directory you're working in
+- **Layer CLAUDE.md by directory** in large monorepos — a root file for repo-wide rules plus one per package or subsystem; starting Claude in a subdirectory loads that directory's file and the root file
 - Give each task the smallest useful context
 
 `[VERIFIED]` Anthropic's cost docs now say "Aim to keep CLAUDE.md under 200 lines by including only essentials," and recommend moving workflow-specific instructions into skills that load on demand. `[VERIFIED]` Splitting instructions into rule files under `.claude/rules/`, each scoped with a `paths:` glob in frontmatter, is now documented by Anthropic; a path-scoped rule loads only when Claude reads or edits a matching file.
@@ -56,8 +56,8 @@ AGENTS.md is governed by the Agentic AI Foundation (Linux Foundation, MIT). Reco
 
 | Tool | What it does | Note |
 |---|---|---|
-| **claude-mem** | auto-captures sessions, compresses, injects into future sessions | `[VERIFIED]` Still active and not archived (v17.x). The installer asks for a browser sign-in and offers a 30-day trial, on a checkout page that asks for a payment method. The README calls cloud sync to cmem.ai opt-in. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the install flow pushes toward hosted services, and point to the local observer (`--provider host`). `[DISPUTED]` Which plan the installer trial is for: the README ties it to the hosted "CMEM Pro" observer, but cmem.ai's pricing page says hosted-token plans have no trial and only Cloud Sync does. `[VENDOR]` cmem.ai's pricing page lists hosted-token plans Pro $30/mo, Heavy $70/mo and CMEM Max $100/mo, all paid from day one with no trial. Cloud Sync is a separate plan at $12/mo with a 30-day trial, or $99/yr. The page lists no $20/mo or $199/yr option. |
-| **Serena** | symbol-level code memory plus persistent project memory across sessions | Also the top MCP pick — see `mcp-servers.md` |
+| **claude-mem** | auto-captures sessions, compresses, injects into future sessions | `[VERIFIED]` Still active and not archived (v17.x). The installer asks for a browser sign-in and offers a 30-day trial, on a checkout page that asks for a payment method. The README calls cloud sync to cmem.ai opt-in. The README endorses a third-party crypto token ($CMEM). For a privacy-sensitive repo, warn the user that the install flow pushes toward hosted services, and point to the local observer (`--provider host`). `[DISPUTED]` Which plan the installer trial is for, and whether it needs a card: the README ties it to the hosted "CMEM Pro" observer on a checkout page that asks for a payment method, but cmem.ai's pricing page says hosted-token plans have no trial and only monthly Cloud Sync does, with "No credit card needed". `[VENDOR]` cmem.ai's pricing page lists hosted-token plans Pro $30/mo, Heavy $70/mo and CMEM Max $100/mo, all paid from day one with no trial. Cloud Sync is a separate plan at $12/mo with a 30-day trial that needs no card, or $99/yr with no trial. The page lists no $20/mo or $199/yr option. |
+| **Serena** | symbol-level code memory plus persistent project memory across sessions | Also the top MCP pick — see `mcp-servers.md`. `[VERIFIED]` v2.0.0 (2026-10-13) moved the application from MIT to GPL-3.0-or-later (SolidLSP stays MIT; earlier releases stay MIT) and added a REPL-based agent interface that sharply reduces the exposed tool set. |
 | Smart Connections | semantic layer over an Obsidian vault | For users who keep notes there |
 
 Caution the user: auto-injecting memory is the fastest way to reintroduce the context problem you just solved. Injected memory should be small and high-signal or it is net negative.
@@ -91,7 +91,7 @@ Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/status`, `/c
 **Efficiency practices, highest leverage first:**
 
 1. Aggressive `/clear` between unrelated tasks
-2. Model routing — Haiku for fan-out, Sonnet daily, Opus for genuinely hard reasoning
+2. Model routing — Opus (the default) for most coding, Sonnet for lighter well-scoped tasks, Haiku for simple subagent fan-out
 3. Prompt caching — watch cache-creation vs cache-read token split
 4. Minimize MCP servers. `[VERIFIED]` MCP tool definitions are now deferred by default, so only tool names and server instructions enter context until a tool is used. The per-server context cost is smaller than it was, but still not zero. CLI tools (`gh`, `aws`, `gcloud`) are still more context-efficient, and turning off unused servers through `/mcp` is still the guidance.
 5. Scope requests before sending rather than letting the agent explore
