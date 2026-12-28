@@ -21,11 +21,11 @@ Snapshot 2026-10-12.
 
 ## Selection rule
 
-`[VERIFIED]` Claude Code turns tool search on by default. MCP tool definitions are held back until needed, and only tool names and server instructions load at session start. All tools still load upfront with `ENABLE_TOOL_SEARCH=false`, on models earlier than Opus 4 / Sonnet 4 (and earlier Google Cloud Agent Platform models), on Azure-hosted Microsoft Foundry deployments, under `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` or the HIPAA configuration, when `ToolSearch` is denied, and for servers or tools marked `alwaysLoad`. This means:
+`[VERIFIED]` Claude Code turns tool search on by default, including behind an `ANTHROPIC_BASE_URL` gateway. MCP tool definitions are held back until needed, and only tool names and server instructions load at session start. All tools still load upfront with `ENABLE_TOOL_SEARCH=false`, on models earlier than Claude Opus 4, Sonnet 4 and Haiku 4.5 (earlier than Opus 4.5 / Sonnet 4.5 / Haiku 4.5 on Google Cloud's Agent Platform), on Azure-hosted Microsoft Foundry deployments, under `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` unless the organization keeps tool search on through managed settings (v2.1.227+), under the HIPAA configuration, when `ToolSearch` is denied, and for servers or tools marked `alwaysLoad`. This means:
 
 - Start with zero. Add one server, justify it, measure `/context`, repeat.
 - Prefer a **Skill** if the workflow doesn't need live external data. Skills load only on description match.
-- Scope tools per client where the server supports it. Serena in particular ships a large tool surface.
+- Scope tools per client where the server supports it. Serena in particular ships a large tool surface in its classic tools interface; Serena v2 adds an alternative REPL interface that exposes a single Python-executing tool instead. `[VENDOR]`
 - Project-scoped `.mcp.json` beats global config — servers a project doesn't need shouldn't load.
 
 When a user complains about context exhaustion or degraded quality, check server count before anything else.

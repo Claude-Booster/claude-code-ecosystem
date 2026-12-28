@@ -1,0 +1,61 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-07
+applying as : 2026-12-07
+
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** a
+          now: `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** a
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md 
+          now: `[VERIFIED]` **Claude Code v2.1.277 (2026-09-18) added native AGENTS.md 
+  [APPLY] context-and-cost.md: replaced claim
+          was: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+          now: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+  [HOLD]  context-and-cost.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  context-and-cost.md (verdict: CHANGED)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+          now: Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [HOLD]  core-surfaces.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [WARN]  evidence-ledger.md — CHANGED but no was/now pairs found
+  [HOLD]  evidence-ledger.md — no applicable items; last_verified kept
+  [NOOP]  evidence-ledger.md — no changes (already up to date)
+  [WARN]  gates-and-observability.md — CHANGED but no was/now pairs found
+  [HOLD]  gates-and-observability.md — no applicable items; last_verified kept
+  [NOOP]  gates-and-observability.md — no changes (already up to date)
+  [APPLY] landscape.md: replaced claim
+          was: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+          now: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+  [APPLY] landscape.md: replaced claim
+          was: successor is Roomote; migration target is Kilo Code
+          now: team now builds Roomote; Roo's archived README recommends Cline or the c
+  [APPLY] landscape.md: replaced claim
+          was: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+          now: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+  [HOLD]  landscape.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  landscape.md (verdict: CHANGED)
+  [APPLY] mcp-servers.md: replaced claim
+          was: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+          now: `[VERIFIED]` Claude Code turns tool search on by default, including behi
+  [APPLY] mcp-servers.md: replaced claim
+          was: Scope tools per client where the server supports it. Serena in particula
+          now: Scope tools per client where the server supports it. Serena in particula
+  [HOLD]  mcp-servers.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [WARN]  orchestration.md — CHANGED but no was/now pairs found
+  [HOLD]  orchestration.md — no applicable items; last_verified kept
+  [NOOP]  orchestration.md — no changes (already up to date)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~331k GitHub stars (330,781 from the GitHub API on 2026-12-
+          now: `[VERIFIED]` ~334k GitHub stars (334,050 from the GitHub API on 2026-12-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+          now: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [HOLD]  skills-and-plugins.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 12 applied, 0 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): context-and-cost.md, core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, orchestration.md, skills-and-plugins.md
