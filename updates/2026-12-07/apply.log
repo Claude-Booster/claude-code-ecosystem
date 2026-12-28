@@ -1,0 +1,81 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-07
+applying as : 2026-12-07
+
+  [APPLY] context-and-cost.md: replaced claim
+          was: `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** a
+          now: `[VERIFIED]` Two overlapping windows: a **5-hour rolling session cap** a
+  [APPLY] context-and-cost.md: replaced claim
+          was: Model routing — Haiku for fan-out, Sonnet daily, Opus for genuinely hard
+          now: Model routing — Haiku for simple subagent fan-out. `[DISPUTED]` Anthropi
+  [APPLY] context-and-cost.md: replaced claim
+          was: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+          now: Built-ins first: `/usage` (`/cost` and `/stats` are now aliases), `/stat
+  [APPLY] context-and-cost.md: replaced claim
+          was: macOS menu bar
+          now: macOS menu bar (native Swift app; the Electron build is being phased out
+  [HOLD]  context-and-cost.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  context-and-cost.md (verdict: CHANGED)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+          now: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in 
+          now: `[VERIFIED]` **Known CVEs:** CVE-2025-59536 (malicious hooks planted in 
+  [HOLD]  core-surfaces.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [REJECT] evidence-ledger.md: reviewer/editor note wording ('this claim')
+          now: **Augment:** #1 on SWE-Bench Pro (Auggie 51.8% on the 731-task public se
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-0
+          now: **Dated status changes:** Claude Code v2.1.277 AGENTS.md support (2026-0
+  [HOLD]  evidence-ledger.md — 1 item(s) not applied; last_verified kept
+  [DONE]  evidence-ledger.md (verdict: CHANGED)
+  [REJECT] gates-and-observability.md: new URL host 'docs.grok.com' is not in the file or the allowed list; adds link-forming text not in the old line (@)
+          now: Grok Build-native (Cursor was renamed Grok Build on November 30, 2026; `
+  [HOLD]  gates-and-observability.md — 1 item(s) not applied; last_verified kept
+  [NOOP]  gates-and-observability.md — no changes (already up to date)
+  [APPLY] landscape.md: replaced claim
+          was: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+          now: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+  [APPLY] landscape.md: replaced claim
+          was: Git-native pair programmer, model-agnostic. Still the cleanest mental mo
+          now: Git-native pair programmer, model-agnostic. Still the cleanest mental mo
+  [APPLY] landscape.md: replaced claim
+          was: successor is Roomote; migration target is Kilo Code
+          now: extension shut down 2026-05-15; the archive notice points users to Zoo C
+  [APPLY] landscape.md: replaced claim
+          was: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+          now: `[REPORTED]` the Cline→Roo→Kilo fork tree's resolution point. Rebuilt on
+  [HOLD]  landscape.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  landscape.md (verdict: CHANGED)
+  [APPLY] mcp-servers.md: replaced claim
+          was: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+          now: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+  [REJECT] mcp-servers.md: new URL host 'claude.ai' is not in the file or the allowed list
+          now: Prefer a **Skill** if the workflow doesn't need live external data. Skil
+  [HOLD]  mcp-servers.md — 1 item(s) not applied; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [APPLY] orchestration.md: replaced claim
+          was: **Ruflo** — formerly **Claude Flow**, by Reuven Cohen (rUv). `[VERIFIED]
+          now: **Ruflo** — formerly **Claude Flow**, by Reuven Cohen (rUv). `[DISPUTED]
+  [REJECT] orchestration.md: new URL host 'vibekanban.com' is not in the file or the allowed list
+          now: Flag the maintenance status if recommending. The last release listed on 
+  [HOLD]  orchestration.md — 1 item(s) not applied; last_verified kept
+  [DONE]  orchestration.md (verdict: CHANGED)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~331k GitHub stars (330,781 from the GitHub API on 2026-12-
+          now: `[VERIFIED]` ~334k GitHub stars (334,037 from the GitHub API on 2026-12-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+          now: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: Skills are portable across Claude Code, Codex, Cursor, and other agents 
+          now: Skills are portable across Claude Code, Codex, Cursor, and other agents 
+  [HOLD]  skills-and-plugins.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 17 applied, 4 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): context-and-cost.md, core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, orchestration.md, skills-and-plugins.md
