@@ -53,7 +53,7 @@ Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code-review`
 | Sonnet 5.5 | 2026-09-28 | $2 / $10 | daily driver |
 | Haiku 5.5 | 2026-10-07 | $0.10 / $0.50 (prompts ≤100K tokens; $0.50 / $2.50 above) | subagent fan-out, mechanical edits |
 
-Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
+Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID, but Opus 4.5 is deprecated and retires on Anthropic-operated platforms on 2027-01-22 (recommended replacement: Opus 5.5). Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`), where it remains as a deprecated model; it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
 
 `[VERIFIED]` **There is no single global default** — it is plan- and provider-dependent. Pro, Max, Ultra, Team, Enterprise, and the Anthropic API default to Opus 5.5, as do Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry defaults to Sonnet 5.5. No Fable model is a default on any plan or provider.
 
@@ -85,7 +85,7 @@ First-party, replacing most community bridges:
 |---|---|---|
 | Remote Control | 2026 | drive a local CLI session from the Claude mobile app |
 | Channels | 2026-03-20 | control sessions from Telegram/Discord; iMessage added 2026-03-26 |
-| Dispatch | 2026 | message a task from phone, spawns a Desktop session |
+| Dispatch | 2026 | retired 2026-12-11; previously messaged a task from phone to spawn a Desktop session; Anthropic now points users to Cowork in the cloud |
 
 If a user is building a custom Telegram/Slack control plane, check whether Channels already covers it.
 
