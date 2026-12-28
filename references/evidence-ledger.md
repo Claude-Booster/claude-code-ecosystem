@@ -69,7 +69,7 @@ These held up against official documentation or primary research. Safe to state 
 - Cost figures: ~$13/developer/active-day, $150–250/developer/month
 - 2026-04-04 enforcement blocking Pro/Max subscriptions in third-party agent frameworks [REPORTED]; the separate programmatic usage budget announced for 2026-06-15 was paused before taking effect, so Agent SDK and `claude -p` usage signed in with a Claude plan still draws from subscription limits [VERIFIED]; since 2026-10-07 Max ($100/month), Ultra ($200/month) and Team ($20 per Standard seat, $100 per Premium seat, pooled and capped at $500/month) include monthly API credits that cover the Agent SDK and `claude -p` only when run with an API key from a linked Console organization, with no rollover; Free, Pro and Enterprise are not eligible [VERIFIED]
 
-**Anthropic research, June 2026 — "How Claude Code is used in practice"** (~400,000 sessions, 235,000 users, Oct 2025–Apr 2026): 28–33% verified success rate at intermediate+ difficulty; 19% novice abandonment vs 5–7% for others. This is the best-powered study available on the question and is worth citing by name.
+**Anthropic research, 2026-06-16 — "Agentic coding and persistent returns to expertise"** (~400,000 interactive sessions, ~235,000 users, Oct 2025–Apr 2026): verified success in 28–33% of intermediate and expert sessions vs 15% of novice sessions; among sessions that hit trouble, 19% of novice sessions end abandoned vs 5–7% at other expertise levels. This is the best-powered study available on the question and is worth citing by name.
 
 **Academic:** Hasan et al. 2025, arXiv:2506.13538 — 1,899 open-source MCP servers surveyed; 7.2% with general vulnerabilities, 5.5% with tool-poisoning vectors.
 

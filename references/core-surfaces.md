@@ -38,7 +38,7 @@ All official, listed cheapest-context-first:
 
 Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code-review` (alias `/review`; `/code-review ultra` runs a multi-agent cloud review), `/security-review`, `/usage` (aliases `/cost`, `/stats`), `/status`, `/rewind` (also Esc-Esc for checkpoints), `/workflows`.
 
-`[VERIFIED]` **Hooks are the only deterministic guardrail.** Anthropic's own guidance states CLAUDE.md is advisory by construction — the model follows it most of the time — and that real enforcement requires hooks and permissions. PreToolUse is the primary security checkpoint. The frequently-quoted "70% vs 100%" compliance split is community framing, not an Anthropic figure `[REPORTED]`.
+`[VERIFIED]` **Hooks and permissions are the deterministic guardrails; CLAUDE.md is not.** Anthropic's own guidance states CLAUDE.md is advisory by construction — the model follows it most of the time — and that real enforcement requires hooks and permissions. PreToolUse is the primary security checkpoint, but installed mods (in-process plugin handlers, on by default from v2.1.287) can approve tool calls that deny/ask rules or PreToolUse hooks would stop unless the built-in `cc-plugin-sec-default` guard prevents it, so audit mods as part of any enforcement setup. The frequently-quoted "70% vs 100%" compliance split is community framing, not an Anthropic figure `[REPORTED]`.
 
 **Headless mode:** `claude -p "<prompt>" --allowedTools <list>` for scripted/CI use. The **Claude Agent SDK** wraps the same loop programmatically (runs the CLI as a child process) and emits OpenTelemetry natively.
 
@@ -53,7 +53,7 @@ Built-in commands worth knowing: `/init`, `/compact`, `/context`, `/code-review`
 | Sonnet 5.5 | 2026-09-28 | $2 / $10 | daily driver |
 | Haiku 5.5 | 2026-10-07 | $0.10 / $0.50 (prompts ≤100K tokens; $0.50 / $2.50 above) | subagent fan-out, mechanical edits |
 
-Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
+Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 remain pinnable by model ID. Opus 4.5 is deprecated (notice 2026-11-23) and retires on Anthropic-operated platforms on 2027-01-22, with Opus 5.5 as the recommended replacement. Sonnet 4.5 is retired everywhere except Amazon Bedrock (`bedrock-runtime`); it retired on Agent Platform, Microsoft Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) on 2026-11-30, and requests to it there, including background tasks, stop working.
 
 `[VERIFIED]` **There is no single global default** — it is plan- and provider-dependent. Pro, Max, Ultra, Team, Enterprise, and the Anthropic API default to Opus 5.5, as do Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform. Microsoft Foundry defaults to Sonnet 5.5. No Fable model is a default on any plan or provider.
 

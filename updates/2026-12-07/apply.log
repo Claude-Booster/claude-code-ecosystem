@@ -1,0 +1,57 @@
+patches dir : /home/runner/work/claude-code-ecosystem/claude-code-ecosystem/updates/2026-12-07
+applying as : 2026-12-07
+
+  [DONE]  context-and-cost.md (verdict: UNCHANGED)
+  [APPLY] core-surfaces.md: replaced claim
+          was: Opus 5, Sonnet 5, Opus 4.5–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+          now: Opus 5, Sonnet 5, Opus 4.6–4.8, Sonnet 4.6, Haiku 4.5, and Fable 5/5.1 r
+  [APPLY] core-surfaces.md: replaced claim
+          was: `[VERIFIED]` **Hooks are the only deterministic guardrail.** Anthropic's
+          now: `[VERIFIED]` **Hooks and permissions are the deterministic guardrails; C
+  [REJECT] core-surfaces.md: adds link-forming text not in the old line (@)
+          now: If a user is building a custom chat control plane, check first-party opt
+  [HOLD]  core-surfaces.md — 1 item(s) not applied; last_verified kept
+  [DONE]  core-surfaces.md (verdict: CHANGED)
+  [APPLY] evidence-ledger.md: replaced claim
+          was: **Anthropic research, June 2026 — "How Claude Code is used in practice"*
+          now: **Anthropic research, 2026-06-16 — "Agentic coding and persistent return
+  [HOLD]  evidence-ledger.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  evidence-ledger.md (verdict: CHANGED)
+  [WARN]  gates-and-observability.md — CHANGED but no was/now pairs found
+  [HOLD]  gates-and-observability.md — no applicable items; last_verified kept
+  [NOOP]  gates-and-observability.md — no changes (already up to date)
+  [REJECT] landscape.md: adds link-forming text not in the old line (@)
+          now: Renamed Grok Build 2026-11-30 after SpaceX's acquisition closed 2026-08-
+  [HOLD]  landscape.md — 1 item(s) not applied; last_verified kept
+  [NOOP]  landscape.md — no changes (already up to date)
+  [APPLY] mcp-servers.md: replaced claim
+          was: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+          now: `[VERIFIED]` Claude Code turns tool search on by default. MCP tool defin
+  [APPLY] mcp-servers.md: replaced claim
+          was: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+          now: Highest leverage on large codebases. `[VERIFIED]` ~32k stars (GitHub rep
+  [HOLD]  mcp-servers.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  mcp-servers.md (verdict: CHANGED)
+  [WARN]  orchestration.md — CHANGED but no was/now pairs found
+  [HOLD]  orchestration.md — no applicable items; last_verified kept
+  [NOOP]  orchestration.md — no changes (already up to date)
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` ~331k GitHub stars (330,781 from the GitHub API on 2026-12-
+          now: `[VERIFIED]` ~334k GitHub stars (334,042 from the GitHub API on 2026-12-
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+          now: `[VERIFIED]` `gsd-build/get-shit-done` was archived by its owner on 2026
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+          now: **Official** (`claude-plugins-official`): `[VENDOR]` The web catalog hea
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Frontend Design** — `[REPORTED]` Anthropic's most-installed plugin. `[
+          now: **Frontend Design** — `[REPORTED]` Anthropic's most-installed plugin. `[
+  [APPLY] skills-and-plugins.md: replaced claim
+          was: **Langfuse-observability** — a tracing plugin made by Langfuse and liste
+          now: **Langfuse-observability** — a tracing plugin made by Langfuse and liste
+  [HOLD]  skills-and-plugins.md — 'Could not verify' lists open items; last_verified kept
+  [DONE]  skills-and-plugins.md (verdict: CHANGED)
+
+summary: 10 applied, 2 rejected, 0 partial, 0 missed, 0 ambiguous, 0 malformed
+last_verified kept (needs a human): core-surfaces.md, evidence-ledger.md, gates-and-observability.md, landscape.md, mcp-servers.md, orchestration.md, skills-and-plugins.md
